@@ -119,6 +119,9 @@ button{font-family:inherit;cursor:pointer}
 .cmp small{display:block;color:var(--soft);font-weight:600;font-size:13px}
 .tg{font:800 13px/1 Montserrat,sans-serif;padding:5px 9px;border-radius:99px;white-space:nowrap;background:rgba(255,255,255,.16)}
 .tg.w{background:var(--win);color:#06220f}.tg.l{background:var(--lose);color:#2a0008}
+.lad{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;margin:8px 0 6px}.lad i{height:10px;border-radius:3px;background:rgba(255,255,255,.12)}.lad i.f{background:var(--acc)}
+.who-db{margin:4px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.08);line-height:1.45;font-size:15px}
+.who-st summary{font:900 16px Montserrat,sans-serif;margin:16px 0 4px;cursor:pointer}
 .who-sum{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.25);font-weight:700;line-height:1.45}
 #wBack{margin-top:14px}
 .pr .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
@@ -233,6 +236,7 @@ body.camon::before{content:"";position:fixed;inset:0;z-index:-1;background:linea
     <div class="opt"><span>Sound</span><div class="seg" data-k="sound"></div></div>
     <h3>Extras, all optional</h3>
     <div class="opt"><span>Game modes in the top bar (tap to show or hide)</span><div class="seg" id="xModes"></div></div>
+    <div class="opt"><span>Real matchups: power level, speed, reality-warping, brains and healing decide fights</span><div class="seg" data-x="mu"></div></div>
     <div class="opt"><span>Counters: Magneto beats metal, fire beats symbiotes and more</span><div class="seg" data-x="ctr"></div></div>
     <div class="opt"><span>Team synergy: real teams fight better together</span><div class="seg" data-x="syn"></div></div>
     <div class="opt"><span>Arenas: a random battleground gives home advantage</span><div class="seg" data-x="arena"></div></div>
@@ -767,6 +771,232 @@ Howard the Duck|A duck from another world trapped on Earth.|Duck-fu;Wits;Survivo
 Gwenpool|A girl from the real world who knows she's in a comic.|Fourth-wall power;Can edit her own comic|Not very strong;Reckless
 Mister Immortal|A man who can't die, member of the Great Lakes Avengers.|Can't die;Comes back from anything|Weak otherwise;Gets killed a lot
 Chthon|An elder god of chaos who wrote the Darkhold, the book of dark magic.|Dark magic;Corrupts through the Darkhold;Possession|Banished from Earth;Needs a host or the Darkhold to act`.split('\n').forEach(l=>{const[n,o,p,w]=l.split('|');INFO[n]={o,p:p.split(';'),w:w.split(';')}});
+const SCN=['Human','Street level','City level','Planet level','Star level','Universe level','Multiverse level','Beyond everything','Writer level'];
+const SCD=['A normal human body. Skill, gear and smarts only.','Stronger, faster or tougher than any human, but a building-wrecking hit would stop them.','Can wreck buildings and city blocks.','Can fight threats to a whole planet.','Can handle stars, solar systems or whole galaxies.','Power on the scale of a whole universe.','Power over many universes at once.','Above all of reality. Only a couple of beings are here.','They write the story, so they decide who wins.'];
+`Iron Man|72|2|b|A genius in a flying suit of armor full of weapons. Strong enough to fight gods for a while, but he is still a human inside.|Fought Thanos one on one and made him bleed;Built a suit that could hold all six Infinity Stones and snapped Thanos away|
+Captain America|58|1||A super-soldier: peak human strength, speed and healing, plus the best battle leader on the team. No real superpowers beyond that.|Was worthy of Mjolnir and used it to beat up Thanos;Held off Thanos's whole army by himself in Endgame|
+Thor|84|3||The god of thunder. Huge strength, lightning that can wipe out armies, and he can take hits that would destroy a city.|Took the full blast of a dying star to forge Stormbreaker;Cut through Thanos's army and called the Bifrost by himself|Fans argue MCU Thor vs Captain Marvel. Most give it to Thor with Stormbreaker.
+Hulk|70|2|r|Bruce Banner turned into a giant green powerhouse. The angrier he gets, the stronger he gets, and he heals from almost anything.|Snapped with all six Infinity Stones and survived;Destroyed a Chitauri leviathan with one punch|Fans still argue whether Hulk should have lost so badly to Thanos in Infinity War. Most say the movie was holding him back.
+Black Widow|38|0|b|A trained spy and assassin with no powers. Super skilled, but a normal human.|Helped take down Loki's army in New York;Traded her life for the Soul Stone|
+Hawkeye|36|0||A master archer with trick arrows. No powers at all, just perfect aim.|Never misses;Ran with the Infinity Gauntlet across the Endgame battlefield|
+Scarlet Witch|80|3|h|Wanda can bend reality with chaos magic: move things with her mind, control minds and rewrite whole towns.|Rewrote an entire town into a TV show;Nearly beat Thanos by herself in Endgame|Fans argue she would have beaten Thanos if he hadn't called an air strike. Many rank her as the strongest Avenger.
+Vision|66|2|b|An android powered by the Mind Stone. He can fly, phase through walls and change how heavy he is.|Could lift Mjolnir;Held his own against Thanos's top soldiers|
+Doctor Strange|74|2|hb|The master of magic. Portals, spells, and (when he had it) the Time Stone to look at millions of futures.|Trapped Dormammu in a time loop until he gave up;Saw 14,000,605 futures and found the one where they win|Fans think he lets fights happen on purpose because he saw the future, so he may be stronger than he looks.
+Thanos|85|3|b|A huge, super-smart warlord from Titan. Even without the Infinity Stones he is one of the strongest fighters in the MCU.|Beat Hulk with his bare hands;Fought Thor, Iron Man and Cap at the same time and won|Fans argue whether MCU Thanos without stones beats MCU Thor. He won when Thor held back.
+Captain Marvel|83|3||Carol Danvers has cosmic energy powers: flight, energy blasts and strength to fight starships alone.|Flew straight through Thanos's flagship and destroyed it;Took a headbutt from Thanos without moving|Fans argue she is stronger than MCU Thor. Most still pick Thor with Stormbreaker.
+Spider-Man|60|1||A teenage hero with spider strength, wall-crawling and a spider-sense that warns him of danger.|Stopped a speeding train with his webs;Fought off Thanos's army while holding the Gauntlet|
+Black Panther|55|1||King of Wakanda with super strength from the heart-shaped herb and a vibranium suit that soaks up hits.|Beat Killmonger for the throne;Led Wakanda's army against Thanos|
+Ant-Man|50|1||Scott Lang can shrink to the size of an ant or grow to giant size. Small but sneaky and very hard to hit.|Got inside Thanos's armies and the quantum realm and back;Became Giant-Man and took down a jet|
+Loki|56|1|h|The god of mischief. Not the strongest fighter, but tricks, illusions and magic make him slippery.|Led an alien army into New York;Fooled Thor many, many times|
+God Loki|90|5|h|Loki after he took over the whole timeline. He now holds every branch of the multiverse together.|Holds all of time together as the new tree of life;Can move through time and stop it at will|Fans debate how strong God Loki is because he never fights. Many say he is the strongest being in the MCU.
+Sylvie|50|1|h|A Loki variant who can take over people's minds by touching them. Smart, tough and a good sword fighter.|Took control of a huge Alioth-type monster;Killed He Who Remains|
+Ultron|68|2|b|A killer robot AI that can jump into thousands of robot bodies over the internet.|Lifted a whole city into the sky;Fought every Avenger at once|
+Killmonger|47|1|b|An elite soldier who took the heart-shaped herb. Very strong fighter and planner, but no big powers.|Beat T'Challa and took the throne;Trained for his whole life to fight|
+Vulture|40|0||Adrian Toomes in a flying wing suit made from alien tech.|Almost beat Spider-Man twice;Stole tech from a Damage Control truck|
+Mystique|42|0||A shapeshifter who can turn into anyone. Great spy and fighter, but normal strength.|Fooled the X-Men again and again;Took down guards in plain sight|
+Wolverine|60|1|r|A mutant with metal claws and a healing factor that brings him back from almost anything.|Survived an atomic bomb;Lived for over a century of wars|
+Deadpool|58|1|r|A mercenary with a healing factor so strong he basically cannot die, and he knows he is in a movie.|Regrew his whole lower body;Survived a fight with Wolverine|
+He Who Remains|45|0|hb|The man who ran the TVA and kept the one true timeline. Not a fighter, but he controls time itself.|Saw every possible future;Ended the multiverse war|
+Ego|82|3||A living planet and Celestial. He can make anything out of his planet body and wants to cover the universe in himself.|Planted seeds on thousands of worlds;Built a whole planet body|
+Hela|78|2||The Asgardian goddess of death. Throws endless blades and gets stronger the closer she is to Asgard.|Caught and crushed Mjolnir with one hand;Killed the entire Asgardian army|
+Sentry|80|3||A hero with the power of a million exploding suns, but his dark side, the Void, comes with it.|Threw the Thunderbolts around easily;Took over New York with darkness as the Void|
+The Void|84|3|h|The Sentry's dark side. It turns people into their worst memories and spreads shadow over a city.|Covered all of New York in darkness;Trapped people in their worst moments|
+Shang-Chi|58|1||A master martial artist who wields the Ten Rings.|Beat his father, who held the Ten Rings for a thousand years;Fought a soul-eating dragon|
+Moon Knight|55|1||A hero chosen by an Egyptian god, with super strength and three different personalities.|Beat Arthur Harrow and Ammit;Survived death and came back|
+Dormammu|86|4|h|The ruler of the Dark Dimension. A huge being who wants to swallow whole worlds into his realm.|Was about to eat the whole Earth;Strange could only stop him by trapping him in time|
+Wong|58|2||The Sorcerer Supreme in the MCU. A strong magic user who can open portals and fight monsters.|Beat Abomination in a cage fight;Held the line in the final Endgame battle|
+Nebula|48|1||A cyborg assassin, daughter of Thanos. Tough and keeps fixing herself.|Fought Gamora many times;Helped get the stones back in Endgame|
+Gamora|50|1||The deadliest woman in the galaxy, trained by Thanos.|Fought Thanos's best soldiers;Found the Soul Stone|
+Drax|48|1||A huge fighter with super strength and toughness.|Fought Ronan;Survived Ego's planet|
+Rocket|40|0|b|A genius raccoon with big guns and bigger plans.|Built bombs and weapons out of anything;Helped beat Thanos|
+Groot|52|1|r|A tree person who can grow, regrow and shield his friends.|Made the handle for Stormbreaker from his own arm;Regrew himself from a twig|
+Star-Lord|42|0||Peter Quill: half-Celestial human with blasters and a jet pack.|Held an Infinity Stone in his hand and lived;Fought Ego|
+Falcon|50|1||Sam Wilson with wing tech and now Captain America's shield.|Took on Thanos's army in the air;Fought the Flag Smashers and took up the shield|
+Winter Soldier|54|1||Bucky Barnes: super-soldier with a metal arm. Great fighter and assassin.|Fought Cap many times;Held off Thanos's army|
+Valkyrie|58|1||An Asgardian warrior and the king of New Asgard.|Fought Hela;Rode a winged horse in the Endgame battle|
+Old Cap|38|0||Steve Rogers after he grew old with Peggy. Wise, but very old.|Passed the shield to Sam;Lived a full life|
+Agatha|60|2|h|A witch who has been stealing magic for centuries.|Ran a whole town while hiding;Fought Wanda|
+Dr. Doom|86|3|hb|Victor von Doom: genius inventor, sorcerer and ruler of Latveria. He has beaten almost every hero at least once.|Stole the Power Cosmic from the Silver Surfer;Took power from the Beyonder and Molecule Man more than once|Fans say Doom with time to prepare can beat almost anyone. Without his tech and magic he is a man.
+GE Doom|98|6|hb|God Emperor Doom: Doom after he stole the power of the Beyonders, who killed the Living Tribunal. He rebuilt all of reality.|Built Battleworld out of dead universes;Beat every hero who survived the multiverse dying|Fans rank him above the Living Tribunal because the Beyonders killed it, and Doom killed them. Some rank him below TOBA because the power was borrowed.
+Infinity Ultron|92|5|b|Ultron after he took all six Infinity Stones and wiped out his own universe. He wanted to wipe out every universe too.|Wiped out all life in his own universe;Beat the Watcher in a fight across realities|Fans debate Infinity Ultron vs Infinity Thanos. Most say comics Infinity Thanos wins.
+Infinity Thanos|95|5|h|Thanos with the full Infinity Gauntlet in the comics. He could do anything he wanted to the universe.|Beat Eternity and every cosmic being in the universe;Erased half of all life with a snap|
+Knull|90|5||The god of the symbiotes. He made darkness and the first symbiote blade and killed Celestials with it.|Killed a Celestial with his sword;Covered the Earth in darkness|Fans argue Knull vs Galactus. Knull killed Celestials, so many pick Knull.
+Living Tribunal|96|6|h|The judge of the whole multiverse, serving only TOAA.|Can judge and erase entire realities;Ordered that the Infinity Gems could never be used together again|The Beyonders killed one Living Tribunal. Fans debate if that was the real one or one of many.
+TOAA|100|7|h|The One Above All: the creator of everything in Marvel. All-powerful and all-knowing.|Created the whole multiverse;Is above all cosmic beings|Some fans argue that the writers (Stan Lee) are above TOAA.
+TOBA|99|7|h|The One Below All: TOAA's dark opposite. It rules the Below-Place and can bring back the dead.|Corrupted the Hulk and the Below-Place;Is the counterpart of TOAA itself|Fans argue a lot about TOAA vs TOBA. Most say TOAA is above.
+TOBA Hulk|88|4|r|The Hulk taken over by the One Below All in Immortal Hulk. He cannot really die.|Turned the Hulk into a giant monster that tried to break the world;Brought the Hulk back from death again and again|
+Stan Lee|103|8|hb|The writer. He made up Spider-Man, the X-Men, the Fantastic Four and tons more. He can just write the fight ending.|Created the Marvel universe;Can rewrite any character|The joke from the meme: the writer is above TOAA because he wrote TOAA.
+Marvel Studios|101|8|h|The film studio behind the MCU. It decides who lives, dies or gets recast.|Made the whole MCU;Can retcon anyone|
+Disney|102|8|h|The company that owns Marvel, the writers and the studio. It owns everyone on the board.|Owns Marvel, Star Wars and Fox;Can cancel anything|
+Beyonder|94|6|h|The Beyonder from the first Secret Wars. A being from beyond the multiverse who could do almost anything.|Built Battleworld for the first Secret Wars;Wiped out a galaxy by himself in Secret Wars II|Later comics made him weaker. Fans still argue how strong the real Beyonder was.
+The Beyonders|97|6|h|A whole race of beings from outside the multiverse. They wiped out the multiverse and killed the Living Tribunal.|Killed the Living Tribunal;Wiped out every cosmic being|
+Franklin Richards|92|6|h|The son of Mister Fantastic. He can make whole universes and rewrite reality.|Made a pocket universe to save the heroes;Brought back the whole multiverse with Reed|Fans argue whether Franklin's full power would beat the Living Tribunal.
+Galactus|91|5||The devourer of worlds. He eats planets and controls the Power Cosmic.|Ate hundreds of planets;Restored a dead universe as the Lifebringer|Fans argue whether Galactus is above or below the cosmic beings like Eternity. He is usually just below.
+Silver Surfer|84|3||Galactus's old herald. Flies faster than light and uses the Power Cosmic.|Fought Thanos and Galactus;Destroyed a planet by himself|Fans argue Silver Surfer vs Thor. They have fought to draws many times.
+Sentry (comics)|87|3|r|A hero with the power of a million exploding suns. He can also bring himself back from death.|Ripped Ares in half;Came back after being torn apart|Fans argue Sentry vs World Breaker Hulk. In the comic Hulk won.
+Rune King Thor|92|5|h|Thor after he took Odin's power and learned the secrets of the runes. He knows all things.|Beat the Norns that made Ragnarok;Destroyed the cycle of the gods|
+World Breaker Hulk|88|3|r|The Hulk at his angriest. Every step he took nearly broke the planet.|Beat Sentry, Iron Man and Black Bolt;Could split the Earth|Fans argue World Breaker Hulk vs Thor. Hulk usually wins on pure strength.
+Phoenix|92|5||The Phoenix Force: the cosmic fire of life and death. It can wipe out stars and rebuild them.|Ate a star with a whole solar system;Beat Thanos as the Phoenix|Fans argue the Phoenix Force vs Galactus. Most give it to the Phoenix.
+Old Man Logan|62|1|r|Wolverine from a future gone wrong. Older, slower, still very hard to kill.|Killed the X-Men by mistake;Beat Red Skull|
+Superior Spider-Man|68|1|b|Doctor Octopus in Peter Parker's body. Smarter and meaner Spider-Man.|Beat Spider-Man's villains in weeks;Built spider-bots everywhere|
+Magneto|80|3||The master of magnetism. He can rip metal and the Earth's magnetic field apart.|Ripped the metal out of Wolverine;Dragged an asteroid|
+Apocalypse|84|3|r|One of the first mutants. He can change his body into anything and is very hard to kill.|Took over the world in Age of Apocalypse;Beat the X-Men again and again|
+Mephisto|86|4|h|The ruler of hell. He makes deals and can rewrite parts of reality.|Erased Peter Parker and Mary Jane's marriage from history;Rules his own hell dimension and has a whole council of Mephistos|
+Odin|90|4||The All-Father of Asgard. The Odinforce lets him fight Celestials.|Fought the Celestials;Banished Surtur for ages|Fans argue Odin vs Zeus. Marvel usually shows Odin as stronger.
+Kang the Conqueror|82|3|hb|A time traveler and conqueror with future tech.|Took over whole timelines;Beat the Avengers again and again|
+Gladiator|84|3||The leader of the Shi'ar Imperial Guard. His power grows with his confidence.|Fought the Avengers and the X-Men to a standstill;Flies faster than light|Fans argue Gladiator vs Sentry. They are very close.
+Molecule Man|95|6|h|Owen Reece can control every molecule. The Beyonders made him as a bomb.|Helped Doom kill the Beyonders;Held the whole multiverse together|Fans call him one of the most underrated characters: he helped kill the Beyonders.
+Sorcerer Supreme|84|4|h|Doctor Strange in the comics, the strongest magic user on Earth.|Beat Dormammu many times;Has the Eye of Agamotto|
+Squirrel Girl|62|1|h|A girl with squirrel powers who has somehow beaten Thanos, Galactus and more.|Beat Thanos (off panel);Beat Galactus by talking|The comics joke that she is unbeatable. Fans don't take it seriously.
+Mister Fantastic|70|1|b|One of the smartest people in Marvel. Stretchy body, endless gadgets.|Made Galactus back down with the Ultimate Nullifier;Rebuilt the whole multiverse after Secret Wars|
+Namor|74|2||The king of Atlantis. Super strong, can fly and gets stronger in water.|Fought the Avengers;Flooded parts of New York|
+Black Bolt|84|3||The Inhuman king. His voice can wreck a planet if he whispers.|Wiped out a Skrull fleet with one scream;Can level a city with a whisper|
+Hercules|82|3||The Greek god of strength.|Fought the Hulk many times;One of the strongest gods on Olympus|
+Eternity|93|5||The whole universe as a being.|Is the universe itself;Was beaten by Infinity Thanos|
+War Machine|58|1||Rhodey in a heavier armor with more guns.|Fought Thanos's army;Helped beat Ultron|
+Wasp|50|1||Hope van Dyne can shrink, fly and sting.|Fought Ghost and Thanos's army;Can shrink and sting at the same time|
+Yelena|40|0||A Black Widow assassin.|Fought Natasha to a draw;Survived the Red Room|
+Red Guardian|44|1||Russia's super-soldier answer to Captain America.|Broke out of a Russian prison;Has super-soldier strength|
+Kate Bishop|34|0||A young archer trained by Hawkeye.|Fought Yelena;Saved the Christmas party|
+Shuri|48|1|b|Wakanda's genius princess who became Black Panther.|Built the Wakandan tech;Beat Namor|
+Mantis|42|1|h|An empath who can put anyone to sleep by touching them.|Put Ego to sleep;Held Thanos down|
+Yondu|46|0||A space pirate with an arrow he controls by whistling.|Killed a ship of pirates in seconds;Saved Peter|
+Korg|42|1||A big rock warrior.|Started a rebellion;Played video games with Thor|
+Ronan|72|2||Ronan with the Power Stone. His hammer could wipe out a planet.|Held the Power Stone;Fought the Guardians|
+Kaecilius|56|2|h|A sorcerer who works for Dormammu.|Bent the Mirror Dimension;Killed the Ancient One|
+Abomination|62|2|r|Emil Blonsky as a huge monster.|Fought the Hulk;Beat a lot of soldiers|
+Zemo|40|0|b|A planner who broke up the Avengers without powers.|Broke up the Avengers;Beat Bucky's code|
+Professor X (film)|60|1|hb|The world's strongest telepath (movie).|Found every mutant on Earth with Cerebro;Fought Apocalypse inside his own mind|
+Magneto (film)|70|2||Magneto in the movies.|Moved a stadium;Lifted the Golden Gate Bridge|
+Cable (film)|56|1||A future soldier with time travel.|Fought Deadpool;Shot through a wall|
+Domino|55|1|h|Her power is luck.|Survived a whole highway chase by pure luck;Nothing ever goes wrong for her|
+Electro|62|2||Electricity guy (movie).|Blacked out New York's power grid;Fought Spider-Man|
+Green Goblin (film)|56|1||Norman Osborn on a glider with bombs.|Killed Aunt May;Fought three Spider-Men at once|
+Doc Ock (film)|58|1||Otto Octavius with four metal arms.|Fought Spider-Man on a train;Built a fusion reactor|
+Sandman|62|2|r|A man made of sand who can turn into a giant.|Fought Spider-Man to a standstill;Turned into a giant sand monster|
+Venom (film)|64|1|r|Eddie Brock with a hungry alien symbiote.|Ate many bad guys;Fought Carnage|
+Captain Carter|58|1||Peggy Carter with the super-soldier serum.|Beat Hydra;Fought Infinity Ultron's army|
+Strange Supreme|89|5|h|Doctor Strange who broke his universe trying to save the woman he loved.|Destroyed his own universe;Helped beat Infinity Ultron|
+Infinity|92|5||The cosmic entity of space.|Is the space of the universe;Was beaten by Infinity Thanos|
+Lord Chaos|93|5||A cosmic being of chaos.|Keeps the universe in balance with Master Order;Was beaten by Infinity Thanos|
+Master Order|93|5||The cosmic being of order.|Keeps the universe in balance with Lord Chaos;Was beaten by Infinity Thanos|
+Death|92|5||The cosmic being of death.|Is death itself;Thanos killed half the universe to impress her|
+Oblivion|93|5||The cosmic being of nothing.|The being of nothing that was before everything;Has erased whole realities|
+Arishem|88|4||The leader of the Celestials in the movies.|Made Earth with a Celestial seed;Took the Eternals for judgment|
+The Stranger|86|4|h|A cosmic being who collects other beings.|Turned a whole planet into his lab;Has captured heroes for experiments|
+The Watcher|82|4||A Watcher who swore to not interfere.|Watched every reality;Fought Infinity Ultron|
+The Collector|70|2||An Elder of the Universe who collects things.|Had the Reality Stone;Owns a huge collection|
+The Grandmaster|76|3|h|An Elder of the Universe who plays games with whole worlds.|Played Death for a life and won;Runs the Contest of Champions|
+Adam Warlock|88|4|r|A perfect being made to save the universe.|Held the Infinity Gauntlet;Beat Magus|
+Magus|89|4|h|Adam's evil future self.|Copied the Infinity Gauntlet;Led a galaxy-wide church|
+Quasar|80|3||The protector of the universe with the Quantum Bands.|Fought Thanos;Beat Maelstrom|
+Nova Prime|80|3||The Nova Force: a whole army's power in one person.|Held the Nova Force;Fought Annihilus|
+Cosmic Ghost Rider|84|3|r|Frank Castle with Hellfire and the Power Cosmic.|Herald of Galactus;Fought Thanos|
+Ghost Rider|80|3|r|The Spirit of Vengeance with a hellfire skull.|Beat Mephisto;Penance Stare that burns your soul|
+Venom|74|2|r|Eddie Brock and the symbiote in the comics.|Beat Spider-Man again and again;Beat Knull|
+Carnage|76|2|r|Cletus Kasady with a red, crazier symbiote.|Took over a whole town in Carnage USA;Fought Venom and Spider-Man together|
+Red Hulk|80|3||General Ross as a Hulk who absorbs energy.|Beat Hulk;Punched the Watcher|
+Maestro|88|3|r|The Hulk from a future where he is the king.|Ruled the ruins of Earth after a nuclear war;Absorbed the radiation and became even stronger|
+Immortal Hulk|87|3|r|The Hulk who cannot die. Every time he is killed he comes back at night.|Came back from death every night;Fought off the One Below All in the Below-Place|
+Dark Phoenix|90|4||Jean Grey taken over by the Phoenix Force.|Ate a star;Beat the X-Men|
+Professor X|72|2|hb|Charles Xavier, the world's strongest telepath.|Built the mutant nation of Krakoa;Can link to every mind on Earth with Cerebro|
+Onslaught|88|4|h|A psychic monster made from Xavier and Magneto.|Beat the Avengers and the Fantastic Four together;Took over the world|
+Storm|78|3||Ororo Munroe: control over weather. An Omega mutant.|Controlled the weather across a whole planet as an Omega mutant;Beat Callisto to lead the Morlocks|
+Cyclops|66|2|b|Optic blasts and a brilliant team leader.|Led the X-Men for years;Became one of the Phoenix Five|
+Gambit|66|2||A thief who charges things with energy.|Was one of Apocalypse's Horsemen;Can charge anything he touches to explode|
+Rogue|76|2||She takes powers from anyone she touches.|Took Ms. Marvel's powers for years;Can borrow any power she touches|
+Nightcrawler|62|1||A teleporter and sword fighter.|Teleported the X-Men out of danger many times;One of the best sword fighters on the team|
+Colossus|70|2||A man who turns to steel.|Held a piece of the Phoenix Force;Became the Juggernaut once|
+Iceman|78|3||An Omega mutant who can freeze anything.|Froze a whole city block solid;Omega mutant who can control all ice|
+Emma Frost|70|2|h|A strong telepath who turns into diamond.|Held a piece of the Phoenix Force;Ran the Hellfire Club|
+Cable|80|3|r|Nathan Summers: a time-traveling soldier with telekinesis.|Fought Apocalypse across time;Can move ships with his mind|
+Bishop|66|2||A cop from the future who absorbs energy.|Hunted Hope Summers across time;Absorbs energy and fires it back|
+X-23|60|1|r|Laura Kinney, Wolverine's clone.|Beat Wolverine;Killed many villains|
+Sabretooth|60|1|r|A brutal mutant with claws and a healing factor.|Killed Wolverine's love;Fought Wolverine|
+Juggernaut|76|2||Cain Marko: once he starts moving, nothing can stop him.|Ran through a mountain;Beat the X-Men|
+Mister Sinister|76|2|b|A mad scientist who plays with mutant genes.|Made Madelyne Pryor;Ran experiments on the Summers family|
+Exodus|84|3|h|An Omega mutant with telepathy and telekinesis.|Healed Magneto's mind;Fought all the X-Men at once|
+Legion|88|4|h|Xavier's son with dozens of personalities, each with a power.|Changed the timeline by killing Xavier;Made the Age of Apocalypse|
+X-Man|86|4|h|Nate Grey, a super-powered mutant from another world.|Rewrote reality in Age of X-Man;One of the strongest psychics alive|
+Magik|80|3|h|Illyana Rasputina, the ruler of Limbo with a soul sword.|Beat Belasco;Ruled Limbo|
+Quicksilver|58|1||The fastest mutant.|Ran around the world in seconds;Fought the Avengers as a villain|
+Daredevil|52|1||Matt Murdock: a blind lawyer whose other senses are super sharp. One of the best street fighters.|Fought the Hand ninjas alone;Beat Bullseye many times|
+Punisher|46|0||Frank Castle: a soldier at war with crime. No powers, just guns and planning.|Took out whole crime families;Has fought Spider-Man and Daredevil|
+Elektra|50|1||A deadly ninja assassin brought back from death by the Hand.|Beat Daredevil in fights;Led the Hand|
+Kingpin|46|0|b|Wilson Fisk: the crime boss of New York, much stronger than he looks.|Ran New York's crime for years;Broke Daredevil's life apart|
+Bullseye|48|0||An assassin who can turn anything into a deadly weapon. Never misses.|Killed Elektra with her own sai;Killed people with paper clips|
+Blade|60|1|r|A half-vampire who hunts vampires. Strong, fast and heals fast.|Wiped out whole vampire nests;Has survived being turned into a full vampire|
+Luke Cage|60|1||Unbreakable skin and super strength. Bullets bounce off him.|Bullets and knives bounce off his skin;Led the New Avengers|
+Iron Fist|64|1||A martial artist who can focus his chi into an unstoppable punch.|Can punch through steel with his chi;Beat the Steel Serpent for the Iron Fist|
+Jessica Jones|56|1||A private detective with super strength and flight.|Beat the Purple Man, who mind-controlled her for months;Was a member of the Avengers|
+Kraven|56|1||The greatest hunter alive, with jungle potions for strength.|Buried Spider-Man alive in Kraven's Last Hunt;Hunted many heroes|
+Green Goblin|62|1|r|Norman Osborn on a glider. A strong and crazy genius.|Killed Gwen Stacy;Ran the Dark Avengers|
+Doctor Octopus|60|1|b|Otto Octavius with four metal arms and a big brain.|Took over Peter Parker's body;Led the Sinister Six|
+Mysterio|48|0|h|A special effects expert who makes people see things that are not there.|Made Daredevil nearly go crazy;Fooled the whole world|
+Spider-Man (comics)|72|2|b|Peter Parker in the comics: can lift around 10 tons, super fast reflexes and spider-sense.|Lifted tons of rubble to escape in The Final Chapter;Beat Firelord alone|Fans argue how strong Spidey really is. He usually holds back so he does not kill anyone.
+Miles Morales|64|1||The second Spider-Man, with venom blasts and camouflage.|Beat Venom;Saved Peter Parker|
+Spider-Gwen|60|1||Gwen Stacy as Spider-Woman.|Fought Matt Murdock's Kingpin;Saved Spider-Man|
+Spider-Man 2099|62|1||Miguel O'Hara from the future with talons and fast speed.|Fought Alchemax;Saved 2099 New York|
+Cosmic Spider-Man|88|4||Peter Parker with the Enigma Force. Cosmic power.|Destroyed the Tri-Sentinel by himself;Punched the Hulk hard enough to send him flying|
+Iron Man (comics)|82|3|b|Tony Stark in the comics with armor for every job.|Built the Godkiller armor;Fought Thor and Hulk|Fans say with prep time Tony can beat almost anyone. The rating counts his armor at its usual best.
+Captain America (comics)|60|1|b|Steve Rogers in the comics: peak human and the best battle planner around.|Stood up to Infinity Thanos alone to buy time;Led the Avengers for decades|
+King Thor|94|5||Future Thor, the All-Father with Mjolnir, Odinforce and Phoenix powers.|Fought Gorr with the All-Black;Gave the Earth new life|Fans argue King Thor vs Galactus. King Thor uses Galactus as a weapon in one story.
+Jane Foster Thor|80|3||Jane Foster lifting Mjolnir.|Fought Malekith in the War of the Realms;Held off the Mangog to save Asgard|
+Beta Ray Bill|84|3||A Korbinite hero with his own hammer, Stormbreaker.|Beat Thor in a fight;Defended the Korbinite people|
+Black Panther (comics)|66|1|b|T'Challa in the comics: genius king, fighter and holder of Wakanda's tech.|Beat Doom in a fight;Saved Wakanda|
+Wolverine (comics)|66|1|r|Logan in the comics with adamantium and healing.|Survived being burned down to his skeleton by Nitro;Fought the Hulk many times|Fans argue whether his healing can survive anything. It has failed a few times.
+Deadpool (comics)|68|1|r|Wade Wilson in the comics: healing, fourth-wall breaking, and he knows it.|Killed the whole Marvel Universe in Deadpool Kills the Marvel Universe;Beat the Avengers in his own comic|
+Scarlet Witch (comics)|88|4|h|Wanda Maximoff in the comics: reality-warping chaos magic.|Said "No more mutants" and erased most mutants;Rewrote the world in House of M|Fans argue whether she is above Doctor Strange. House of M makes a strong case for Wanda.
+Ultron (comics)|78|2|b|Ultron in the comics: an adamantium robot genius.|Took over a whole planet;Beat the Avengers many times|
+Doom 2099|72|2|b|A future Doom with his own tech.|Took over America in 2099;Fought Spider-Man 2099|
+Captain Britain|82|3||The defender of Britain who can get stronger with confidence.|Fought the Juggernaut;Led the Captain Britain Corps|
+Hyperion|86|3||A hero from another Earth with super strength and atomic vision.|Fought Thor;Survived the end of his universe|
+Blue Marvel|90|4|b|Adam Brashear, a genius hero with antimatter powers.|Closed a white hole;Beat Anti-Man|Fans argue he is the strongest Avenger that nobody talks about.
+Captain Universe|88|4||The Uni-Power: the universe chooses a hero to protect it.|Chooses a new host to protect the universe;Has powered Spider-Man and the Hulk|
+Wonder Man|78|3|r|Simon Williams, a hero made of ionic energy.|Fought Thor;Came back from death|
+Ares|76|2||The Greek god of war.|Fought Hercules many times;Led armies in every war|
+Zeus|86|4||The king of the Greek gods.|Fought Odin;Beat Hercules|
+Mikaboshi|88|4|h|A god of evil from Japan.|Ate the gods of Japan;Led the Chaos War against every pantheon|
+Gorr the God Butcher|88|4||A man who killed gods with the All-Black necrosword.|Killed gods across time;Fought three Thors|
+Malekith|74|2|h|The ruler of the Dark Elves.|Burned the Nine Realms;Fought Thor|
+Surtur|88|4||A fire giant who wants to destroy Asgard.|Destroyed Asgard in the movies;Fought Odin|
+Enchantress|70|2|h|An Asgardian sorceress.|Charmed and tricked heroes many times;Led the Lethal Legion|
+Annihilus|82|3||The ruler of the Negative Zone with the Cosmic Control Rod.|Led a wave that wiped out worlds;Killed Nova Corps|
+Terrax|80|3||A herald of Galactus who can control rock.|Moved a whole city with his axe;Fought Silver Surfer|
+Firelord|80|3||A herald of Galactus with flames that can burn a planet.|Fought Thor;Fought Spider-Man|
+Ronan the Accuser|80|3||The Kree's top judge and warrior.|Led the Kree;Fought the Avengers|
+Super-Skrull|80|3||A Skrull with all four Fantastic Four powers.|Fought the Fantastic Four;Fought Annihilus|
+Korvac|90|5|h|A man who became a god after he took the Power Cosmic.|Beat the Avengers in the Korvac Saga;Wanted to reshape the whole universe|
+The Maker|66|1|b|An evil Reed Richards from another world.|Destroyed his own world;Outsmarted the Illuminati|
+Immortus|80|3|h|A future Kang who guards time.|Erased timelines;Beat the Avengers|
+Shuma-Gorath|88|4|h|A huge demon of chaos.|Fought Doctor Strange;Took over worlds|
+Chthon|86|4|h|An elder god of chaos magic.|Wrote the Darkhold;Took over Wanda|
+Nightmare|74|3|h|The ruler of dreams.|Fought Doctor Strange in dreams;Took over minds|
+Doctor Voodoo|82|3|h|Jericho Drumm as Sorcerer Supreme.|Fought Agamotto;Can command the spirits of the dead|
+Clea|78|3|h|A sorceress from the Dark Dimension.|Ruled the Dark Dimension;Beat Dormammu|
+Ancient One|80|3|h|The old Sorcerer Supreme.|Fought Dormammu for centuries;Trained Doctor Strange|
+Mar-Vell|78|3||The first Captain Marvel, a Kree hero.|Beat Thanos;Saved the universe|
+Genis-Vell|86|4||Mar-Vell's son with cosmic awareness.|Destroyed and remade the universe;Went crazy|
+Ms. Marvel|52|1||Kamala Khan, who can stretch and change size.|Beat the Inventor;Joined the Avengers|
+She-Hulk|70|2||Jennifer Walters, Hulk's cousin who keeps her mind.|Beat Titania;Fought the Hulk|
+Hulkling|84|3||Teddy Altman, a Kree-Skrull prince.|Ruled the Kree-Skrull empire;Fought the Young Avengers' enemies|
+Wiccan|82|3|h|Billy Kaplan, Wanda's son with reality magic.|Will become the Demiurge, the god of all magic;Can cast any spell he can say|
+Invisible Woman|80|3||Sue Storm, invisible and with huge force fields.|Held back a whole army with a force field;Called the most powerful member of the FF by Reed|
+Human Torch|72|2||Johnny Storm can burst into flames and fly.|Went supernova;Beat Annihilus|
+The Thing|64|2||Ben Grimm, a rock monster with super strength.|Fought the Hulk many times;Beat the Champion in a boxing match|
+Valeria Richards|52|0|b|A child genius, smarter than her dad.|Outsmarted Doctor Doom;Is smarter than Reed Richards|
+Moon Girl|50|0|b|Lunella Lafayette, the smartest person in Marvel, with a dinosaur.|Named the smartest person in the Marvel Universe;Partners with Devil Dinosaur|
+Ikaris|82|3||An Eternal with laser eyes and flight.|Fought the Deviants;Flew into the sun|
+Sersi|76|3|h|An Eternal who can turn things into other things.|Turned a statue to flowers;Beat the Deviants|
+Supreme Intelligence|66|2|b|The leader of the Kree, a giant AI.|Ruled the Kree;Planned many wars|
+Red Skull|42|0|b|A Nazi leader and Captain America's enemy.|Took over Xavier's brain;Ran Hydra|
+Baron Zemo|42|0|b|A planner who leads the Masters of Evil.|Beat the Avengers;Led the Thunderbolts|
+Taskmaster|54|1||He copies any fighting style he sees.|Has fought Captain America to a draw;Copies any fighting style he sees|
+M.O.D.O.K.|66|2|hb|A giant head with psychic powers.|Took over AIM;Has fought Iron Man many times|
+Howard the Duck|30|0||A duck from another world.|Survived the Thanos snap;Was in the MCU|
+Gwenpool|70|1|h|A comic fan who knows she is in a comic and can mess with it.|Jumped between comic panels;Knows she is in a comic and uses it|The comics say she is very strong because she knows she is fiction.
+Mister Immortal|40|0|r|A man who cannot die.|Came back from many deaths;Led the Great Lakes Avengers|`.split('\n').forEach(l=>{const[n,o,sc,fl,sh,ft,db]=l.split('|'),c=CH[id(n)];if(!c)return;c.o=+o;c.sc=+sc;c.fl=fl;c.sh=sh;c.ft=ft?ft.split(';'):[];c.db=db||''});
+CH.forEach(c=>{if(c.sc==null){c.sc=c.o>=97?6:c.o>=90?5:c.o>=84?4:c.o>=76?3:c.o>=62?2:c.o>=46?1:0;c.fl='';c.sh='';c.ft=[];c.db=''}});
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const draw=(p,ex)=>{const all=CH.map((c,i)=>i).filter(i=>!ex.includes(i));const a=all.filter(i=>p==='all'||CH[i].s===p);const pool=a.length?a:all;return pool[Math.random()*pool.length|0]};
 document.getElementById('count').textContent=`${CH.length} characters: ${CH.filter(c=>c.s==='F').length} movie, ${CH.filter(c=>c.s==='C').length} comic.`;
@@ -948,7 +1178,7 @@ function spinPair(used,cb){const[p1,p2]=pp();const a=draw(p1,used),b=draw(p2,[..
 /* ---------- whole-team brawl ---------- */
 function brawl(A,B,ia,ib){const mk=(x,ix)=>x.map((o,k)=>({o,k,i:ix?ix[k]:null,hp:100,ko:0,out:false})),a=mk(A,ia),b=mk(B,ib),top=t=>t.filter(x=>!x.out).sort((p,q)=>q.o-p.o)[0],log=[];
   for(let n=0;n<64;n++){const x=top(a),y=top(b);if(!x||!y)break;
-    const cx=X.ctr&&x.i!=null&&y.i!=null?ctr(x.i,y.i):{v:0,why:[]},cy=X.ctr&&x.i!=null&&y.i!=null?ctr(y.i,x.i):{v:0,why:[]},wx=Math.round((100-x.hp)/10),wy=Math.round((100-y.hp)/10),ex=x.o+cx.v-wx,ey=y.o+cy.v-wy;
+    const cx=x.i!=null&&y.i!=null?edge(x.i,y.i):{v:0,why:[]},cy=x.i!=null&&y.i!=null?edge(y.i,x.i):{v:0,why:[]},wx=Math.round((100-x.hp)/10),wy=Math.round((100-y.hp)/10),ex=x.o+cx.v-wx,ey=y.o+cy.v-wy;
     if(ex===ey){x.out=y.out=true;x.hp=y.hp=0;log.push({x:x.k,y:y.k,ex,ey,w:0,d:0,wx,wy});continue}
     const xw=ex>ey,[w,l]=xw?[x,y]:[y,x];l.out=true;l.hp=0;w.ko++;const d=Math.round(100*Math.exp(-Math.abs(ex-ey)/6));w.hp-=d;if(w.hp<=0){w.hp=0;w.out=true}
     log.push({x:x.k,y:y.k,ex,ey,w:xw?1:-1,d,hp:w.hp,why:(xw?cx:cy).why,wx,wy})}
@@ -1059,11 +1289,11 @@ function guess(i){const v=S.v;let ok;if(isTeam(v)){const B=vsBrawl(v);ok=B.win==
 
 /* ---------- extras: switches ---------- */
 const MODES=[['draft','Team draft'],['build','Stat build'],['fusion','Fusions'],['rank','Blind rank'],['versus','Versus'],['tourney','Tournament'],['daily','Daily'],['guess','Guess who'],['hilo','Higher or lower'],['budget','Budget'],['gaunt','Gauntlet']];
-const XD={modes:Object.fromEntries(MODES.map(m=>[m[0],true])),ctr:true,syn:true,arena:true,rep:'btn',shiny:true,art:'ink',rec:false,crop:true};
+const XD={modes:Object.fromEntries(MODES.map(m=>[m[0],true])),ctr:true,syn:true,arena:true,rep:'btn',shiny:true,art:'ink',rec:false,crop:true,mu:true};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const X=Object.assign({},XD,store.get('dd-x')||{});X.modes=Object.assign({},XD.modes,X.modes||{});
 const saveX=()=>store.set('dd-x',X);
-const XOPTS={ctr:[[true,'On'],[false,'Off']],syn:[[true,'On'],[false,'Off']],arena:[[true,'On'],[false,'Off']],rep:[['auto','Auto-play'],['btn','Button'],['off','Off']],shiny:[[true,'On'],[false,'Off']],art:[['ink','Comic ink'],['classic','Classic']],rec:[[false,'Off'],[true,'On']],crop:[[true,'On'],[false,'Off']]};
+const XOPTS={ctr:[[true,'On'],[false,'Off']],syn:[[true,'On'],[false,'Off']],arena:[[true,'On'],[false,'Off']],rep:[['auto','Auto-play'],['btn','Button'],['off','Off']],shiny:[[true,'On'],[false,'Off']],art:[['ink','Comic ink'],['classic','Classic']],rec:[[false,'Off'],[true,'On']],crop:[[true,'On'],[false,'Off']],mu:[[true,'On'],[false,'Off']]};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- counters, synergy, arenas ---------- */
@@ -1112,17 +1342,26 @@ const ARENAS=[{n:'Asgard',d:'gods +4',f:i=>TAG.god.has(i)?4:0},{n:'Atlantis',d:'
  {n:'Mephisto’s realm',d:'demons and Ghost Riders +5',f:i=>TAG.demon.has(i)||/Ghost Rider/.test(CH[i].n)?5:0},{n:'Sakaar',d:'Hulks +4, Korg and Valkyrie +3',f:i=>TAG.hulk.has(i)?4:/^(Korg|Valkyrie)$/.test(CH[i].n)?3:0},
  {n:'Battleworld',d:'no home advantage',f:()=>0}];
 function ctr(i,j){let v=0;const why=[];for(const[a,b,n,t]of CTR)if(a.has(i)&&b.has(j)){v+=n;why.push(t)}return{v,why}}
+function edge(i,j){let v=0;const why=[],a=CH[i],b=CH[j];if(X.ctr){const c=ctr(i,j);v+=c.v;why.push(...c.why)}
+  if(X.mu){const g=a.sc-b.sc;
+    if(g>=2){v+=25;why.push(`${SCN[a.sc]} vs ${SCN[b.sc].toLowerCase()}, way out of their league`)}
+    else if(g>-2&&Math.max(a.sc,b.sc)<=5){const h=x=>x.fl.includes('h'),br=x=>x.fl.includes('b'),rg=x=>x.fl.includes('r');
+      if(h(a)&&!h(b)){v+=4;why.push('can warp reality, minds or magic')}
+      if(a.st[3]-b.st[3]>=25){v+=3;why.push('much faster')}
+      if(br(a)&&!br(b)){v+=2;why.push('out-plans them')}
+      if(rg(a)&&!rg(b)){v+=2;why.push('keeps healing and getting back up')}}}
+  return{v,why}}
 function syn(i,team){let v=0,g=null;if(!team)return{v,g};for(const[n,s]of GROUPS){if(!s.has(i))continue;const c=team.filter(x=>s.has(x)).length,b=c>=3?4:c>=2?2:0;if(b>v){v=b;g=n}}return{v,g}}
 const arOf=st=>{if(!X.arena||!st)return null;if(st.ar==null)st.ar=Math.random()*ARENAS.length|0;return st.ar};
 const arB=(i,ar)=>X.arena&&ar!=null?ARENAS[ar].f(i):0;
 const base=(i,team,ar)=>CH[i].o+(X.syn&&team?syn(i,team).v:0)+arB(i,ar);
-const duel=(i,j,ar,ti,tj)=>[base(i,ti,ar)+(X.ctr?ctr(i,j).v:0),base(j,tj,ar)+(X.ctr?ctr(j,i).v:0)];
+const duel=(i,j,ar,ti,tj)=>[base(i,ti,ar)+edge(i,j).v,base(j,tj,ar)+edge(j,i).v];
 const arChip=ar=>X.arena&&ar!=null?`<div class="arena o">Arena: <b>${ARENAS[ar].n}</b><span>${ARENAS[ar].d}</span></div>`:'';
 function notes(pairs,ar,teams){const out=[];
-  if(X.ctr)pairs.forEach(([i,j])=>[[i,j],[j,i]].forEach(([p,q])=>{const c=ctr(p,q);if(c.v)out.push(`${CH[p].n} +${c.v} vs ${CH[q].n}: ${c.why.join(', ')}`)}));
+  if(X.ctr||X.mu)pairs.forEach(([i,j])=>[[i,j],[j,i]].forEach(([p,q])=>{const c=edge(p,q);if(c.v)out.push(`${CH[p].n} +${c.v} vs ${CH[q].n}: ${c.why.join(', ')}`)}));
   if(X.syn)teams.forEach(t=>{const by={};t.forEach(i=>{const s=syn(i,t);if(s.v)(by[s.g]=by[s.g]||{v:s.v,m:[]}).m.push(CH[i].n)});for(const g in by)out.push(`${g} synergy +${by[g].v}: ${by[g].m.join(', ')}`)});
   if(X.arena&&ar!=null){const A=ARENAS[ar],hit=[...new Set(teams.flat())].filter(i=>A.f(i));if(hit.length)out.push(`${A.n}: ${hit.map(i=>`${CH[i].n} ${A.f(i)>0?'+':''}${A.f(i)}`).join(', ')}`)}
-  const u=[...new Set(out)];return u.length?`<div class="boost">${u.slice(0,6).map(x=>`<div>${esc(x)}</div>`).join('')}</div>`:''}
+  const u=[...new Set(out)];return u.length?`<div class="boost">${u.slice(0,8).map(x=>`<div>${esc(x)}</div>`).join('')}</div>`:''}
 const cols=(a,b,ha,hb)=>`<div class="cols"><div><h2 class="lh o">${ha}</h2><ol class="lst o">${a}</ol></div><div><h2 class="lh o">${hb}</h2><ol class="lst o">${b}</ol></div></div>`;
 function twoTeams(A,Bt,la,lb,ar,key){const ea=A.map(i=>base(i,A,ar)),eb=Bt.map(i=>base(i,Bt,ar));let html,vd;
   if(S.fight==='team'){const B=brawl(ea,eb,A,Bt);REP={B,key,ta:la,tb:lb,ca:k=>A[k],cb:k=>Bt[k],la:k=>CH[A[k]].n,lb:k=>CH[Bt[k]].n};
@@ -1249,7 +1488,7 @@ function rGuess(){const g=S.g,c=g.ans!=null?CH[g.ans]:null,done=g.phase==='done'
   if(done&&g.pick!==g.ans)setCard(R,g.pick,{own:'Your guess'});else setCard(R,null,{label:`Score ${g.score}`});
   let html=`<div class="streak o"><b>${g.score}</b><span>points after ${g.round} ${g.round===1?'round':'rounds'}</span></div>`;
   if(c){const f=INFO[c.n]||{o:'',p:[],w:[]},best=c.st.indexOf(Math.max(...c.st));
-    const CL=[['The basics',`${c.s==='F'?'Movie':'Comic'} version · ${tierOf(c.o)} · best at ${STATS[best]}`],['Origin',redact(f.o,c.n)],['Main powers',redact(f.p.join(' · '),c.n)],['Weaknesses',redact(f.w.join(' · '),c.n)],['Picture','The picture is fully clear now.']];
+    const CL=[['The basics',`${c.s==='F'?'Movie':'Comic'} version · ${SCN[c.sc]} · best at ${STATS[best]}`],['Origin',redact(f.o,c.n)],['Main powers',redact(f.p.join(' · '),c.n)],['Weaknesses',redact(f.w.join(' · '),c.n)],['Picture','The picture is fully clear now.']];
     html+=CL.slice(0,done?4:g.clue).map(([h,t])=>`<div class="clue"><b>${h}</b>${esc(t)}</div>`).join('');
     html+=`<div class="rows o" style="margin-top:6px">${g.opts.map(i=>{const r=done?(i===g.ans?'w':i===g.pick?'l':''):'';
       return`<button class="row ${r}" data-gopt="${i}"${done?' tabindex="-1"':''}><span class="hint">${CH[i].s==='F'?'Movie':'Comic'}</span><span class="nm-t" style="--c:${CH[i].c}">${CH[i].n}</span>${done&&i===g.ans?'<span class="pill">Answer</span>':done&&i===g.pick?'<span class="pill">Wrong</span>':''}</button>`}).join('')}</div>`}
@@ -1510,26 +1749,31 @@ $('#picList').onclick=async e=>{const dr=e.target.closest('[data-draw]');if(dr){
 const errMsg=err=>{const c=err&&err.code;return c==='not_granted'?'Saving photos was not allowed.':c==='too_large'?'That photo is too big.':c==='rate_limited'?'Too many uploads at once. Try again in a minute.':(err&&err.message)||'Could not save that photo.'};
 /* ---------- who is this? ---------- */
 const BENCH=['Captain America','Spider-Man','Thor','Hulk','Scarlet Witch','Thanos','Dr. Doom','Galactus','Beyonder','TOAA'].map(id);
-const tierOf=o=>o>=97?'Top of the multiverse':o>=90?'Multiverse level':o>=84?'Cosmic level':o>=76?'Planet level':o>=66?'World-class powerhouse':o>=56?'Super-powered hero level':o>=46?'Street level, enhanced':'Peak human or below';
-function vsTag(i,j){const d=CH[i].o-CH[j].o;return d>0?`<span class="tg w">Wins by ${d}</span>`:d<0?`<span class="tg l">Loses by ${-d}</span>`:'<span class="tg">Even, double KO</span>'}
-function cmpRow(i,j,sub){const c=CH[j];return`<button class="cmp" data-who="${j}"><span><b style="color:${c.c}">${c.n}</b><small>${sub||(c.s==='F'?'Movie':'Comic')+' · overall '+c.o}</small></span>${vsTag(i,j)}</button>`}
-function whoHTML(i){const c=CH[i],f=INFO[c.n]||{o:'',p:[],w:[]},rk=1+CH.filter(x=>x.o>c.o).length;
-  const st=c.st.map((v,k)=>[v,k]),best=[...st].sort((a,b)=>b[0]-a[0])[0],worst=[...st].sort((a,b)=>a[0]-b[0])[0];
-  const bench=BENCH.filter(j=>j!==i&&j>=0),below=bench.filter(j=>CH[j].o<c.o).sort((a,b)=>CH[b].o-CH[a].o)[0],above=bench.filter(j=>CH[j].o>c.o).sort((a,b)=>CH[a].o-CH[b].o)[0];
-  const sum=above==null?`Beats every benchmark here, ${below!=null?'even '+CH[below].n:'all of them'}.`:below==null?`Below every benchmark here, even ${CH[above].n}.`:`Stronger than ${CH[below].n}, but no match for ${CH[above].n}.`;
-  const peers=CH.map((x,j)=>j).filter(j=>j!==i&&!bench.includes(j)).sort((a,b)=>Math.abs(CH[a].o-c.o)-Math.abs(CH[b].o-c.o)||CH[b].o-CH[a].o).slice(0,4);
-  const li=a=>a.map(x=>`<li>${x}</li>`).join('');
-  return`<div class="who-top"><span class="th who-pic" style="--c:${c.c}"><span class="art"></span>${pic(i)}</span><div><div class="who-n" style="color:${c.c}">${c.n}</div><div class="who-m">${c.s==='F'?'Movie version':'Comic version'} · ${tierOf(c.o)}</div><span class="ovr">Overall ${c.o} · #${rk} of ${CH.length}</span></div></div>
-  <p class="who-sum">${sum} Best at ${STATS[best[1]]} (${best[0]}), weakest in ${STATS[worst[1]]} (${worst[0]}).</p>
-  <h3>Origin</h3><p class="who-p">${f.o}</p>
+function fightVs(i,j){const e1=edge(i,j),e2=edge(j,i);return{d:(CH[i].o+e1.v)-(CH[j].o+e2.v),w:e1.why,l:e2.why}}
+function vsTag(i,j){const d=fightVs(i,j).d;return d>0?'<span class="tg w">Wins</span>':d<0?'<span class="tg l">Loses</span>':'<span class="tg">Too close</span>'}
+function cmpRow(i,j){const c=CH[j],f=fightVs(i,j),r=f.d>0?f.w:f.d<0?f.l:[];
+  const sub=r.length?(f.d>0?'Edge: ':'Their edge: ')+r.join(', '):`${SCN[c.sc]} · rating ${CH[i].o} vs ${c.o}`;
+  return`<button class="cmp" data-who="${j}"><span><b style="color:${c.c}">${esc(c.n)}</b><small>${esc(sub)}</small></span>${vsTag(i,j)}</button>`}
+function whoHTML(i){const c=CH[i],f=INFO[c.n]||{o:'',p:[],w:[]},rk=1+CH.filter(x=>x.o>c.o).length,li=a=>a.map(x=>`<li>${x}</li>`).join('');
+  const others=CH.map((x,j)=>j).filter(j=>j!==i),fv=Object.fromEntries(others.map(j=>[j,fightVs(i,j).d]));
+  const beats=others.filter(j=>fv[j]>0).sort((a,b)=>CH[b].o-CH[a].o).slice(0,3),loses=others.filter(j=>fv[j]<0).sort((a,b)=>CH[a].o-CH[b].o).slice(0,3);
+  const bench=BENCH.filter(j=>j!==i&&j>=0&&!beats.includes(j)&&!loses.includes(j));
+  const lad=SCN.map((n,k)=>`<i class="${k<=c.sc?'f':''}"></i>`).join('');
+  return`<div class="who-top"><span class="th who-pic" style="--c:${c.c}"><span class="art"></span>${pic(i)}</span><div><div class="who-n" style="color:${c.c}">${c.n}</div><div class="who-m">${c.s==='F'?'Movie version':'Comic version'} · ${SCN[c.sc]}</div><span class="ovr">Rating ${c.o} · #${rk} of ${CH.length}</span></div></div>
+  ${c.sh?`<p class="who-sum">${esc(c.sh)}</p>`:''}
+  <h3>How strong</h3><div class="lad">${lad}</div><p class="who-p"><b>${SCN[c.sc]}.</b> ${SCD[c.sc]}</p>
+  ${c.ft.length?`<h3>Best feats</h3><ul class="who-ul">${li(c.ft.map(esc))}</ul>`:''}
+  ${c.db?`<h3>Fan debate</h3><p class="who-db">${esc(c.db)}</p>`:''}
   <h3>Main powers</h3><ul class="who-ul">${li(f.p)}</ul>
-  <h3>Weaknesses and limits</h3><ul class="who-ul">${li(f.w)}</ul>
-  <h3>Stats</h3>${c.st.map((v,k)=>`<div class="sbar"><span>${STATS[k]}</span><i><b style="width:${v}%"></b></i><span>${v}</span></div>`).join('')}
-  <h3>Compared to the big names</h3>${bench.map(j=>cmpRow(i,j)).join('')}
-  <h3>Closest in power</h3>${peers.map(j=>cmpRow(i,j)).join('')}
-  <p class="fine">Fights in the game go to the higher overall rating. Tap any name to see their profile.</p>
+  <h3>Weak spots</h3><ul class="who-ul">${li(f.w)}</ul>
+  ${beats.length?`<h3>Would beat</h3>${beats.map(j=>cmpRow(i,j)).join('')}`:''}
+  ${loses.length?`<h3>Would lose to</h3>${loses.map(j=>cmpRow(i,j)).join('')}`:''}
+  ${bench.length?`<h3>Against the big names</h3>${bench.map(j=>cmpRow(i,j)).join('')}`:''}
+  <h3>Origin</h3><p class="who-p">${f.o}</p>
+  <details class="who-st"><summary>Stats</summary>${c.st.map((v,k)=>`<div class="sbar"><span>${STATS[k]}</span><i><b style="width:${v}%"></b></i><span>${v}</span></div>`).join('')}</details>
+  <p class="fine">How fights work: two or more power levels higher always wins. Otherwise the higher rating wins, plus edges for reality-warping, speed, brains, healing and counters. Tap any name to see their profile.</p>
   <button class="sm ghost" id="wBack">Search another character</button>`}
-function whoList(){const q=$('#wq').value.trim().toLowerCase(),row=i=>{const c=CH[i];return`<button class="cmp" data-who="${i}"><span style="display:flex;gap:10px;align-items:center;min-width:0"><span class="th" style="--c:${c.c};flex:none"><span class="art"></span>${pic(i)}</span><span><b style="color:${c.c}">${c.n}</b><small>${c.s==='F'?'Movie':'Comic'} · overall ${c.o}</small></span></span><span class="tg">Profile</span></button>`};
+function whoList(){const q=$('#wq').value.trim().toLowerCase(),row=i=>{const c=CH[i];return`<button class="cmp" data-who="${i}"><span style="display:flex;gap:10px;align-items:center;min-width:0"><span class="th" style="--c:${c.c};flex:none"><span class="art"></span>${pic(i)}</span><span><b style="color:${c.c}">${c.n}</b><small>${c.s==='F'?'Movie':'Comic'} · ${SCN[c.sc]} · rating ${c.o}</small></span></span><span class="tg">Profile</span></button>`};
   if(q){const hits=CH.map((c,i)=>i).filter(i=>CH[i].n.toLowerCase().includes(q));return hits.length?hits.slice(0,40).map(row).join(''):'<p class="fine">No character by that name.</p>'}
   const on=onScreen();return(X.shiny?bookBtn():'')+(on.length?`<h3>On screen now</h3>${on.map(row).join('')}`:'')+`<h3>Everyone, strongest first</h3>${CH.map((c,i)=>i).sort((a,b)=>CH[b].o-CH[a].o).map(row).join('')}`}
 function openWho(i){if(i!=null&&isNaN(i))i=null;$('#toast').hidden=true;whoSheet.hidden=false;const b=$('#wBody');
@@ -1574,7 +1818,7 @@ camBtn.onclick=async()=>{
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});cam.srcObject=stream;cam.hidden=false;await cam.play().catch(()=>{});document.body.classList.add('camon');camBtn.setAttribute('aria-pressed','true')}
   catch(e){camBtn.hidden=true;prompt.textContent='Camera not available here. Allow camera access in Safari settings to use it.'}};
 
-window.DD={get S(){return S},get busy(){return busy},render:()=>render(),pic:i=>pic(i),FRESH,CH};
+window.DD={get S(){return S},get busy(){return busy},render:()=>render(),pic:i=>pic(i),FRESH,CH,vs:(x,y)=>{const i=id(x),j=id(y),e=edge(i,j),f=edge(j,i);return[CH[i].o+e.v,CH[j].o+f.v,e.why,f.why]}};
 const start=data=>{const b0=Object.assign(seed(),{t:freshT(),g:freshG(),h:freshH(),bu:freshBu(),ga:freshGa(),hbest:0,gabest:0});S=data&&data.d?Object.assign(b0,data):b0;applyX();render();cpuMaybe();initPics()};
 try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
