@@ -367,7 +367,7 @@ Infinity Thanos|b38cff|C|96,88,85,92,98,97,98
 Knull|f0f0f0|C|80,85,88,90,99,95,99
 Living Tribunal|8f84ff|C|99,92,92,100,100,100,100
 TOAA|ffd84a|C|100,100,100,100,100,100,100
-TOBA|ff9a52|C|85,80,70,90,99,95,99
+TOBA|ff9a52|C|97,92,85,96,100,99,100
 TOBA Hulk|7fe06a|C|50,60,80,85,92,100,100
 Stan Lee|6fb8ff|C|95,90,20,20,100,15,100
 Marvel Studios|e23636|F|90,85,20,30,100,30,100
@@ -947,10 +947,10 @@ function spinPair(used,cb){const[p1,p2]=pp();const a=draw(p1,used),b=draw(p2,[..
 /* ---------- whole-team brawl ---------- */
 function brawl(A,B,ia,ib){const mk=(x,ix)=>x.map((o,k)=>({o,k,i:ix?ix[k]:null,hp:100,ko:0,out:false})),a=mk(A,ia),b=mk(B,ib),top=t=>t.filter(x=>!x.out).sort((p,q)=>q.o-p.o)[0],log=[];
   for(let n=0;n<64;n++){const x=top(a),y=top(b);if(!x||!y)break;
-    const cx=X.ctr&&x.i!=null&&y.i!=null?ctr(x.i,y.i):{v:0,why:[]},cy=X.ctr&&x.i!=null&&y.i!=null?ctr(y.i,x.i):{v:0,why:[]},ex=x.o+cx.v,ey=y.o+cy.v;
-    if(ex===ey){x.out=y.out=true;x.hp=y.hp=0;log.push({x:x.k,y:y.k,ex,ey,w:0,d:0});continue}
+    const cx=X.ctr&&x.i!=null&&y.i!=null?ctr(x.i,y.i):{v:0,why:[]},cy=X.ctr&&x.i!=null&&y.i!=null?ctr(y.i,x.i):{v:0,why:[]},wx=Math.round((100-x.hp)/10),wy=Math.round((100-y.hp)/10),ex=x.o+cx.v-wx,ey=y.o+cy.v-wy;
+    if(ex===ey){x.out=y.out=true;x.hp=y.hp=0;log.push({x:x.k,y:y.k,ex,ey,w:0,d:0,wx,wy});continue}
     const xw=ex>ey,[w,l]=xw?[x,y]:[y,x];l.out=true;l.hp=0;w.ko++;const d=Math.round(100*Math.exp(-Math.abs(ex-ey)/6));w.hp-=d;if(w.hp<=0){w.hp=0;w.out=true}
-    log.push({x:x.k,y:y.k,ex,ey,w:xw?1:-1,d,hp:w.hp,why:(xw?cx:cy).why})}
+    log.push({x:x.k,y:y.k,ex,ey,w:xw?1:-1,d,hp:w.hp,why:(xw?cx:cy).why,wx,wy})}
   const al=a.some(x=>!x.out),bl=b.some(x=>!x.out);return{a,b,win:al&&!bl?1:bl&&!al?-1:0,log}}
 const koPill=f=>`<span class="pill">${f.ko} KO</span>`;
 function brawlVerdict(B,me,them,labA,labB){const side=B.win>0?B.a:B.win<0?B.b:null;
@@ -1149,7 +1149,7 @@ function drawRep(R,s){const B=R.B,st=repState(B,s),e=s>0?B.log[s-1]:null,done=s>
   else if(!e)line=`Strongest go first: <b>${esc(R.la(cur.x))}</b> vs <b>${esc(R.lb(cur.y))}</b>`;
   else if(e.w===0)line=`<b>${esc(R.la(e.x))}</b> and <b>${esc(R.lb(e.y))}</b> knock each other out (${e.ex} – ${e.ey})`;
   else{const wn=e.w>0?R.la(e.x):R.lb(e.y),ln=e.w>0?R.lb(e.y):R.la(e.x);
-    line=`<b>${esc(wn)}</b> beats ${esc(ln)} (${Math.max(e.ex,e.ey)} – ${Math.min(e.ex,e.ey)})${e.d?`, takes ${e.d} damage`:''}${e.hp<=0?' and goes down too':''}${e.why&&e.why.length?`<small>${esc(e.why.join(', '))}</small>`:''}`}
+    line=`<b>${esc(wn)}</b> beats ${esc(ln)} (${Math.max(e.ex,e.ey)} – ${Math.min(e.ex,e.ey)})${e.d?`, takes ${e.d} damage`:''}${e.hp<=0?' and goes down too':''}${(()=>{const n=[...(e.why||[])],hw=e.w>0?e.wx:e.wy,hl=e.w>0?e.wy:e.wx;if(hl)n.push(`${ln} was already hurt (−${hl})`);if(hw)n.push(`${wn} was already hurt (−${hw})`);return n.length?`<small>${esc(n.join(', '))}</small>`:''})()}`}
   const res=done?verdict(B.win>0?`${esc(R.ta)} win the fight`:B.win<0?`${esc(R.tb)} win the fight`:'Double KO, a draw',`${B.log.length} ${B.log.length===1?'fight':'fights'}`):'';
   const col=side=>{const TT=side?B.b:B.a,hp=side?st.hb:st.ha,out=side?st.ob:st.oa;
     return`<div><h3>${esc(side?R.tb:R.ta)}</h3>${TT.map((f,k)=>`<div class="rp-f${out[k]?' out':''}${cur&&!done&&(side?cur.y:cur.x)===k?' now':''}">${esc(side?R.lb(k):R.la(k))} <small>${f.o}</small><i><b style="width:${hp[k]}%"></b></i></div>`).join('')}</div>`};
