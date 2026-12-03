@@ -159,6 +159,8 @@ button{font-family:inherit;cursor:pointer}
 .rp-f{font-size:14px;font-weight:800;margin:6px 0;overflow-wrap:anywhere}.rp-f small{color:var(--soft);font-weight:600}
 .rp-f.out{opacity:.4}.rp-f.now{color:var(--acc)}
 .rp-f i{display:block;height:6px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:3px}.rp-f i b{display:block;height:100%;background:var(--win);transition:width .5s}
+#crc{display:block;width:100%;max-width:440px;margin:0 auto;aspect-ratio:1;border-radius:10px;background:#000;touch-action:none;cursor:grab}
+.crz{display:flex;gap:10px;align-items:center;margin:12px 0;font-weight:700}.crz input{flex:1;accent-color:var(--gold,#f2c94c)}
 #dc{display:block;width:100%;max-width:440px;margin:0 auto;aspect-ratio:1;border-radius:10px;background:#fff;touch-action:none}
 .dsw{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
 .dsw button{width:38px;height:38px;border-radius:99px;border:2px solid rgba(255,255,255,.35);background:var(--c)}
@@ -237,6 +239,7 @@ body.camon::before{content:"";position:fixed;inset:0;z-index:-1;background:linea
     <div class="opt"><span>Arenas: a random battleground gives home advantage</span><div class="seg" data-x="arena"></div></div>
     <div class="opt"><span>Fight replay for whole-team fights</span><div class="seg" data-x="rep"></div></div>
     <div class="opt"><span>Shiny cards and collection book</span><div class="seg" data-x="shiny"></div></div>
+    <div class="opt"><span>Crop photos before saving</span><div class="seg" data-x="crop"></div></div>
     <div class="opt"><span>Card art</span><div class="seg" data-x="art"></div></div>
     <div class="opt"><span>Record mode: hides the buttons for clean screen recordings</span><div class="seg" data-x="rec"></div></div>
     <p class="fine">Counters, synergy and arenas change fights in team draft, versus, tournament, budget and gauntlet. Stat build, fusions, blind rank and the daily use plain ratings. Tip: in Safari, tap Share, then Add to Home Screen, to open the game like an app.</p>
@@ -255,7 +258,7 @@ body.camon::before{content:"";position:fixed;inset:0;z-index:-1;background:linea
       <div id="picList"></div>
     </div>
     <div id="bulk" hidden>
-      <div class="bk-top"><img id="bImg" alt="Photo to match"><div><b id="bCount"></b><span>Who is this? Tap their name.</span><button class="sm ghost" id="bSkip">Skip photo</button><button class="sm ghost" id="bStop">Stop</button></div></div>
+      <div class="bk-top"><img id="bImg" alt="Photo to match"><div><b id="bCount"></b><span>Who is this? Tap their name.</span><button class="sm" id="bCrop">Crop a face</button><button class="sm ghost" id="bSkip">Next photo</button><button class="sm ghost" id="bStop">Stop</button></div></div>
       <input id="bq" type="search" placeholder="Type a name" autocomplete="off" enterkeyhint="search">
       <p id="bStatus" aria-live="polite"></p>
       <div id="bList"></div>
@@ -278,6 +281,16 @@ body.camon::before{content:"";position:fixed;inset:0;z-index:-1;background:linea
     <div class="sh-h"><span>Fight replay</span><button class="done-b" data-close>Close</button></div>
     <div id="repBody" aria-live="polite"></div>
     <button class="sm ghost" id="repSkip" style="margin-top:12px">Skip to the end</button>
+  </div>
+</div>
+
+<div id="crop" class="sheet" hidden>
+  <div class="sheet-in" role="dialog" aria-label="Crop picture">
+    <div class="sh-h"><span id="crTitle">Crop</span><button class="done-b" id="crOk">Use crop</button></div>
+    <canvas id="crc" width="512" height="512" aria-label="Crop area"></canvas>
+    <label class="crz">Zoom <input type="range" id="crZ" min="1" max="10" step="0.01" value="1"></label>
+    <div class="drow"><button class="sm ghost" id="crAll">Use whole picture</button><button class="sm ghost" id="crCancel">Cancel</button></div>
+    <p class="fine">Drag to move. Pinch or use the slider to zoom in on one face. What you see in the square is what gets saved.</p>
   </div>
 </div>
 
@@ -357,6 +370,8 @@ TOAA|ffd84a|C|100,100,100,100,100,100,100
 TOBA|ff9a52|C|85,80,70,90,99,95,99
 TOBA Hulk|7fe06a|C|50,60,80,85,92,100,100
 Stan Lee|6fb8ff|C|95,90,20,20,100,15,100
+Marvel Studios|e23636|F|90,85,20,30,100,30,100
+Disney|3b6fd8|F|95,90,20,30,100,40,100
 Beyonder|4fd6d6|C|85,80,88,99,100,99,100
 Franklin Richards|5aa2ff|C|70,55,40,90,100,70,92
 Galactus|a07cff|C|90,80,60,90,98,98,98
@@ -582,6 +597,8 @@ TOAA|The One Above All, the supreme creator of the Marvel multiverse.|True omnip
 TOBA|The One Below All, the dark opposite of TOAA, tied to the gamma below-place.|Huge dark power;Controls the gamma realm;Corrupts others|The light of TOAA;Usually acts through others
 TOBA Hulk|The Hulk possessed by the One Below All in Immortal Hulk.|Unlimited strength;Immortal;Gamma corruption|Was beaten back by the real Hulk inside
 Stan Lee|The writer who co-created Spider-Man, the X-Men, the Fantastic Four and more, and appeared in many movies.|Wrote the universe;Excelsior energy;Cameo powers|Just a man in the end
+Marvel Studios|The film studio behind the MCU. A joke pick from the meme: it decides who lives, who dies and who gets a reboot.|Rewrites anyone's power level between movies;Retcons;Recasts;Can cancel a whole storyline|Box office flops;Fan backlash;Release-date delays;Answers to Disney
+Disney|The company that owns Marvel. The top joke pick: it owns the writers, the studio and every character on both teams.|Owns everyone on the board;Infinite merch money;Buys whole universes (Marvel, Star Wars, Fox)|Shareholders;Bad quarters;Lawyers cost a lot
 Beyonder|A being from beyond the multiverse who made the Secret Wars.|Near-omnipotent;Reality warping;Created Battleworld|Childlike;Doesn't understand humans;Was nerfed many times
 Franklin Richards|The son of Mister Fantastic and Invisible Woman, an Omega mutant.|Reality warping;Makes pocket universes;Almost limitless power|A kid;Needs help to control it;Often holds back
 Galactus|The last survivor of the universe before the Big Bang, who eats planets to live.|Power Cosmic;Matter changing;Planet-level force;Heralds|Must eat or die;Lost to the Ultimate Nullifier
@@ -772,7 +789,13 @@ const SKIN=['#f3cfb3','#e8b48f','#c98a62','#9c6440','#6e4429'],HAIR=['#21160f','
 const hash=s=>{let h=7;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return h};
 const mix=(hex,f)=>{const n=parseInt(hex.slice(1),16),t=f<0?0:255,p=Math.abs(f);return'#'+[n>>16,n>>8&255,n&255].map(v=>Math.round(v+(t-v)*p).toString(16).padStart(2,'0')).join('')};
 const PC={};
-function portrait(i){if(PC[i])return PC[i];
+function corpArt(i){const c=CH[i],g='p'+i,col=c.c,dk=mix(col,-.5),lt=mix(col,.35);
+ let s=`<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${g}k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lt}"/><stop offset="1" stop-color="${dk}"/></linearGradient></defs><rect width="100" height="100" fill="url(#${g}k)"/>`;
+ if(c.n==='Marvel Studios'){s+=`<rect x="18" y="40" width="64" height="44" rx="3" fill="#1b1b1b"/><path d="M18 30 L80 22 L82 34 L20 40Z" fill="#1b1b1b"/><path d="M27 29 L33 37 M41 27 L47 35 M55 25 L61 33 M69 23 L75 31" stroke="#fff" stroke-width="4"/><path d="M26 54 H74 M26 64 H62 M26 74 H68" stroke="#fff" stroke-width="3" opacity=".8"/><circle cx="74" cy="70" r="5" fill="${col}"/>`}
+ else{s+=`<path d="M22 92 V30 H46 V92Z" fill="#1d2740"/><path d="M50 92 V14 L64 8 L78 14 V92Z" fill="#26345a"/><path d="M58 8 L64 0 L70 8Z" fill="#f2c94c"/>`;for(let y=20;y<88;y+=8)for(const x of[54,61,68,73])s+=`<rect x="${x}" y="${y}" width="3" height="4" fill="#ffe7a0" opacity="${(x+y)%3?'.9':'.35'}"/>`;for(let y=36;y<88;y+=8)for(const x of[26,33,40])s+=`<rect x="${x}" y="${y}" width="3" height="4" fill="#ffe7a0" opacity="${(x*y)%5?'.85':'.3'}"/>`;s+=`<text x="34" y="27" font-size="14" text-anchor="middle" fill="#f2c94c" font-weight="800">$</text>`}
+ if(X.art==='ink')s=inkify(s,g);return s+'</svg>'}
+
+function portrait(i){if(PC[i])return PC[i];if(/^(Marvel Studios|Disney)$/.test(CH[i].n))return PC[i]=corpArt(i);
  const c=CH[i],n=c.n,h=hash(n),g='p'+i,col=c.c,dk=mix(col,-.45),lt=mix(col,.4);
  let a='face';for(const[re,v]of LOOK)if(re.test(n)){a=v;break}
  const has=k=>FL[k].test(n),brute=a==='brute'||a==='titan';
@@ -1035,11 +1058,11 @@ function guess(i){const v=S.v;let ok;if(isTeam(v)){const B=vsBrawl(v);ok=B.win==
 
 /* ---------- extras: switches ---------- */
 const MODES=[['draft','Team draft'],['build','Stat build'],['fusion','Fusions'],['rank','Blind rank'],['versus','Versus'],['tourney','Tournament'],['daily','Daily'],['guess','Guess who'],['hilo','Higher or lower'],['budget','Budget'],['gaunt','Gauntlet']];
-const XD={modes:Object.fromEntries(MODES.map(m=>[m[0],true])),ctr:true,syn:true,arena:true,rep:'btn',shiny:true,art:'ink',rec:false};
+const XD={modes:Object.fromEntries(MODES.map(m=>[m[0],true])),ctr:true,syn:true,arena:true,rep:'btn',shiny:true,art:'ink',rec:false,crop:true};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const X=Object.assign({},XD,store.get('dd-x')||{});X.modes=Object.assign({},XD.modes,X.modes||{});
 const saveX=()=>store.set('dd-x',X);
-const XOPTS={ctr:[[true,'On'],[false,'Off']],syn:[[true,'On'],[false,'Off']],arena:[[true,'On'],[false,'Off']],rep:[['auto','Auto-play'],['btn','Button'],['off','Off']],shiny:[[true,'On'],[false,'Off']],art:[['ink','Comic ink'],['classic','Classic']],rec:[[false,'Off'],[true,'On']]};
+const XOPTS={ctr:[[true,'On'],[false,'Off']],syn:[[true,'On'],[false,'Off']],arena:[[true,'On'],[false,'Off']],rep:[['auto','Auto-play'],['btn','Button'],['off','Off']],shiny:[[true,'On'],[false,'Off']],art:[['ink','Comic ink'],['classic','Classic']],rec:[[false,'Off'],[true,'On']],crop:[[true,'On'],[false,'Off']]};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- counters, synergy, arenas ---------- */
@@ -1077,7 +1100,7 @@ const GROUPS=[['Avengers',T('Iron Man','Captain America','Thor','Hulk','Black Wi
  ['Brotherhood',T('Magneto','Magneto (film)','Mystique','Sabretooth','Juggernaut','Exodus','Quicksilver','Scarlet Witch (comics)')],
  ['Sorcerers',T('Doctor Strange','Sorcerer Supreme','Strange Supreme','Wong','Ancient One','Clea','Doctor Voodoo','Scarlet Witch','Scarlet Witch (comics)','Agatha','Wiccan','Magik')],
  ['Heralds of Galactus',T('Galactus','Silver Surfer','Terrax','Firelord','Cosmic Ghost Rider')],['Wakanda',T('Black Panther','Black Panther (comics)','Shuri')],['Hulk family',TAG.hulk],
- ['Abstract beings',T('Living Tribunal','Eternity','Infinity','Death','Oblivion','Lord Chaos','Master Order')],['Kang dynasty',T('Kang the Conqueror','He Who Remains','Immortus')],
+ ['The creators',T('Stan Lee','Marvel Studios','Disney')],['Abstract beings',T('Living Tribunal','Eternity','Infinity','Death','Oblivion','Lord Chaos','Master Order')],['Kang dynasty',T('Kang the Conqueror','He Who Remains','Immortus')],
  ['Thunderbolts',T('Yelena','Red Guardian','Winter Soldier','Zemo','Baron Zemo','Taskmaster')],['Young Avengers',T('Hulkling','Wiccan','Kate Bishop','Ms. Marvel')],
  ['Symbiotes',T('Venom','Venom (film)','Carnage','Knull')],['Sinister Six',T('Green Goblin','Green Goblin (film)','Doctor Octopus','Doc Ock (film)','Vulture','Electro','Sandman','Mysterio','Kraven')],
  ['Eternals',T('Ikaris','Sersi','Arishem')],['Elders of the Universe',T('The Collector','The Grandmaster')]];
@@ -1392,6 +1415,31 @@ $('#dSave').onclick=()=>{if(!picCan||dI==null)return;const b=$('#dSave');b.disab
 const addc=$('#addc');
 $('#acPhoto').onclick=()=>{addc.hidden=true;fileIn.value='';fileIn.click()};
 $('#acDraw').onclick=()=>{addc.hidden=true;openDraw(picTarget)};
+/* ---------- crop tool ---------- */
+const crS=$('#crop'),crc=$('#crc'),crx=crc.getContext('2d'),crZ=$('#crZ');let CR=null;
+function crDraw(){if(!CR)return;const{im}=CR,base=Math.min(im.width,im.height),side=base/CR.z;
+  CR.cx=Math.max(side/2,Math.min(im.width-side/2,CR.cx));CR.cy=Math.max(side/2,Math.min(im.height-side/2,CR.cy));
+  crx.fillStyle='#000';crx.fillRect(0,0,512,512);crx.drawImage(im,CR.cx-side/2,CR.cy-side/2,side,side,0,0,512,512)}
+function crZoom(z){if(!CR)return;CR.z=Math.max(1,Math.min(10,z));crZ.value=CR.z;crDraw()}
+function cropPic(file,label){return new Promise(res=>{const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{CR={im,u,res,file,z:1,cx:im.width/2,cy:im.height*(im.height>im.width*1.2?.35:.5),pts:new Map(),d0:0,z0:1};crZ.value=1;
+    $('#crTitle').textContent=label?`Crop for ${label}`:'Crop';crS.hidden=false;crDraw()};
+  im.onerror=()=>{URL.revokeObjectURL(u);res(file)};im.src=u})}
+function crEnd(v){if(!CR)return;const r=CR.res;URL.revokeObjectURL(CR.u);CR=null;crS.hidden=true;r(v)}
+const crScale=()=>Math.min(CR.im.width,CR.im.height)/CR.z/crc.getBoundingClientRect().width;
+crc.addEventListener('pointerdown',e=>{if(!CR)return;crc.setPointerCapture(e.pointerId);CR.pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(CR.pts.size===2){const[a,b]=[...CR.pts.values()];CR.d0=Math.hypot(a.x-b.x,a.y-b.y);CR.z0=CR.z}});
+crc.addEventListener('pointermove',e=>{if(!CR||!CR.pts.has(e.pointerId))return;const p=CR.pts.get(e.pointerId);
+  if(CR.pts.size===1){const k=crScale();CR.cx-=(e.clientX-p.x)*k;CR.cy-=(e.clientY-p.y)*k;p.x=e.clientX;p.y=e.clientY;crDraw()}
+  else{p.x=e.clientX;p.y=e.clientY;const[a,b]=[...CR.pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(CR.d0)crZoom(CR.z0*d/CR.d0)}});
+const crUp=e=>{if(!CR)return;CR.pts.delete(e.pointerId);if(CR.pts.size<2)CR.d0=0};
+crc.addEventListener('pointerup',crUp);crc.addEventListener('pointercancel',crUp);
+crc.addEventListener('wheel',e=>{if(!CR)return;e.preventDefault();crZoom(CR.z*(e.deltaY<0?1.12:1/1.12))},{passive:false});
+crZ.oninput=()=>crZoom(+crZ.value);
+$('#crOk').onclick=()=>{if(!CR)return;crDraw();crc.toBlob(b=>crEnd(b||CR&&CR.file),'image/jpeg',.9)};
+$('#crAll').onclick=()=>CR&&crEnd(CR.file);
+$('#crCancel').onclick=()=>crEnd(null);
+
 
 /* ---------- settings for the extras ---------- */
 const xm=$('#xModes');xm.innerHTML=MODES.map(([m,t])=>`<button data-m="${m}">${t}</button>`).join('');
@@ -1439,14 +1487,14 @@ const sheet=$('#sheet'),picsSheet=$('#pics'),whoSheet=$('#who');
 $('#setBtn').onclick=()=>{if(!busy)sheet.hidden=false};
 $('#picBtn').onclick=()=>{if(busy)return;$('#toast').hidden=true;picsSheet.hidden=false;$('#picStatus').textContent='';BQ=[];bk=0;showBulk()};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.sheet').forEach(s=>s.hidden=true);clearTimeout(RT)});
-document.querySelectorAll('.sheet:not(#draw)').forEach(s=>s.onclick=e=>{if(e.target===s){s.hidden=true;clearTimeout(RT)}});
+document.querySelectorAll('.sheet:not(#draw):not(#crop)').forEach(s=>s.onclick=e=>{if(e.target===s){s.hidden=true;clearTimeout(RT)}});
 document.querySelectorAll('.seg[data-k]').forEach(el=>{const k=el.dataset.k;
   el.innerHTML=OPTS[k].map(([v,t],j)=>`<button data-j="${j}">${t}</button>`).join('');
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=OPTS[k][b.dataset.j][0];if(v===S[k])return;S[k]=v;(RESET[k]||[]).forEach(g=>S[g]=FRESH[g]());render()}});
 
 function onScreen(){const m=S.mode,a=m==='draft'?[...(S.d.pair||[]),...(S.d.last?S.d.last.p:[]),...S.d.my,...S.d.your]:m==='build'?[S.b.cur,S.b.opp,...S.b.slots]:m==='fusion'?[S.f.cur,S.f.last,...S.f.parts,...S.f.them]:m==='rank'?[S.r.cur,...S.r.slots]:m==='versus'?(S.v.pair||[]).flat():extraOn(m);return[...new Set(a.filter(x=>x!=null))]}
 function renderPics(){if(picsSheet.hidden)return;$('#manyBtn').hidden=!picCan;
-  $('#picNote').textContent=picMode==='cloud'?(picCan?'Photos you add are saved to this page, so everyone you share it with sees them. Pick any photo from your phone; it is cropped square.':'Only editors of this page can add photos.'):picMode==='local'?'Photos you add are saved in this browser on this device. Pick any photo from your phone; it is cropped square.':'Photos can’t be saved in this browser, so every character uses its drawn portrait.';
+  $('#picNote').textContent=picMode==='cloud'?(picCan?'Photos you add are saved to this page, so everyone you share it with sees them. Pick any photo or screenshot, then drag and zoom to crop one face. One screenshot can fill several characters: crop, tap a name, repeat.':'Only editors of this page can add photos.'):picMode==='local'?'Photos you add are saved in this browser on this device. Pick any photo or screenshot, then drag and zoom to crop one face. One screenshot can fill several characters: crop, tap a name, repeat.':'Photos can’t be saved in this browser, so every character uses its drawn portrait.';
   if(picCan)$('#picNote').textContent+=' Tap Draw to make your own fan art for any character.';const q=$('#q').value.trim().toLowerCase(),row=i=>{const c=CH[i];return`<div class="pr"><span class="th" style="--c:${c.c}"><span class="art"></span>${pic(i)}</span><span class="pn">${c.n}<small>${PICS[i]?'Your photo':'Drawn portrait'}</small></span><span class="acts">${picCan?`<button class="sm" data-add="${i}">Photo</button><button class="sm" data-draw="${i}">Draw</button>`:''}${picCan&&PICS[i]?`<button class="sm ghost" data-del="${i}">Remove</button>`:''}</span></div>`};
   let html='';
   if(q){const hits=CH.map((c,i)=>i).filter(i=>CH[i].n.toLowerCase().includes(q));html=hits.length?hits.slice(0,40).map(row).join(''):'<p class="fine">No character by that name.</p>'}
@@ -1491,14 +1539,16 @@ $('#wq').oninput=()=>{$('#wBody').innerHTML=whoList()};
 $('#wBody').onclick=e=>{if(e.target.closest('#bookBtn')){$('#wBody').innerHTML=bookHTML();whoSheet.querySelector('.sheet-in').scrollTop=0;return}const w=e.target.closest('[data-who]');if(w){openWho(+w.dataset.who);return}if(e.target.closest('#wBack')){$('#wq').value='';openWho(null);try{$('#wq').focus()}catch(x){}}};
 document.querySelectorAll('.infob').forEach(b=>b.onclick=e=>{e.stopPropagation();if(busy||!b.dataset.i)return;openWho(+b.dataset.i)});
 let tT;function say(m,keep){if(!picsSheet.hidden){$('#picStatus').textContent=m;return}const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tT);if(!keep)tT=setTimeout(()=>t.hidden=true,2600)}
-fileIn.onchange=async()=>{const f=fileIn.files&&fileIn.files[0];if(!f||picTarget==null)return;const n=CH[picTarget].n;say(`Saving photo for ${n}…`,true);
-  try{await savePic(picTarget,f);say(`Saved. ${n} now uses your photo.`)}catch(err){say(errMsg(err))}
+fileIn.onchange=async()=>{let f=fileIn.files&&fileIn.files[0];if(!f||picTarget==null)return;const t=picTarget,n=CH[t].n;
+  if(X.crop){f=await cropPic(f,n);if(!f)return}say(`Saving photo for ${n}…`,true);
+  try{await savePic(t,f);say(`Saved. ${n} now uses your photo.`)}catch(err){say(errMsg(err))}
   render();renderPics()};
 document.querySelectorAll('.addp').forEach(b=>b.onclick=e=>{e.stopPropagation();if(busy||!b.dataset.i)return;picTarget=+b.dataset.i;$('#toast').hidden=true;addc.hidden=false});
-let BQ=[],bk=0,bURL=null,bBusy=false;const fileMany=$('#fileMany');
+let BQ=[],bk=0,bURL=null,bBusy=false,bCrop=null,bCURL=null;const fileMany=$('#fileMany');
 $('#manyBtn').onclick=()=>{fileMany.value='';fileMany.click()};
 fileMany.onchange=()=>{BQ=[...(fileMany.files||[])];bk=0;showBulk()};
-function showBulk(){const on=bk<BQ.length;$('#picMain').hidden=on;$('#bulk').hidden=!on;if(bURL){URL.revokeObjectURL(bURL);bURL=null}
+function bClearCrop(){bCrop=null;if(bCURL){URL.revokeObjectURL(bCURL);bCURL=null}if(bURL)$('#bImg').src=bURL}
+function showBulk(){bCrop=null;if(bCURL){URL.revokeObjectURL(bCURL);bCURL=null}const on=bk<BQ.length;$('#picMain').hidden=on;$('#bulk').hidden=!on;if(bURL){URL.revokeObjectURL(bURL);bURL=null}
   if(!on){if(BQ.length)$('#picStatus').textContent='Done matching photos.';BQ=[];renderPics();return}
   bURL=URL.createObjectURL(BQ[bk]);$('#bImg').src=bURL;$('#bCount').textContent=`Photo ${bk+1} of ${BQ.length}`;$('#bq').value='';renderBulk()}
 const STOP=['the','img','image','photo','jpg','jpeg','png','heic','copy','screenshot','file','pic'];
@@ -1510,7 +1560,8 @@ function renderBulk(){const q=$('#bq').value.trim().toLowerCase();
   $('#bList').innerHTML=(q?'':'<h3>Suggestions, or type a name above</h3>')+(list.length?list.map(i=>`<button class="pk" data-i="${i}"><span class="th" style="--c:${CH[i].c}"><span class="art"></span>${pic(i)}</span><span>${CH[i].n}</span><small>${PICS[i]?'Replace':''}</small></button>`).join(''):'<p class="fine">No character by that name.</p>')}
 $('#bq').oninput=renderBulk;
 $('#bList').onclick=async e=>{const b=e.target.closest('.pk');if(!b||bBusy)return;bBusy=true;const i=+b.dataset.i;$('#bStatus').textContent=`Saving ${CH[i].n}…`;
-  try{await savePic(i,BQ[bk]);$('#bStatus').textContent=`Saved ${CH[i].n}.`;bk++;render();showBulk()}catch(err){$('#bStatus').textContent=errMsg(err)}bBusy=false};
+  const cropped=!!bCrop;try{await savePic(i,bCrop||BQ[bk]);if(cropped){bClearCrop();$('#bStatus').textContent=`Saved ${CH[i].n}. Crop another face from this picture, or tap Next photo.`;render();renderBulk()}else{$('#bStatus').textContent=`Saved ${CH[i].n}.`;bk++;render();showBulk()}}catch(err){$('#bStatus').textContent=errMsg(err)}bBusy=false};
+$('#bCrop').onclick=async()=>{if(bBusy||bk>=BQ.length)return;const b=await cropPic(BQ[bk]);if(!b||b===BQ[bk])return;bClearCrop();bCrop=b;bCURL=URL.createObjectURL(b);$('#bImg').src=bCURL;$('#bStatus').textContent='Cropped. Now tap who it is.'};
 $('#bSkip').onclick=()=>{if(bBusy)return;bk++;$('#bStatus').textContent='';showBulk()};
 $('#bStop').onclick=()=>{if(bBusy)return;bk=BQ.length;showBulk()};
 
