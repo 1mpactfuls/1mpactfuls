@@ -86,7 +86,7 @@ button{font-family:inherit;cursor:pointer}
 .seg button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:none;color:#fff;font-weight:800;font-size:15px}
 .seg button[aria-pressed=true]{background:#fff;color:var(--bg1);border-color:#fff}
 .fine{font-size:13px;color:var(--soft);margin:12px 0 0;line-height:1.45}
-#q{width:100%;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.25);color:#fff;font:600 16px Montserrat,sans-serif;padding:0 14px;margin:10px 0 4px}
+#q,#bq{width:100%;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.25);color:#fff;font:600 16px Montserrat,sans-serif;padding:0 14px;margin:10px 0 4px}
 .sheet h3{font-size:14px;color:var(--soft);margin:14px 0 2px;font-weight:800}
 .pr{display:grid;grid-template-columns:52px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(255,255,255,.08)}
 .th{position:relative;width:52px;height:52px;border-radius:6px;overflow:hidden;background:var(--c)}
@@ -94,7 +94,19 @@ button{font-family:inherit;cursor:pointer}
 .pn small{display:block;color:var(--soft);font-weight:600;font-size:13px}
 .sm{min-height:40px;padding:0 12px;border-radius:999px;border:0;background:#fff;color:var(--bg1);font-weight:800;font-size:14px;white-space:nowrap}
 .sm.ghost{background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);color:#fff}
-#picStatus{color:var(--acc);font-weight:800;font-size:14px;min-height:1.2em;margin:6px 0 0}
+#picStatus,#bStatus{color:var(--acc);font-weight:800;font-size:14px;min-height:1.2em;margin:6px 0 0}
+.slot{position:relative;min-width:0}
+.addp{position:absolute;left:8px;top:38px;width:40px;height:40px;border-radius:99px;border:0;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;z-index:1}
+#manyBtn{width:100%;min-height:50px;margin-top:4px;font-size:16px}
+.bk-top{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}
+#bImg{width:120px;height:120px;object-fit:cover;border-radius:8px;background:#000}
+.bk-top b{display:block;font:900 20px Montserrat,sans-serif}
+.bk-top span{display:block;color:var(--soft);margin:2px 0 8px}
+.bk-top .sm{margin:0 6px 6px 0}
+.pk{appearance:none;border:0;background:none;color:#fff;width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid rgba(255,255,255,.08);text-align:left;font:800 16px Montserrat,sans-serif;min-height:56px}
+.pk .th{width:44px;height:44px}
+.pk small{color:var(--soft);font-weight:600;font-size:13px}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);transform:translateX(-50%);background:#fff;color:var(--bg1);font-weight:800;font-size:14px;padding:10px 16px;border-radius:999px;z-index:6;width:max-content;max-width:calc(100% - 32px);text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 #cam{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);z-index:-1}
 body.camon{background:#000}
 body.camon::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(0,0,0,.25),transparent 30%,transparent 60%,rgba(0,0,0,.45))}
@@ -118,8 +130,8 @@ body.camon::before{content:"";position:fixed;inset:0;z-index:-1;background:linea
   </div>
   <div class="stage">
     <div class="cards">
-      <button class="card" id="cL" aria-label="Left card"></button>
-      <button class="card" id="cR" aria-label="Right card"></button>
+      <div class="slot"><button class="card" id="cL" aria-label="Left card"></button><button class="addp" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></button></div>
+      <div class="slot"><button class="card" id="cR" aria-label="Right card"></button><button class="addp" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></button></div>
     </div>
     <div id="panel"></div>
   </div>
@@ -146,13 +158,24 @@ body.camon::before{content:"";position:fixed;inset:0;z-index:-1;background:linea
   <div class="sheet-in" role="dialog" aria-label="Pictures">
     <div class="sh-h"><span>Pictures</span><button class="done-b" data-close>Done</button></div>
     <p class="fine" id="picNote" style="margin-top:0"></p>
-    <input id="q" type="search" placeholder="Search characters" autocomplete="off" enterkeyhint="search">
-    <p id="picStatus" aria-live="polite"></p>
-    <div id="picList"></div>
+    <div id="picMain">
+      <button class="sm" id="manyBtn" hidden>Add many photos at once</button>
+      <input id="q" type="search" placeholder="Search characters" autocomplete="off" enterkeyhint="search">
+      <p id="picStatus" aria-live="polite"></p>
+      <div id="picList"></div>
+    </div>
+    <div id="bulk" hidden>
+      <div class="bk-top"><img id="bImg" alt="Photo to match"><div><b id="bCount"></b><span>Who is this? Tap their name.</span><button class="sm ghost" id="bSkip">Skip photo</button><button class="sm ghost" id="bStop">Stop</button></div></div>
+      <input id="bq" type="search" placeholder="Type a name" autocomplete="off" enterkeyhint="search">
+      <p id="bStatus" aria-live="polite"></p>
+      <div id="bList"></div>
+    </div>
     <input type="file" id="file" accept="image/*" hidden>
+    <input type="file" id="fileMany" accept="image/*" multiple hidden>
   </div>
 </div>
 
+<div id="toast" role="status" hidden></div>
 <script>
 {
 const RAW=`Iron Man|e8574c|F|96,82,70,70,62,60,62
@@ -488,7 +511,7 @@ async function initLocal(){try{idb=await idbOpen();const q=idb.transaction('pics
   q.onsuccess=()=>{q.result.forEach(v=>{const i=id(String(v&&v.name));if(i>=0&&v.blob instanceof Blob)PICS[i]=URL.createObjectURL(v.blob)});picMode='local';picCan=true;render();renderPics()}}catch(e){picMode='none';renderPics()}}
 async function initPics(){
   if(window.claude&&typeof window.claude.use==='function'){let db=null;try{db=await window.claude.use('db')}catch(e){}
-    if(db){cloud=db;try{assetsApi=await window.claude.use('assets')}catch(e){}picMode='cloud';picCan=!!assetsApi;renderPics();
+    if(db){cloud=db;try{assetsApi=await window.claude.use('assets')}catch(e){}picMode='cloud';picCan=!!assetsApi;render();renderPics();
       db.collection('pics').onSnapshot(snap=>{for(const k in PICS)delete PICS[k];snap.docs.forEach(d=>{const v=d.data()||{},i=id(String(v.name||'')),a=String(v.asset||'');if(i>=0&&/^[A-Za-z0-9_-]{6,80}$/.test(a))PICS[i]='/_blob/'+a});render();renderPics()},()=>{});return}}
   initLocal()}
 function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();
@@ -533,7 +556,8 @@ function setCard(el,i,o){o=o||{};const c=i==null?null:CH[i];let inner,name;
   else{inner=`<span class="art"></span>${c?pic(i):'<span class="mono">?</span>'}`;name=c?c.n:(o.label||'')}
   el.style.setProperty('--c',c?c.c:'#3a1d5c');
   el.innerHTML=inner+`${c?`<span class="badge">${c.s==='F'?'Movie':'Comic'}</span>`:''}${o.own?`<span class="own">${o.own}</span>`:''}<span class="cn o">${name}</span>`;
-  el.classList.toggle('can',!!o.can);el.disabled=!o.can;el.setAttribute('aria-label',(o.can?'Pick ':'')+(name||'Empty card'))}
+  el.classList.toggle('can',!!o.can);el.disabled=!o.can;el.setAttribute('aria-label',(o.can?'Pick ':'')+(name||'Empty card'));
+  const ab=el.nextElementSibling;if(ab){const ok=!!(picCan&&c&&!o.fuse&&!busy);ab.hidden=!ok;if(ok){ab.dataset.i=i;ab.setAttribute('aria-label',(PICS[i]?'Change photo for ':'Add photo for ')+c.n)}}}
 function bar(p,label,on,v,label2){if(v)prompt.innerHTML=v;else prompt.textContent=p;go.textContent=label;go.disabled=!on;go2.hidden=!label2;if(label2)go2.textContent=label2}
 const nm=i=>{const c=i==null?null:CH[i];return`<span class="nm-t" style="--c:${c?c.c:'#fff'}">${c?c.n:''}</span>`};
 const verdict=(t,sub)=>`<div class="verdict o"><b>${t}</b><span>${sub}</span></div>`;
@@ -664,7 +688,7 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{if(busy)retu
 
 const sheet=$('#sheet'),picsSheet=$('#pics');
 $('#setBtn').onclick=()=>{if(!busy)sheet.hidden=false};
-$('#picBtn').onclick=()=>{if(busy)return;picsSheet.hidden=false;$('#picStatus').textContent='';renderPics()};
+$('#picBtn').onclick=()=>{if(busy)return;$('#toast').hidden=true;picsSheet.hidden=false;$('#picStatus').textContent='';BQ=[];bk=0;showBulk()};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{sheet.hidden=true;picsSheet.hidden=true});
 [sheet,picsSheet].forEach(s=>s.onclick=e=>{if(e.target===s)s.hidden=true});
 document.querySelectorAll('.seg').forEach(el=>{const k=el.dataset.k;
@@ -672,7 +696,7 @@ document.querySelectorAll('.seg').forEach(el=>{const k=el.dataset.k;
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=OPTS[k][b.dataset.j][0];if(v===S[k])return;S[k]=v;(RESET[k]||[]).forEach(g=>S[g]=FRESH[g]());render()}});
 
 function onScreen(){const m=S.mode,a=m==='draft'?[...(S.d.pair||[]),...(S.d.last?S.d.last.p:[]),...S.d.my,...S.d.your]:m==='build'?[S.b.cur,S.b.opp,...S.b.slots]:m==='fusion'?[S.f.cur,S.f.last,...S.f.parts,...S.f.them]:m==='rank'?[S.r.cur,...S.r.slots]:[...(S.v.pair||[])];return[...new Set(a.filter(x=>x!=null))]}
-function renderPics(){if(picsSheet.hidden)return;
+function renderPics(){if(picsSheet.hidden)return;$('#manyBtn').hidden=!picCan;
   $('#picNote').textContent=picMode==='cloud'?(picCan?'Photos you add are saved to this page, so everyone you share it with sees them. Pick any photo from your phone; it is cropped square.':'Only editors of this page can add photos.'):picMode==='local'?'Photos you add are saved in this browser on this device. Pick any photo from your phone; it is cropped square.':'Photos can’t be saved in this browser, so every character uses its drawn portrait.';
   const q=$('#q').value.trim().toLowerCase(),row=i=>{const c=CH[i];return`<div class="pr"><span class="th" style="--c:${c.c}"><span class="art"></span>${pic(i)}</span><span class="pn">${c.n}<small>${PICS[i]?'Your photo':'Drawn portrait'}</small></span>${picCan?`<button class="sm" data-add="${i}">${PICS[i]?'Change':'Add photo'}</button>`:'<span></span>'}${picCan&&PICS[i]?`<button class="sm ghost" data-del="${i}">Remove</button>`:'<span></span>'}</div>`};
   let html='';
@@ -685,10 +709,30 @@ $('#picList').onclick=async e=>{const add=e.target.closest('[data-add]'),del=e.t
   if(add){picTarget=+add.dataset.add;fileIn.value='';fileIn.click()}
   if(del){if(!del.dataset.armed){del.dataset.armed='1';del.textContent='Tap to remove';return}
     const st=$('#picStatus');st.textContent='Removing…';try{await delPic(+del.dataset.del);st.textContent='Photo removed.'}catch(err){st.textContent='Could not remove that photo.'}render();renderPics()}};
-fileIn.onchange=async()=>{const f=fileIn.files&&fileIn.files[0];if(!f||picTarget==null)return;const st=$('#picStatus');st.textContent=`Saving photo for ${CH[picTarget].n}…`;
-  try{await savePic(picTarget,f);st.textContent=`Saved. ${CH[picTarget].n} now uses your photo.`}
-  catch(err){const c=err&&err.code;st.textContent=c==='not_granted'?'Saving photos was not allowed.':c==='too_large'?'That photo is too big.':c==='rate_limited'?'Too many uploads at once. Try again in a minute.':(err&&err.message)||'Could not save that photo.'}
+const errMsg=err=>{const c=err&&err.code;return c==='not_granted'?'Saving photos was not allowed.':c==='too_large'?'That photo is too big.':c==='rate_limited'?'Too many uploads at once. Try again in a minute.':(err&&err.message)||'Could not save that photo.'};
+let tT;function say(m,keep){if(!picsSheet.hidden){$('#picStatus').textContent=m;return}const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tT);if(!keep)tT=setTimeout(()=>t.hidden=true,2600)}
+fileIn.onchange=async()=>{const f=fileIn.files&&fileIn.files[0];if(!f||picTarget==null)return;const n=CH[picTarget].n;say(`Saving photo for ${n}…`,true);
+  try{await savePic(picTarget,f);say(`Saved. ${n} now uses your photo.`)}catch(err){say(errMsg(err))}
   render();renderPics()};
+document.querySelectorAll('.addp').forEach(b=>b.onclick=e=>{e.stopPropagation();if(busy||!b.dataset.i)return;picTarget=+b.dataset.i;fileIn.value='';fileIn.click()});
+let BQ=[],bk=0,bURL=null,bBusy=false;const fileMany=$('#fileMany');
+$('#manyBtn').onclick=()=>{fileMany.value='';fileMany.click()};
+fileMany.onchange=()=>{BQ=[...(fileMany.files||[])];bk=0;showBulk()};
+function showBulk(){const on=bk<BQ.length;$('#picMain').hidden=on;$('#bulk').hidden=!on;if(bURL){URL.revokeObjectURL(bURL);bURL=null}
+  if(!on){if(BQ.length)$('#picStatus').textContent='Done matching photos.';BQ=[];renderPics();return}
+  bURL=URL.createObjectURL(BQ[bk]);$('#bImg').src=bURL;$('#bCount').textContent=`Photo ${bk+1} of ${BQ.length}`;$('#bq').value='';renderBulk()}
+const STOP=['the','img','image','photo','jpg','jpeg','png','heic','copy','screenshot','file','pic'];
+const toks=x=>slug(x).replace(/(^|-)dr(?=-|$)/g,'$1doctor').split('-').filter(t=>t.length>2&&!STOP.includes(t));
+function fileGuess(fn){const ft=new Set(toks(String(fn).replace(/\.[a-z0-9]+$/i,'')));if(!ft.size)return[];
+  return CH.map((c,i)=>{const ct=toks(c.n),m=ct.filter(t=>ft.has(t)).length;return{i,sc:m?m*10+m/ct.length*5:0}}).filter(x=>x.sc).sort((x,y)=>y.sc-x.sc).slice(0,6).map(x=>x.i)}
+function renderBulk(){const q=$('#bq').value.trim().toLowerCase();
+  const list=q?CH.map((c,i)=>i).filter(i=>CH[i].n.toLowerCase().includes(q)).slice(0,30):[...new Set([...fileGuess(BQ[bk].name),...onScreen()])].slice(0,12);
+  $('#bList').innerHTML=(q?'':'<h3>Suggestions, or type a name above</h3>')+(list.length?list.map(i=>`<button class="pk" data-i="${i}"><span class="th" style="--c:${CH[i].c}"><span class="art"></span>${pic(i)}</span><span>${CH[i].n}</span><small>${PICS[i]?'Replace':''}</small></button>`).join(''):'<p class="fine">No character by that name.</p>')}
+$('#bq').oninput=renderBulk;
+$('#bList').onclick=async e=>{const b=e.target.closest('.pk');if(!b||bBusy)return;bBusy=true;const i=+b.dataset.i;$('#bStatus').textContent=`Saving ${CH[i].n}…`;
+  try{await savePic(i,BQ[bk]);$('#bStatus').textContent=`Saved ${CH[i].n}.`;bk++;render();showBulk()}catch(err){$('#bStatus').textContent=errMsg(err)}bBusy=false};
+$('#bSkip').onclick=()=>{if(bBusy)return;bk++;$('#bStatus').textContent='';showBulk()};
+$('#bStop').onclick=()=>{if(bBusy)return;bk=BQ.length;showBulk()};
 
 const cam=$('#cam'),camBtn=$('#camBtn');let stream=null;
 const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
