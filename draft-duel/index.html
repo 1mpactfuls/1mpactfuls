@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2b1245"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2b1245"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></head><body>
 <title>Draft Duel</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -92,7 +92,7 @@ button{font-family:inherit;cursor:pointer}
 .fine{font-size:13px;color:var(--soft);margin:12px 0 0;line-height:1.45}
 #q,#bq,#wq{width:100%;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.25);color:#fff;font:600 16px Montserrat,sans-serif;padding:0 14px;margin:10px 0 4px}
 .sheet h3{font-size:14px;color:var(--soft);margin:14px 0 2px;font-weight:800}
-.pr{display:grid;grid-template-columns:52px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(255,255,255,.08)}
+.pr{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(255,255,255,.08)}
 .th{position:relative;width:52px;height:52px;border-radius:6px;overflow:hidden;background:var(--c)}
 .pn{font-weight:800}
 .pn small{display:block;color:var(--soft);font-weight:600;font-size:13px}
@@ -122,6 +122,53 @@ button{font-family:inherit;cursor:pointer}
 .tg.w{background:var(--win);color:#06220f}.tg.l{background:var(--lose);color:#2a0008}
 .who-sum{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.25);font-weight:700;line-height:1.45}
 #wBack{margin-top:14px}
+.pr .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.arena{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;justify-content:center;font-weight:800;font-size:14px;color:var(--soft);margin:-4px 0 4px}
+.arena b{color:var(--acc);font-weight:900;font-size:16px}
+.boost{margin-top:8px;font-size:13px;line-height:1.4;color:var(--soft);display:grid;gap:3px;font-weight:700}
+.boost div{padding-left:14px;position:relative}.boost div::before{content:"";position:absolute;left:2px;top:.5em;width:6px;height:6px;border-radius:99px;background:var(--acc)}
+.row.sel{background:rgba(61,220,132,.18);box-shadow:inset 0 0 0 2px rgba(61,220,132,.6)}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px}
+.tbox .lh{font-size:clamp(17px,5vw,22px)}.tbox.on .lh{color:var(--acc)}
+.lbl{font-size:14px;color:var(--soft);margin:10px 0 6px;font-weight:700}
+.seg.tn{margin:6px 0 4px}
+.tnames{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.tin{width:100%;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.25);color:#fff;font:600 16px Montserrat,sans-serif;padding:0 12px}
+.clue{background:rgba(0,0,0,.3);border-radius:12px;padding:10px 12px;margin:6px 0;line-height:1.45;font-size:15px;font-weight:600}
+.clue b{display:block;color:var(--acc);font-size:12px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
+.card.blur svg,.card.blur .ph{filter:blur(var(--b,0px));transform:scale(1.12)}
+.hpbar{height:12px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin:2px 0 10px}.hpbar b{display:block;height:100%;background:var(--win);transition:width .5s}
+.streak b small{font-size:.4em;color:var(--soft)}
+.dgrid{display:flex;justify-content:center;gap:6px;margin:6px 0 10px}.dgrid i{width:26px;height:26px;border-radius:6px;background:rgba(255,255,255,.14)}.dgrid i.w{background:var(--win)}.dgrid i.l{background:var(--lose)}
+.card.shiny{box-shadow:0 0 0 2px #fff,0 0 18px rgba(255,210,63,.75)}
+.card.shiny::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,rgba(255,120,220,.5) 40%,rgba(120,255,255,.5) 50%,rgba(255,240,120,.5) 60%,transparent 75%);background-size:300% 300%;mix-blend-mode:overlay;animation:holo 2.6s linear infinite}
+.card.shiny .badge{background:linear-gradient(90deg,#ff7ab8,#ffd84a,#4fd6d6);color:#2b1245}
+@keyframes holo{from{background-position:100% 0}to{background-position:0 100%}}
+.book{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 12px}
+.bk{appearance:none;border:0;padding:0;background:none;color:#fff;font:700 11px/1.2 Montserrat,sans-serif;text-align:center;min-width:0}
+.bk .th{display:block;width:100%;height:auto;aspect-ratio:1}
+.bk.un .th svg{filter:brightness(0);opacity:.5}
+.bk.sh .th{box-shadow:0 0 0 2px var(--acc),0 0 10px rgba(255,210,63,.6)}
+.bk>span:last-child{display:block;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rp-vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;margin:6px 0}
+.rp-vs .th{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:10px}
+.rp-vs .vs{font:900 28px Montserrat,sans-serif;color:var(--acc)}
+.rp-line{text-align:center;font-weight:700;min-height:3.2em;margin:8px 0;line-height:1.4}
+.rp-line small{display:block;color:var(--acc);font-weight:800;font-size:13px;margin-top:2px}
+.rp-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:6px}
+.rp-f{font-size:14px;font-weight:800;margin:6px 0;overflow-wrap:anywhere}.rp-f small{color:var(--soft);font-weight:600}
+.rp-f.out{opacity:.4}.rp-f.now{color:var(--acc)}
+.rp-f i{display:block;height:6px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:3px}.rp-f i b{display:block;height:100%;background:var(--win);transition:width .5s}
+#dc{display:block;width:100%;max-width:440px;margin:0 auto;aspect-ratio:1;border-radius:10px;background:#fff;touch-action:none}
+.dsw{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+.dsw button{width:38px;height:38px;border-radius:99px;border:2px solid rgba(255,255,255,.35);background:var(--c)}
+.dsw button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--acc)}
+.drow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.acb{display:grid;gap:12px;margin-top:6px}
+#recX{position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);right:6px;width:40px;height:40px;border-radius:99px;border:0;background:rgba(0,0,0,.25);color:rgba(255,255,255,.55);z-index:4;font:700 22px/1 Montserrat,sans-serif}
+body.rec .top,body.rec .infob,body.rec .addp,body.rec #rst,body.rec #go2{display:none!important}
+body.rec .go{height:46px;font-size:16px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.75);box-shadow:none}
+body.rec .prompt{opacity:.8}
 #manyBtn{width:100%;min-height:50px;margin-top:4px;font-size:16px}
 .bk-top{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}
 #bImg{width:120px;height:120px;object-fit:cover;border-radius:8px;background:#000}
@@ -136,7 +183,7 @@ button{font-family:inherit;cursor:pointer}
 body.camon{background:#000}
 body.camon::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(0,0,0,.25),transparent 30%,transparent 60%,rgba(0,0,0,.45))}
 @media(max-height:720px){.card{aspect-ratio:5/4}.mono{font-size:clamp(40px,12vw,72px)}}
-@media(prefers-reduced-motion:reduce){.card.can,.verdict b{animation:none}}
+@media(prefers-reduced-motion:reduce){.card.can,.verdict b,.card.shiny::after{animation:none}}
 </style>
 
 <video id="cam" playsinline muted autoplay hidden></video>
@@ -148,6 +195,12 @@ body.camon::before{content:"";position:fixed;inset:0;z-index:-1;background:linea
       <button data-m="fusion">Fusions</button>
       <button data-m="rank">Blind rank</button>
       <button data-m="versus">Versus</button>
+      <button data-m="tourney">Tournament</button>
+      <button data-m="daily">Daily</button>
+      <button data-m="guess">Guess who</button>
+      <button data-m="hilo">Higher or lower</button>
+      <button data-m="budget">Budget</button>
+      <button data-m="gaunt">Gauntlet</button>
     </div>
     <button class="ic" id="camBtn" hidden aria-label="Camera background" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
     <button class="ic" id="whoBtn" aria-label="Who is this? Character profiles"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
@@ -177,6 +230,16 @@ body.camon::before{content:"";position:fixed;inset:0;z-index:-1;background:linea
     <div class="opt"><span>The opponent comes from (stat build)</span><div class="seg" data-k="bOpp"></div></div>
     <div class="opt"><span>How teams fight (draft, stat build, fusions, versus)</span><div class="seg" data-k="fight"></div><p class="fine" style="margin-top:6px">1 v 1: slot 1 fights slot 1, and so on. Whole team: the strongest on each side fight first and the winner stays on, so one powerhouse can beat a whole team. Close fights wear the winner down.</p></div>
     <div class="opt"><span>Sound</span><div class="seg" data-k="sound"></div></div>
+    <h3>Extras, all optional</h3>
+    <div class="opt"><span>Game modes in the top bar (tap to show or hide)</span><div class="seg" id="xModes"></div></div>
+    <div class="opt"><span>Counters: Magneto beats metal, fire beats symbiotes and more</span><div class="seg" data-x="ctr"></div></div>
+    <div class="opt"><span>Team synergy: real teams fight better together</span><div class="seg" data-x="syn"></div></div>
+    <div class="opt"><span>Arenas: a random battleground gives home advantage</span><div class="seg" data-x="arena"></div></div>
+    <div class="opt"><span>Fight replay for whole-team fights</span><div class="seg" data-x="rep"></div></div>
+    <div class="opt"><span>Shiny cards and collection book</span><div class="seg" data-x="shiny"></div></div>
+    <div class="opt"><span>Card art</span><div class="seg" data-x="art"></div></div>
+    <div class="opt"><span>Record mode: hides the buttons for clean screen recordings</span><div class="seg" data-x="rec"></div></div>
+    <p class="fine">Counters, synergy and arenas change fights in team draft, versus, tournament, budget and gauntlet. Stat build, fusions, blind rank and the daily use plain ratings. Tip: in Safari, tap Share, then Add to Home Screen, to open the game like an app.</p>
     <p class="fine">Changing a setting starts the games it affects over. Fan-made: portraits are original drawings, and every rating is a made-up fan estimate out of 100. Argue in the comments. <span id="count"></span></p>
   </div>
 </div>
@@ -210,6 +273,34 @@ body.camon::before{content:"";position:fixed;inset:0;z-index:-1;background:linea
   </div>
 </div>
 
+<div id="rep" class="sheet" hidden>
+  <div class="sheet-in" role="dialog" aria-label="Fight replay">
+    <div class="sh-h"><span>Fight replay</span><button class="done-b" data-close>Close</button></div>
+    <div id="repBody" aria-live="polite"></div>
+    <button class="sm ghost" id="repSkip" style="margin-top:12px">Skip to the end</button>
+  </div>
+</div>
+
+<div id="addc" class="sheet" hidden>
+  <div class="sheet-in" role="dialog" aria-label="Add a picture">
+    <div class="sh-h"><span>Add a picture</span><button class="done-b" data-close>Cancel</button></div>
+    <div class="acb"><button class="go" id="acPhoto">Choose a photo</button><button class="go alt" id="acDraw">Draw fan art</button></div>
+    <p class="fine">Use photos you took, drawings you made, or fan art you have the artist’s OK to use.</p>
+  </div>
+</div>
+
+<div id="draw" class="sheet" hidden>
+  <div class="sheet-in" role="dialog" aria-label="Draw fan art">
+    <div class="sh-h"><span id="dTitle">Draw</span><button class="done-b" id="dSave">Save</button></div>
+    <canvas id="dc" width="512" height="512" aria-label="Drawing canvas"></canvas>
+    <div class="dsw" id="dSw"></div>
+    <div class="seg" id="dSz"></div>
+    <div class="drow"><button class="sm ghost" id="dUndo">Undo</button><button class="sm ghost" id="dClr">Clear</button><button class="sm ghost" id="dBase">Draw on the current picture</button><button class="sm ghost" id="dCancel">Cancel</button></div>
+    <p class="fine" id="dNote"></p>
+  </div>
+</div>
+
+<button id="recX" hidden aria-label="Leave record mode">×</button>
 <div id="toast" role="status" hidden></div>
 <script>
 {
@@ -755,7 +846,7 @@ function portrait(i){if(PC[i])return PC[i];
  case'tree':s+=`<path d="M36 44 C34 26 40 16 50 16 C60 16 66 26 64 44 C64 56 58 62 50 62 C42 62 36 56 36 44Z" fill="#8a5a34"/><path d="M42 22 C44 30 41 36 43 44 M58 22 C56 32 60 38 57 46 M50 18 V26" stroke="#5e3a1e" stroke-width="1.2" fill="none"/><path d="M40 18 C35 9 42 7 44 14Z M58 16 C60 7 67 9 62 18Z" fill="#7fc45a"/>${E(44,42,2.4,2.8,'#1a0f08')}${E(56,42,2.4,2.8,'#1a0f08')}<path d="M45 51 Q50 55 55 51" stroke="#3a2210" stroke-width="1.4" fill="none"/>`;break;
  case'raccoon':s+=`<path d="M36 32 L31 16 L45 27Z M64 32 L69 16 L55 27Z" fill="#6e6258"/>${E(50,42,16,16,'#9a8b7c')}<path d="M35 40 C40 34 46 38 50 40 C54 38 60 34 65 40 L62 46 C56 42 54 44 50 45 C46 44 44 42 38 46Z" fill="#2a2420"/>${E(44,41,1.6,1.8,'#fff')}${E(56,41,1.6,1.8,'#fff')}${E(50,51,7,5,'#efe6da')}${E(50,48,2.4,1.8,'#111')}`;break}
  if(has('stars')){let r=h;for(let k=0;k<16;k++){r=r*16807%2147483647;const x=14+r%72;r=r*16807%2147483647;const y=26+r%72;s+=`<circle cx="${x}" cy="${y}" r="${.5+(r%10)/12}" fill="#fff" opacity=".85"/>`}}
- return PC[i]=s+'</svg>'}
+ s+=emblem(n);if(X.art==='ink')s=inkify(s,g);return PC[i]=s+'</svg>'}
 
 /* ---------- player photos ---------- */
 const PICS={};let picMode='none',picCan=false,cloud=null,assetsApi=null,idb=null;
@@ -810,13 +901,13 @@ function setCard(el,i,o){o=o||{};const c=i==null?null:CH[i];let inner,name;
   if(o.fuse){const[a,b]=o.fuse;inner=`<span class="half" style="--c:${CH[a].c}"><span class="art"></span>${pic(a)}</span><span class="half h2" style="--c:${CH[b].c}"><span class="art"></span>${pic(b)}</span><span class="split"></span>`;name=`${CH[a].n} + ${CH[b].n}`}
   else if(o.parts){const n=o.parts.length,sl=3;inner=o.parts.map((p,k)=>{const l=k/n*100,r=(k+1)/n*100,a0=k?l+sl:0,a1=k?l-sl:0,b0=k<n-1?r+sl:100,b1=k<n-1?r-sl:100;
       return`<span class="half" style="--c:${CH[p].c};clip-path:polygon(${a0}% 0,${b0}% 0,${b1}% 100%,${a1}% 100%)"><span class="sl" style="transform:translateX(${((k+.5)/n-.5)*100}%)"><span class="art"></span>${pic(p)}</span></span>`}).join('')+o.parts.slice(1).map((_,k)=>`<span class="split" style="left:calc(${(k+1)/n*100}% - 1.5px)"></span>`).join('');name=o.label||''}
-  else{inner=`<span class="art"></span>${c?pic(i):'<span class="mono">?</span>'}`;name=c?c.n:(o.label||'')}
+  else{inner=`<span class="art"></span>${c?pic(i):'<span class="mono">?</span>'}`;name=c?(o.hide?'???':c.n):(o.label||'')}
   el.style.setProperty('--c',c?c.c:'#3a1d5c');
-  el.innerHTML=inner+`${c?`<span class="badge">${c.s==='F'?'Movie':'Comic'}</span>`:''}${o.own?`<span class="own">${o.own}</span>`:''}<span class="cn o">${name}</span>`;
-  el.classList.toggle('can',!!o.can);el.disabled=!o.can;el.setAttribute('aria-label',(o.can?'Pick ':'')+(name||'Empty card'));
-  const ib=el.parentElement.querySelector('.infob');if(ib){const ok=!!(c&&!o.fuse&&!busy);ib.hidden=!ok;if(ok){ib.dataset.i=i;ib.setAttribute('aria-label','Who is '+c.n+'?')}}
-  const ab=el.parentElement.querySelector('.addp');if(ab){const ok=!!(picCan&&c&&!o.fuse&&!busy);ab.hidden=!ok;if(ok){ab.dataset.i=i;ab.setAttribute('aria-label',(PICS[i]?'Change photo for ':'Add photo for ')+c.n)}}}
-function bar(p,label,on,v,label2){if(v)prompt.innerHTML=v;else prompt.textContent=p;go.textContent=label;go.disabled=!on;go2.hidden=!label2;if(label2)go2.textContent=label2}
+  el.innerHTML=inner+`${c&&!o.hide?`<span class="badge">${c.s==='F'?'Movie':'Comic'}</span>`:''}${o.own?`<span class="own">${o.own}</span>`:''}<span class="cn o">${name}</span>`;
+  el.classList.toggle('can',!!o.can);el.classList.toggle('blur',!!o.hide);el.style.setProperty('--b',(o.blur||0)+'px');el.classList.toggle('shiny',!!(c&&!o.hide&&!o.fuse&&!o.parts&&X.shiny&&isShiny(i)));el.disabled=!o.can;el.setAttribute('aria-label',(o.can?'Pick ':'')+(name||'Empty card'));
+  const ib=el.parentElement.querySelector('.infob');if(ib){const ok=!!(c&&!o.fuse&&!o.hide&&!busy);ib.hidden=!ok;if(ok){ib.dataset.i=i;ib.setAttribute('aria-label','Who is '+c.n+'?')}}
+  const ab=el.parentElement.querySelector('.addp');if(ab){const ok=!!(picCan&&c&&!o.fuse&&!o.hide&&!busy);ab.hidden=!ok;if(ok){ab.dataset.i=i;ab.setAttribute('aria-label',(PICS[i]?'Change photo for ':'Add photo for ')+c.n)}}}
+function bar(p,label,on,v,label2,fn){if(v)prompt.innerHTML=v;else prompt.textContent=p;go.textContent=label;go.disabled=!on;go2.hidden=!label2;if(label2)go2.textContent=label2;ALT=label2?fn:null}
 const nm=i=>{const c=i==null?null:CH[i];return`<span class="nm-t" style="--c:${c?c.c:'#fff'}"${c?` data-who="${i}"`:''}>${c?c.n:''}</span>`};
 const verdict=(t,sub)=>`<div class="verdict o"><b>${t}</b><span>${sub}</span></div>`;
 const slotRows=(arr,phase,label,res)=>arr.map((x,i)=>{const open=phase==='place'&&x==null,r=res?res(x,i):null;
@@ -824,17 +915,20 @@ const slotRows=(arr,phase,label,res)=>arr.map((x,i)=>{const open=phase==='place'
 
 function shuffle(els,finals,pools,cb){busy=true;bar('Shuffling…','…',false);
   let t=0,delay=45;const n=matchMedia('(prefers-reduced-motion: reduce)').matches?1:16;
-  const step=()=>{t++;if(t>=n){busy=false;land();cb();return}
+  const step=()=>{t++;if(t>=n){busy=false;land();if(S.mode!=='guess')collect(finals);cb();return}
     els.forEach((e,k)=>setCard(e,draw(pools[k],[])));tick();delay*=1.13;setTimeout(step,delay)};
   step()}
 const pp=()=>S.pool==='FC'?['F','C']:[S.pool,S.pool];
 function spinPair(used,cb){const[p1,p2]=pp();const a=draw(p1,used),b=draw(p2,[...used,a]);shuffle([L,R],[a,b],[p1,p2],()=>cb(a,b))}
 
 /* ---------- whole-team brawl ---------- */
-function brawl(A,B){const mk=x=>x.map(o=>({o,hp:100,ko:0,out:false})),a=mk(A),b=mk(B),top=t=>t.filter(x=>!x.out).sort((p,q)=>q.o-p.o)[0];
-  for(let g=0;g<64;g++){const x=top(a),y=top(b);if(!x||!y)break;if(x.o===y.o){x.out=y.out=true;continue}
-    const[w,l]=x.o>y.o?[x,y]:[y,x];l.out=true;w.ko++;w.hp-=Math.round(100*Math.exp(-(w.o-l.o)/6));if(w.hp<=0){w.hp=0;w.out=true}}
-  const al=a.some(x=>!x.out),bl=b.some(x=>!x.out);return{a,b,win:al&&!bl?1:bl&&!al?-1:0}}
+function brawl(A,B,ia,ib){const mk=(x,ix)=>x.map((o,k)=>({o,k,i:ix?ix[k]:null,hp:100,ko:0,out:false})),a=mk(A,ia),b=mk(B,ib),top=t=>t.filter(x=>!x.out).sort((p,q)=>q.o-p.o)[0],log=[];
+  for(let n=0;n<64;n++){const x=top(a),y=top(b);if(!x||!y)break;
+    const cx=X.ctr&&x.i!=null&&y.i!=null?ctr(x.i,y.i):{v:0,why:[]},cy=X.ctr&&x.i!=null&&y.i!=null?ctr(y.i,x.i):{v:0,why:[]},ex=x.o+cx.v,ey=y.o+cy.v;
+    if(ex===ey){x.out=y.out=true;x.hp=y.hp=0;log.push({x:x.k,y:y.k,ex,ey,w:0,d:0});continue}
+    const xw=ex>ey,[w,l]=xw?[x,y]:[y,x];l.out=true;l.hp=0;w.ko++;const d=Math.round(100*Math.exp(-Math.abs(ex-ey)/6));w.hp-=d;if(w.hp<=0){w.hp=0;w.out=true}
+    log.push({x:x.k,y:y.k,ex,ey,w:xw?1:-1,d,hp:w.hp,why:(xw?cx:cy).why})}
+  const al=a.some(x=>!x.out),bl=b.some(x=>!x.out);return{a,b,win:al&&!bl?1:bl&&!al?-1:0,log}}
 const koPill=f=>`<span class="pill">${f.ko} KO</span>`;
 function brawlVerdict(B,me,them,labA,labB){const side=B.win>0?B.a:B.win<0?B.b:null;
   if(!side)return verdict('Double KO, it’s a draw','Whole team: strongest fight first, the winner stays on');
@@ -847,18 +941,14 @@ function rDraft(){const d=S.d,pk=picker(),human=pk==='me'||!S.cpu,done=d.phase==
   if(d.phase==='pick'){setCard(L,d.pair[0],{can:human});setCard(R,d.pair[1],{can:human})}
   else if(d.last){const lm=d.last.leftMine;setCard(L,d.last.p[0],{own:lm?'My team':'Your team'});setCard(R,d.last.p[1],{own:lm?'Your team':'My team'})}
   else{setCard(L,null,{label:'Spin'});setCard(R,null,{label:'Spin'})}
-  const res=done?d.my.map((m,i)=>Math.sign(CH[m].o-CH[d.your[i]].o)):[],B=done&&S.fight==='team'?brawl(d.my.map(i=>CH[i].o),d.your.map(i=>CH[i].o)):null;
-  const lst=(arr,side)=>Array.from({length:S.size},(_,i)=>{const x=arr[i];
-    if(B){const f=(side>0?B.a:B.b)[i];return`<li class="${f.out?'l':'w'}"><span>${i+1}.</span>${nm(x)}${koPill(f)}</li>`}
-    const r=done?res[i]*side:null;return`<li class="${r===1?'w':r===-1?'l':''}"><span>${i+1}.</span>${nm(x)}${done?`<span class="pill">${CH[x].o}</span>`:''}</li>`}).join('');
-  panel.innerHTML=`<div class="cols"><div><h2 class="lh o">My team</h2><ol class="lst o">${lst(d.my,1)}</ol></div><div><h2 class="lh o">Your team</h2><ol class="lst o">${lst(d.your,-1)}</ol></div></div>`;
+  const ar=arOf(d),TT=done?twoTeams(d.my,d.your,'My team','Your team',ar,'d'+d.my+'|'+d.your):null;
+  const lst=arr=>Array.from({length:S.size},(_,i)=>`<li><span>${i+1}.</span>${nm(arr[i]==null?null:arr[i])}</li>`).join('');
+  panel.innerHTML=arChip(ar)+(TT?TT.html:cols(lst(d.my),lst(d.your),'My team','Your team'));
   if(busy)return;
   const who=pk==='me'?'I pick':S.cpu?'CPU picks for your team':'You pick';
   if(d.phase==='spin')bar(`Round ${d.my.length+1} of ${S.size}. ${who} next.`,'Spin',true);
   else if(d.phase==='pick')bar(!human?'CPU is picking for your team…':pk==='me'?'Tap the card I keep. The other one goes to your team.':'Your pick: tap the card you keep. The other one goes to my team.','Tap a card',false);
-  else if(B)bar('','Play again',true,brawlVerdict(B,'My team','Your team',k=>CH[d.my[k]].n,k=>CH[d.your[k]].n));
-  else{const w=res.filter(x=>x>0).length,l=res.filter(x=>x<0).length,tm=d.my.reduce((a,i)=>a+CH[i].o,0),ty=d.your.reduce((a,i)=>a+CH[i].o,0);
-    bar('','Play again',true,verdict(w>l?`My team wins ${w}–${l}`:l>w?`Your team wins ${l}–${w}`:tm>=ty?`Tied ${w}–${l}, my team wins on power`:`Tied ${w}–${l}, your team wins on power`,`Slot vs slot · power ${tm} vs ${ty} · fan ratings`))}}
+  else bar('','Play again',true,TT.vd,...RB())}
 function cpuMaybe(){const d=S.d;if(S.mode!=='draft'||d.phase!=='pick'||picker()!=='you'||!S.cpu)return;
   setTimeout(()=>{if(S.d!==d||d.phase!=='pick')return;const p=d.pair,best=CH[p[0]].o>=CH[p[1]].o?0:1;pick(Math.random()<.75?best:1-best)},1000)}
 function pick(i){const d=S.d;if(d.phase!=='pick')return;const p=d.pair,mine=picker()==='me'?p[i]:p[1-i],yours=mine===p[0]?p[1]:p[0];
@@ -897,8 +987,8 @@ function rFusion(){const f=S.f,done=f.phase==='done',G=done?gauntlet():null,B=G&
   panel.innerHTML=`<div class="cols"><div><h2 class="lh o">My fusions</h2><ol class="lst o">${fus}</ol></div><div><h2 class="lh o">Your team</h2><ol class="lst small o">${them}</ol></div></div>`;
   if(busy)return;const got=f.parts.filter(x=>x!=null).length;
   if(f.phase==='spin')bar(`${got} of 4 fusion parts · ${f.them.length} of 8 on your team.`,'Spin',true);
-  else if(f.phase==='place')bar(`Fuse ${CH[f.cur].n}, or give them to your team?`,'Fuse it',true,null,'Give away');
-  else if(B)bar('','Play again',true,brawlVerdict(B,'My fusions','Your team',k=>`Fusion ${k+1}`,k=>CH[f.them[k]].n));
+  else if(f.phase==='place')bar(`Fuse ${CH[f.cur].n}, or give them to your team?`,'Fuse it',true,null,'Give away',()=>{au();fAssign(false)});
+  else if(B){REP={B,key:'f'+f.parts+'|'+f.them,ta:'My fusions',tb:'Your team',ca:k=>f.parts[2*k],cb:k=>f.them[k],la:k=>`${CH[f.parts[2*k]].n} + ${CH[f.parts[2*k+1]].n}`,lb:k=>CH[f.them[k]].n};bar('','Play again',true,brawlVerdict(B,'My fusions','Your team',k=>`Fusion ${k+1}`,k=>CH[f.them[k]].n),...RB())}
   else bar('','Play again',true,verdict(G.t>=8?'My fusions beat all 8':`Your team wins · ${G.t} of 8 down`,'Fusions take the best stat of each half and fight your team in order'))}
 function fAssign(toMe){const f=S.f,x=f.cur;if(toMe)f.parts[f.parts.indexOf(null)]=x;else f.them.push(x);
   f.last=x;f.lastTo=toMe?'Fusion':'Your team';f.cur=null;f.phase=f.parts.indexOf(null)===-1&&f.them.length>=8?'done':'spin';land();render()}
@@ -923,32 +1013,404 @@ function spinRank(){const r=S.r,x=draw(S.pool==='FC'?'all':S.pool,r.slots.filter
 
 /* ---------- versus streak ---------- */
 const isTeam=v=>v.pair&&Array.isArray(v.pair[0]);
-const vsBrawl=v=>brawl(v.pair[0].map(i=>CH[i].o),v.pair[1].map(i=>CH[i].o));
+const vsBrawl=v=>{const ar=arOf(v);return brawl(v.pair[0].map(i=>base(i,v.pair[0],ar)),v.pair[1].map(i=>base(i,v.pair[1],ar)),v.pair[0],v.pair[1])};
 const tn=t=>Array.isArray(t)?`${nm(t[0])} <i>+${t.length-1}</i>`:nm(t);
-function rVersus(){const v=S.v,shown=v.phase==='shown'||v.phase==='over',team=isTeam(v),B=team&&shown?vsBrawl(v):null;
+function rVersus(){const v=S.v,shown=v.phase==='shown'||v.phase==='over',team=isTeam(v),B=team&&shown?vsBrawl(v):null;if(B)REP={B,key:'v'+v.pair[0]+'|'+v.pair[1],ta:'Team A',tb:'Team B',ca:k=>v.pair[0][k],cb:k=>v.pair[1][k],la:k=>CH[v.pair[0][k]].n,lb:k=>CH[v.pair[1][k]].n};
   if(team)[L,R].forEach((el,k)=>setCard(el,null,{parts:v.pair[k],label:k?'Team B':'Team A',can:v.phase==='guess',own:B?(B.win===0?'Draw':(B.win>0)===(k===0)?'Wins':'Loses'):''}));
-  else if(v.pair){const[a,b]=v.pair,wi=CH[a].o>=CH[b].o?0:1;const o=k=>shown?{own:`${k===wi||CH[a].o===CH[b].o?'Wins':'Loses'} · ${CH[v.pair[k]].o}`}:{can:v.phase==='guess'};setCard(L,a,o(0));setCard(R,b,o(1))}
+  else if(v.pair){const[a,b]=v.pair,E=duel(a,b,arOf(v)),wi=E[0]>=E[1]?0:1;const o=k=>shown?{own:`${k===wi||E[0]===E[1]?'Wins':'Loses'} · ${E[k]}`}:{can:v.phase==='guess'};setCard(L,a,o(0));setCard(R,b,o(1))}
   else{setCard(L,null,{label:'Spin'});setCard(R,null,{label:'Spin'})}
-  const streak=`<div class="streak o"><b>${v.streak}</b><span>in a row · best ${S.best}</span></div>`;
+  const streak=arChip(arOf(v))+`<div class="streak o"><b>${v.streak}</b><span>in a row · best ${S.best}</span></div>`;
   if(team)panel.innerHTML=streak+`<div class="cols" style="margin-top:8px">${[0,1].map(k=>`<div><h2 class="lh o oh">Team ${k?'B':'A'}</h2><ol class="lst small o">${v.pair[k].map((x,j)=>{const f=B&&(k?B.b:B.a)[j];return`<li class="${f?(f.out?'l':'w'):''}"><span>${j+1}.</span>${nm(x)}${f?koPill(f):''}</li>`}).join('')}</ol></div>`).join('')}</div>`;
   else{const hist=v.hist.slice(0,5).map(h=>`<li class="${h.ok?'w':'l'}"><span>${tn(h.p[h.pick])} <i>over</i> ${tn(h.p[1-h.pick])}</span><span class="pill">${h.ok?'Right':'Wrong'}</span></li>`).join('');
-    panel.innerHTML=streak+(hist?`<h2 class="lh o oh" style="margin-top:8px">My calls</h2><ol class="lst hist o">${hist}</ol>`:'')}
+    panel.innerHTML=streak+(v.pair&&shown?notes([v.pair],arOf(v),[[v.pair[0]],[v.pair[1]]]):'')+(hist?`<h2 class="lh o oh" style="margin-top:8px">My calls</h2><ol class="lst hist o">${hist}</ol>`:'')}
   if(busy)return;
   if(v.phase==='spin')bar(S.fight==='team'?'Spin two teams of 3, then tap the team that wins.':'Spin two fighters, then tap who wins.','Spin',true);
   else if(v.phase==='guess')bar(team?'Which team wins the brawl? Tap it.':'Who wins? Tap them.','Tap a card',false);
   else{let t;if(team)t=B.win===0?'Double KO, a draw':`Team ${B.win>0?'A':'B'} won the brawl`;
-    else{const[a,b]=v.pair,W=CH[a].o>=CH[b].o?a:b,Lo=W===a?b:a;t=`${CH[W].n} ${CH[W].o} – ${CH[Lo].o} ${CH[Lo].n}`}
-    v.phase==='shown'?bar(`Right. ${t}.`,'Next',true):bar('','Play again',true,verdict(`Streak over at ${v.streak}`,t))}}
-function guess(i){const v=S.v;let ok;if(isTeam(v)){const B=vsBrawl(v);ok=B.win===0||(B.win>0)===(i===0)}else ok=CH[v.pair[i]].o>=CH[v.pair[1-i]].o;
+    else{const[a,b]=v.pair,E=duel(a,b,arOf(v)),aw=E[0]>=E[1],W=aw?a:b,Lo=aw?b:a;t=`${CH[W].n} ${aw?E[0]:E[1]} – ${aw?E[1]:E[0]} ${CH[Lo].n}`}
+    v.phase==='shown'?bar(`Right. ${t}.`,'Next',true,null,...RB()):bar('','Play again',true,verdict(`Streak over at ${v.streak}`,t),...RB())}}
+function guess(i){const v=S.v;let ok;if(isTeam(v)){const B=vsBrawl(v);ok=B.win===0||(B.win>0)===(i===0)}else{const E=duel(v.pair[0],v.pair[1],arOf(v));ok=E[i]>=E[1-i]}
   v.hist.unshift({p:[...v.pair],pick:i,ok});v.hist.length=Math.min(v.hist.length,20);
   if(ok){v.streak++;S.best=Math.max(S.best,v.streak);v.phase='shown';land()}else{v.phase='over';boo()}render()}
 
-/* ---------- wiring ---------- */
-const RENDER={draft:rDraft,build:rBuild,fusion:rFusion,rank:rRank,versus:rVersus};
-function render(){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));RENDER[S.mode]();
-  document.querySelectorAll('.seg').forEach(el=>{const k=el.dataset.k;el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',OPTS[k][b.dataset.j][0]===S[k]))})}
+/* ---------- extras: switches ---------- */
+const MODES=[['draft','Team draft'],['build','Stat build'],['fusion','Fusions'],['rank','Blind rank'],['versus','Versus'],['tourney','Tournament'],['daily','Daily'],['guess','Guess who'],['hilo','Higher or lower'],['budget','Budget'],['gaunt','Gauntlet']];
+const XD={modes:Object.fromEntries(MODES.map(m=>[m[0],true])),ctr:true,syn:true,arena:true,rep:'btn',shiny:true,art:'ink',rec:false};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const X=Object.assign({},XD,store.get('dd-x')||{});X.modes=Object.assign({},XD.modes,X.modes||{});
+const saveX=()=>store.set('dd-x',X);
+const XOPTS={ctr:[[true,'On'],[false,'Off']],syn:[[true,'On'],[false,'Off']],arena:[[true,'On'],[false,'Off']],rep:[['auto','Auto-play'],['btn','Button'],['off','Off']],shiny:[[true,'On'],[false,'Off']],art:[['ink','Comic ink'],['classic','Classic']],rec:[[false,'Off'],[true,'On']]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-go.onclick=()=>{if(busy)return;au();const m=S.mode;
+/* ---------- counters, synergy, arenas ---------- */
+const T=(...n)=>new Set(n.map(id).filter(i=>i>=0));
+const TAG={
+ metal:T('Wolverine','Wolverine (comics)','Old Man Logan','X-23','Iron Man','Iron Man (comics)','War Machine','Colossus','Ultron','Ultron (comics)','Infinity Ultron','Vision','Winter Soldier','Cable','Cable (film)','Doc Ock (film)','Doctor Octopus','Nebula','Dr. Doom','Doom 2099'),
+ magnet:T('Magneto','Magneto (film)','Onslaught'),
+ fire:T('Human Torch','Firelord','Surtur','Ghost Rider','Cosmic Ghost Rider','Phoenix','Dark Phoenix','Dormammu'),
+ symb:T('Venom','Venom (film)','Carnage'),
+ tele:T('Professor X','Professor X (film)','Emma Frost','Phoenix','Dark Phoenix','Exodus','X-Man','Onslaught','Legion','Cable','M.O.D.O.K.'),
+ helmet:T('Magneto','Magneto (film)','Juggernaut'),
+ god:T('Thor','Rune King Thor','King Thor','Jane Foster Thor','Odin','Hela','Loki','God Loki','Sylvie','Valkyrie','Hercules','Ares','Zeus','Malekith','Surtur','Enchantress','Beta Ray Bill','Mikaboshi'),
+ magic:T('Doctor Strange','Sorcerer Supreme','Strange Supreme','Wong','Ancient One','Clea','Doctor Voodoo','Scarlet Witch','Scarlet Witch (comics)','Agatha','Wiccan','Magik','Loki','Enchantress','Kaecilius','Dormammu','Mephisto','Shuma-Gorath','Chthon','Nightmare'),
+ demon:T('Mephisto','Dormammu','Shuma-Gorath','Chthon','Nightmare'),
+ evil:T('Thanos','Infinity Thanos','Carnage','Kingpin','Red Skull','Bullseye','Green Goblin','Green Goblin (film)','Killmonger','Zemo','Baron Zemo','Mister Sinister','Apocalypse','Sabretooth','Abomination','Ronan','Hela','Kaecilius','Ultron','Gorr the God Butcher','Malekith','Dr. Doom','Kang the Conqueror','Knull'),
+ spider:T('Spider-Man','Spider-Man (comics)','Miles Morales','Spider-Gwen','Spider-Man 2099','Superior Spider-Man','Cosmic Spider-Man'),
+ spiderfoe:T('Green Goblin','Green Goblin (film)','Doc Ock (film)','Doctor Octopus','Vulture','Electro','Sandman','Mysterio','Kraven','Venom','Venom (film)','Carnage'),
+ street:T('Daredevil','Punisher','Elektra','Luke Cage','Iron Fist','Jessica Jones','Moon Knight','Blade','Kingpin','Bullseye','Hawkeye','Kate Bishop','Black Widow','Yelena','Shang-Chi','Taskmaster'),
+ wakanda:T('Black Panther','Black Panther (comics)','Shuri','Killmonger'),
+ mutant:T('Wolverine','Wolverine (comics)','Old Man Logan','Storm','Cyclops','Phoenix','Dark Phoenix','Professor X','Professor X (film)','Gambit','Rogue','Nightcrawler','Colossus','Iceman','Emma Frost','Cable','Bishop','X-23','Magik','Magneto','Magneto (film)','Mystique','Sabretooth','Juggernaut','Exodus','Quicksilver','Apocalypse','Mister Sinister','Legion','X-Man','Onslaught','Deadpool','Deadpool (comics)','Domino','Cable (film)'),
+ hulk:T('Hulk','World Breaker Hulk','Immortal Hulk','Maestro','TOBA Hulk','Red Hulk','She-Hulk'),
+ ff:T('Mister Fantastic','Invisible Woman','Human Torch','The Thing','Franklin Richards','Valeria Richards')};
+const CTR=[[TAG.magnet,TAG.metal,10,'controls metal'],[TAG.fire,TAG.symb,10,'fire burns symbiotes'],[T('Knull'),TAG.symb,12,'commands every symbiote'],
+ [TAG.helmet,TAG.tele,8,'helmet blocks telepathy'],[T('Gorr the God Butcher'),TAG.god,10,'the God Butcher'],[T('Ghost Rider','Cosmic Ghost Rider'),TAG.evil,6,'Penance Stare'],
+ [T('Squirrel Girl'),T('Thanos','Galactus','Dr. Doom','M.O.D.O.K.','Kraven'),40,'beat them in the comics'],[T('Doctor Strange','Sorcerer Supreme'),T('Dormammu'),12,'the time loop bargain'],
+ [T('Molecule Man'),T('GE Doom'),8,'ended his reign'],[TAG.spider,TAG.spiderfoe,4,'knows their tricks'],[T('Hulk'),T('Abomination'),4,'beat him before'],
+ [T('Captain America','Captain America (comics)'),T('Red Skull'),5,'arch-enemy'],[T('Daredevil'),T('Bullseye','Kingpin'),4,'arch-enemy'],[T('Black Panther'),T('Killmonger'),4,'won the rematch'],
+ [T('Wolverine','Wolverine (comics)'),T('Sabretooth'),4,'always wins in the end'],[T('Thor'),T('Loki'),3,'knows his tricks'],[TAG.magic,TAG.demon,3,'spells bind demons'],[T('Namor'),T('Human Torch'),3,'old rivals']];
+const GROUPS=[['Avengers',T('Iron Man','Captain America','Thor','Hulk','Black Widow','Hawkeye','Scarlet Witch','Vision','Captain Marvel','Spider-Man','Black Panther','Ant-Man','Falcon','War Machine','Wasp','Doctor Strange','Winter Soldier','Iron Man (comics)','Captain America (comics)','She-Hulk','Wonder Man','Hercules','Mar-Vell','Ms. Marvel','Blue Marvel')],
+ ['Guardians',T('Star-Lord','Gamora','Drax','Rocket','Groot','Mantis','Nebula','Yondu','Adam Warlock')],
+ ['X-Men',T('Wolverine','Wolverine (comics)','Old Man Logan','Storm','Cyclops','Phoenix','Dark Phoenix','Professor X','Professor X (film)','Gambit','Rogue','Nightcrawler','Colossus','Iceman','Emma Frost','Cable','Bishop','X-23','Magik')],
+ ['X-Force',T('Deadpool','Deadpool (comics)','Cable','Cable (film)','Domino','X-23','Wolverine (comics)')],['Fantastic Four',TAG.ff],
+ ['Asgard',T('Thor','Rune King Thor','King Thor','Jane Foster Thor','Odin','Loki','God Loki','Sylvie','Valkyrie','Hela','Beta Ray Bill','Enchantress','Korg')],['Spider-Verse',TAG.spider],
+ ['Defenders',T('Daredevil','Luke Cage','Iron Fist','Jessica Jones','Punisher','Elektra','Moon Knight','Blade')],
+ ['Brotherhood',T('Magneto','Magneto (film)','Mystique','Sabretooth','Juggernaut','Exodus','Quicksilver','Scarlet Witch (comics)')],
+ ['Sorcerers',T('Doctor Strange','Sorcerer Supreme','Strange Supreme','Wong','Ancient One','Clea','Doctor Voodoo','Scarlet Witch','Scarlet Witch (comics)','Agatha','Wiccan','Magik')],
+ ['Heralds of Galactus',T('Galactus','Silver Surfer','Terrax','Firelord','Cosmic Ghost Rider')],['Wakanda',T('Black Panther','Black Panther (comics)','Shuri')],['Hulk family',TAG.hulk],
+ ['Abstract beings',T('Living Tribunal','Eternity','Infinity','Death','Oblivion','Lord Chaos','Master Order')],['Kang dynasty',T('Kang the Conqueror','He Who Remains','Immortus')],
+ ['Thunderbolts',T('Yelena','Red Guardian','Winter Soldier','Zemo','Baron Zemo','Taskmaster')],['Young Avengers',T('Hulkling','Wiccan','Kate Bishop','Ms. Marvel')],
+ ['Symbiotes',T('Venom','Venom (film)','Carnage','Knull')],['Sinister Six',T('Green Goblin','Green Goblin (film)','Doctor Octopus','Doc Ock (film)','Vulture','Electro','Sandman','Mysterio','Kraven')],
+ ['Eternals',T('Ikaris','Sersi','Arishem')],['Elders of the Universe',T('The Collector','The Grandmaster')]];
+const ARENAS=[{n:'Asgard',d:'gods +4',f:i=>TAG.god.has(i)?4:0},{n:'Atlantis',d:'Namor +8, fire −5',f:i=>CH[i].n==='Namor'?8:TAG.fire.has(i)?-5:0},
+ {n:'Deep space',d:'street level −4, cosmic +2',f:i=>CH[i].o<56?-4:CH[i].o>=84?2:0},{n:'New York rooftops',d:'spiders +4, street heroes +3',f:i=>TAG.spider.has(i)?4:TAG.street.has(i)?3:0},
+ {n:'Sanctum Sanctorum',d:'magic users +4',f:i=>TAG.magic.has(i)?4:0},{n:'Wakanda',d:'Wakandans +5',f:i=>TAG.wakanda.has(i)?5:0},{n:'Danger Room',d:'mutants +3',f:i=>TAG.mutant.has(i)?3:0},
+ {n:'Dark Dimension',d:'Dormammu +8, magic +2',f:i=>CH[i].n==='Dormammu'?8:TAG.magic.has(i)?2:0},{n:'Negative Zone',d:'Annihilus +8, Fantastic Four +3',f:i=>CH[i].n==='Annihilus'?8:TAG.ff.has(i)?3:0},
+ {n:'Mephisto’s realm',d:'demons and Ghost Riders +5',f:i=>TAG.demon.has(i)||/Ghost Rider/.test(CH[i].n)?5:0},{n:'Sakaar',d:'Hulks +4, Korg and Valkyrie +3',f:i=>TAG.hulk.has(i)?4:/^(Korg|Valkyrie)$/.test(CH[i].n)?3:0},
+ {n:'Battleworld',d:'no home advantage',f:()=>0}];
+function ctr(i,j){let v=0;const why=[];for(const[a,b,n,t]of CTR)if(a.has(i)&&b.has(j)){v+=n;why.push(t)}return{v,why}}
+function syn(i,team){let v=0,g=null;if(!team)return{v,g};for(const[n,s]of GROUPS){if(!s.has(i))continue;const c=team.filter(x=>s.has(x)).length,b=c>=3?4:c>=2?2:0;if(b>v){v=b;g=n}}return{v,g}}
+const arOf=st=>{if(!X.arena||!st)return null;if(st.ar==null)st.ar=Math.random()*ARENAS.length|0;return st.ar};
+const arB=(i,ar)=>X.arena&&ar!=null?ARENAS[ar].f(i):0;
+const base=(i,team,ar)=>CH[i].o+(X.syn&&team?syn(i,team).v:0)+arB(i,ar);
+const duel=(i,j,ar,ti,tj)=>[base(i,ti,ar)+(X.ctr?ctr(i,j).v:0),base(j,tj,ar)+(X.ctr?ctr(j,i).v:0)];
+const arChip=ar=>X.arena&&ar!=null?`<div class="arena o">Arena: <b>${ARENAS[ar].n}</b><span>${ARENAS[ar].d}</span></div>`:'';
+function notes(pairs,ar,teams){const out=[];
+  if(X.ctr)pairs.forEach(([i,j])=>[[i,j],[j,i]].forEach(([p,q])=>{const c=ctr(p,q);if(c.v)out.push(`${CH[p].n} +${c.v} vs ${CH[q].n}: ${c.why.join(', ')}`)}));
+  if(X.syn)teams.forEach(t=>{const by={};t.forEach(i=>{const s=syn(i,t);if(s.v)(by[s.g]=by[s.g]||{v:s.v,m:[]}).m.push(CH[i].n)});for(const g in by)out.push(`${g} synergy +${by[g].v}: ${by[g].m.join(', ')}`)});
+  if(X.arena&&ar!=null){const A=ARENAS[ar],hit=[...new Set(teams.flat())].filter(i=>A.f(i));if(hit.length)out.push(`${A.n}: ${hit.map(i=>`${CH[i].n} ${A.f(i)>0?'+':''}${A.f(i)}`).join(', ')}`)}
+  const u=[...new Set(out)];return u.length?`<div class="boost">${u.slice(0,6).map(x=>`<div>${esc(x)}</div>`).join('')}</div>`:''}
+const cols=(a,b,ha,hb)=>`<div class="cols"><div><h2 class="lh o">${ha}</h2><ol class="lst o">${a}</ol></div><div><h2 class="lh o">${hb}</h2><ol class="lst o">${b}</ol></div></div>`;
+function twoTeams(A,Bt,la,lb,ar,key){const ea=A.map(i=>base(i,A,ar)),eb=Bt.map(i=>base(i,Bt,ar));let html,vd;
+  if(S.fight==='team'){const B=brawl(ea,eb,A,Bt);REP={B,key,ta:la,tb:lb,ca:k=>A[k],cb:k=>Bt[k],la:k=>CH[A[k]].n,lb:k=>CH[Bt[k]].n};
+    const li=(arr,side)=>arr.map((x,k)=>{const f=(side?B.b:B.a)[k];return`<li class="${f.out?'l':'w'}"><span>${k+1}.</span>${nm(x)}${koPill(f)}</li>`}).join('');
+    html=cols(li(A,0),li(Bt,1),la,lb)+notes(B.log.map(e=>[A[e.x],Bt[e.y]]),ar,[A,Bt]);vd=brawlVerdict(B,la,lb,k=>CH[A[k]].n,k=>CH[Bt[k]].n)}
+  else{const E=A.map((x,k)=>duel(x,Bt[k],ar,A,Bt)),res=E.map(([p,q])=>Math.sign(p-q));
+    const li=(arr,side)=>arr.map((x,k)=>{const r=res[k]*(side?-1:1);return`<li class="${r>0?'w':r<0?'l':''}"><span>${k+1}.</span>${nm(x)}<span class="pill">${E[k][side]}</span></li>`}).join('');
+    const w=res.filter(x=>x>0).length,l=res.filter(x=>x<0).length,ta=E.reduce((a,e)=>a+e[0],0),tb=E.reduce((a,e)=>a+e[1],0);
+    html=cols(li(A,0),li(Bt,1),la,lb)+notes(A.map((x,k)=>[x,Bt[k]]),ar,[A,Bt]);
+    vd=verdict(w>l?`${la} wins ${w}–${l}`:l>w?`${lb} wins ${l}–${w}`:ta>=tb?`Tied ${w}–${l}, ${la} wins on power`:`Tied ${w}–${l}, ${lb} wins on power`,`Slot vs slot · power ${ta} vs ${tb}`)}
+  return{html,vd}}
+
+/* ---------- fight replay ---------- */
+let REP=null,ALT=null,RT=null,lastAuto='';
+const RB=()=>X.rep!=='off'&&REP?['Watch fight',()=>openRep(REP)]:[];
+const repS=$('#rep');
+function repState(B,s){const ha=B.a.map(()=>100),hb=B.b.map(()=>100),oa=B.a.map(()=>false),ob=B.b.map(()=>false);
+  for(let k=0;k<s;k++){const e=B.log[k];if(e.w===0){oa[e.x]=ob[e.y]=true;ha[e.x]=hb[e.y]=0}
+    else if(e.w>0){ob[e.y]=true;hb[e.y]=0;ha[e.x]=e.hp;if(e.hp<=0)oa[e.x]=true}else{oa[e.x]=true;ha[e.x]=0;hb[e.y]=e.hp;if(e.hp<=0)ob[e.y]=true}}
+  return{ha,hb,oa,ob}}
+function drawRep(R,s){const B=R.B,st=repState(B,s),e=s>0?B.log[s-1]:null,done=s>=B.log.length,cur=e||B.log[0];
+  const face=(side,k)=>{const c=side?R.cb(k):R.ca(k);return c==null?'<span class="th"></span>':`<span class="th" style="--c:${CH[c].c}"><span class="art"></span>${pic(c)}</span>`};
+  let line;
+  if(!cur)line='Nobody to fight.';
+  else if(!e)line=`Strongest go first: <b>${esc(R.la(cur.x))}</b> vs <b>${esc(R.lb(cur.y))}</b>`;
+  else if(e.w===0)line=`<b>${esc(R.la(e.x))}</b> and <b>${esc(R.lb(e.y))}</b> knock each other out (${e.ex} – ${e.ey})`;
+  else{const wn=e.w>0?R.la(e.x):R.lb(e.y),ln=e.w>0?R.lb(e.y):R.la(e.x);
+    line=`<b>${esc(wn)}</b> beats ${esc(ln)} (${Math.max(e.ex,e.ey)} – ${Math.min(e.ex,e.ey)})${e.d?`, takes ${e.d} damage`:''}${e.hp<=0?' and goes down too':''}${e.why&&e.why.length?`<small>${esc(e.why.join(', '))}</small>`:''}`}
+  const res=done?verdict(B.win>0?`${esc(R.ta)} win the fight`:B.win<0?`${esc(R.tb)} win the fight`:'Double KO, a draw',`${B.log.length} ${B.log.length===1?'fight':'fights'}`):'';
+  const col=side=>{const TT=side?B.b:B.a,hp=side?st.hb:st.ha,out=side?st.ob:st.oa;
+    return`<div><h3>${esc(side?R.tb:R.ta)}</h3>${TT.map((f,k)=>`<div class="rp-f${out[k]?' out':''}${cur&&!done&&(side?cur.y:cur.x)===k?' now':''}">${esc(side?R.lb(k):R.la(k))} <small>${f.o}</small><i><b style="width:${hp[k]}%"></b></i></div>`).join('')}</div>`};
+  $('#repBody').innerHTML=`${cur&&!done?`<div class="rp-vs">${face(0,cur.x)}<span class="vs o">VS</span>${face(1,cur.y)}</div>`:''}<p class="rp-line">${line}</p>${res}<div class="rp-cols">${col(0)}${col(1)}</div>`;
+  $('#repSkip').hidden=done}
+function openRep(R){clearTimeout(RT);$('#toast').hidden=true;repS.hidden=false;repS.querySelector('.sheet-in').scrollTop=0;let s=0;
+  const step=()=>{if(repS.hidden)return;drawRep(R,s);if(s>0){const e=R.B.log[s-1];e.w===0?boo():beep(180+Math.random()*90,.14,.07,'sawtooth')}
+    if(s<R.B.log.length){s++;RT=setTimeout(step,s===1?1300:1600)}else land()};
+  step();$('#repSkip').onclick=()=>{clearTimeout(RT);s=R.B.log.length;drawRep(R,s);land()}}
+function autoRep(){if(X.rep==='auto'&&REP&&REP.key!==lastAuto&&!busy){lastAuto=REP.key;const k=REP.key;setTimeout(()=>{if(REP&&REP.key===k&&repS.hidden)openRep(REP)},500)}}
+
+/* ---------- collection book and shiny cards ---------- */
+const BOOK=store.get('dd-book')||{};BOOK.seen=BOOK.seen||{};BOOK.shiny=BOOK.shiny||{};
+const isShiny=i=>!!BOOK.shiny[slug(CH[i].n)];
+function collect(arr){if(!X.shiny)return;let sh=null;arr.forEach(i=>{if(i==null||!CH[i])return;const k=slug(CH[i].n);BOOK.seen[k]=1;if(!BOOK.shiny[k]&&Math.random()<1/24){BOOK.shiny[k]=1;sh=i}});
+  store.set('dd-book',BOOK);if(sh!=null){setTimeout(()=>{say(`Shiny ${CH[sh].n}! Saved in your collection book.`);beep(1760,.25,.05,'triangle');setTimeout(()=>beep(2350,.3,.05,'triangle'),120)},60)}}
+const bookBtn=()=>{const seen=CH.filter(c=>BOOK.seen[slug(c.n)]).length;return`<button class="sm" id="bookBtn" style="width:100%;margin-top:8px">Collection book · ${seen} of ${CH.length} found</button>`};
+function bookHTML(){const seen=CH.filter(c=>BOOK.seen[slug(c.n)]).length,sh=CH.filter(c=>BOOK.shiny[slug(c.n)]).length;
+  return`<h3>Collection book · ${seen} of ${CH.length} found · ${sh} shiny</h3><p class="fine" style="margin-top:2px">Every card you spin lands here. About 1 in 24 new pulls comes out shiny.</p><div class="book">${CH.map((c,i)=>{const k=slug(c.n),s=BOOK.seen[k];
+    return`<button class="bk${s?'':' un'}${BOOK.shiny[k]?' sh':''}"${s?` data-who="${i}"`:' tabindex="-1" aria-label="Not found yet"'}><span class="th" style="--c:${s?c.c:'#3a1d5c'}"><span class="art"></span>${pic(i)}</span><span>${s?c.n:'???'}</span></button>`}).join('')}</div><button class="sm ghost" id="wBack">Back to search</button>`}
+
+/* ---------- tournament ---------- */
+const TS=3;
+const freshT=()=>({n:4,names:[],teams:[],cur:0,pair:null,last:null,phase:'setup',rounds:null,shown:0,ar:null});
+const tRaw=(t,k)=>(t.names[k]||'').trim()||`Player ${k+1}`,tNm=(t,k)=>esc(tRaw(t,k));
+function teamFight(A,B,ar){const ea=A.map(i=>base(i,A,ar)),eb=B.map(i=>base(i,B,ar)),sum=a=>a.reduce((x,y)=>x+y,0);
+  if(S.fight==='team'){const Bw=brawl(ea,eb,A,B);const win=Bw.win||(sum(ea)>=sum(eb)?1:-1),side=win>0?Bw.a:Bw.b;
+    return{win,B:Bw,score:Bw.win?`${side.filter(x=>!x.out).length} left standing`:'double KO, won on power'}}
+  let w=0,l=0;A.forEach((x,k)=>{const[p,q]=duel(x,B[k],ar,A,B);p>q?w++:p<q&&l++});
+  return{win:w>l?1:l>w?-1:sum(ea)>=sum(eb)?1:-1,B:null,score:`${Math.max(w,l)}–${Math.min(w,l)}${w===l?' on power':''}`}}
+function tBracket(t){const ar=arOf(t);let alive=t.teams.map((_,k)=>k);const rounds=[];
+  while(alive.length>1){const ms=[],next=[];for(let k=0;k<alive.length;k+=2){const a=alive[k],b=alive[k+1];
+      if(b==null){ms.push({a,b:null,w:a});next.push(a);continue}
+      const r=teamFight(t.teams[a],t.teams[b],ar),w=r.win>0?a:b;ms.push({a,b,w,score:r.score,B:r.B});next.push(w)}
+    rounds.push(ms);alive=next}
+  return rounds}
+function rTourney(){const t=S.t,ar=arOf(t);
+  if(t.phase==='pick'){setCard(L,t.pair[0],{can:true});setCard(R,t.pair[1],{can:true})}
+  else if(t.last){[L,R].forEach((el,k)=>setCard(el,t.last.p[k],{own:k===t.last.k?tNm(t,t.last.who):'Back to pool'}))}
+  else{setCard(L,null,{label:'Tournament'});setCard(R,null,{label:`${t.n} players`})}
+  let html=arChip(ar);
+  if(t.phase==='setup')html+=`<h2 class="lh o oh">How many players?</h2><div class="seg tn">${[2,3,4,5,6,7,8].map(n=>`<button data-tn="${n}" aria-pressed="${n===t.n}">${n}</button>`).join('')}</div><p class="lbl">Names (optional)</p><div class="tnames">${Array.from({length:t.n},(_,k)=>`<input class="tin" data-tname="${k}" maxlength="14" placeholder="Player ${k+1}" value="${esc(t.names[k]||'')}" autocomplete="off">`).join('')}</div>`;
+  else{const champ=t.phase==='done'?t.rounds[t.rounds.length-1][0].w:-1,drafting=t.phase==='spin'||t.phase==='pick';
+    html+=`<div class="tgrid">${t.teams.map((tm,k)=>`<div class="tbox${drafting&&k===t.cur?' on':''}"><h2 class="lh o">${tNm(t,k)}${k===champ?' <span class="pill" style="background:var(--acc);color:var(--bg1)">Champion</span>':''}</h2><ol class="lst small o">${Array.from({length:TS},(_,j)=>`<li><span>${j+1}.</span>${nm(tm[j]==null?null:tm[j])}</li>`).join('')}</ol></div>`).join('')}</div>`;
+    if(t.rounds)html+=t.rounds.slice(0,t.shown).map((ms,r)=>`<h2 class="lh o oh" style="margin-top:10px">${r===t.rounds.length-1?'Final':`Round ${r+1}`}</h2><ol class="lst hist o">${ms.map(m=>m.b==null?`<li><span>${tNm(t,m.a)} <i>gets a bye</i></span><span class="pill">Through</span></li>`:`<li class="w"><span>${tNm(t,m.w)} <i>beat</i> ${tNm(t,m.w===m.a?m.b:m.a)}</span><span class="pill">${m.score}</span></li>`).join('')}</ol>`).join('');
+    if(t.shown>0){const m=t.rounds[t.shown-1].find(m=>m.B);if(m)REP={B:m.B,key:`t${t.shown}|${t.teams}`,ta:tRaw(t,m.a),tb:tRaw(t,m.b),ca:k=>t.teams[m.a][k],cb:k=>t.teams[m.b][k],la:k=>CH[t.teams[m.a][k]].n,lb:k=>CH[t.teams[m.b][k]].n}}}
+  panel.innerHTML=html;if(busy)return;
+  if(t.phase==='setup')bar(`Pass the phone around. Everyone drafts a team of ${TS}, then the bracket plays out.`,'Start the draft',true);
+  else if(t.phase==='spin')bar(`${tRaw(t,t.cur)}'s turn: pick ${t.teams[t.cur].length+1} of ${TS}.`,`Spin for ${tRaw(t,t.cur)}`,true);
+  else if(t.phase==='pick')bar(`${tRaw(t,t.cur)}: tap the card you want. The other goes back in the pool.`,'Tap a card',false);
+  else if(t.phase==='bracket')bar(`${t.shown} of ${t.rounds.length} rounds played.`,t.shown===t.rounds.length-1?'Play the final':`Play round ${t.shown+1}`,true,null,...RB());
+  else bar('','New tournament',true,verdict(`${tNm(t,t.rounds[t.rounds.length-1][0].w)} is the champion`,`Teams of ${TS} · ${S.fight==='team'?'whole-team brawls':'1 v 1 slots'}`),...RB())}
+function tPick(i){const t=S.t;if(t.phase!=='pick')return;t.teams[t.cur].push(t.pair[i]);t.last={p:t.pair,k:i,who:t.cur};t.pair=null;
+  if(t.teams.every(x=>x.length>=TS)){t.rounds=tBracket(t);t.shown=0;t.phase='bracket'}else{t.cur=(t.cur+1)%t.n;t.phase='spin'}land();render()}
+
+/* ---------- daily challenge ---------- */
+const fmtD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=()=>fmtD(new Date());
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function dailyPairs(date){const r=rng(hash('dd-daily-'+date)),used=new Set(),out=[];let guard=0;
+  while(out.length<5&&guard++<5000){const a=r()*CH.length|0,b=r()*CH.length|0;if(a===b||used.has(a)||used.has(b)||CH[a].o===CH[b].o||Math.abs(CH[a].o-CH[b].o)>20)continue;used.add(a);used.add(b);out.push([a,b])}
+  return out}
+let DYP=null,DYM=null,dyShown=false;
+const dyPairs=()=>{const d=today();if(!DYP||DYP.date!==d)DYP={date:d,pairs:dailyPairs(d)};return DYP.pairs};
+function dyLoad(){const d=today();if(!DYM||DYM.date!==d){const sv=store.get('dd-daily')||{};DYM=sv.date===d?sv:Object.assign(sv,{date:d,res:[]});DYM.res=DYM.res||[];dyShown=false}return DYM}
+function rDaily(){const sv=dyLoad(),P=dyPairs(),n=sv.res.length,done=n>=5&&!dyShown,k=dyShown?n-1:Math.min(n,4),pr=P[k];
+  if(done||dyShown){const wi=CH[pr[0]].o>CH[pr[1]].o?0:1;[L,R].forEach((el,j)=>setCard(el,pr[j],{own:`${j===wi?'Wins':'Loses'} · ${CH[pr[j]].o}`}))}
+  else[L,R].forEach((el,j)=>setCard(el,pr[j],{can:true}));
+  const right=sv.res.filter(Boolean).length;
+  let html=`<div class="streak o"><b>${right}<small>/5</small></b><span>today · streak ${sv.streak||0} · best ${sv.best||0}</span></div><div class="dgrid">${[0,1,2,3,4].map(j=>`<i class="${sv.res[j]==null?'':sv.res[j]?'w':'l'}"></i>`).join('')}</div>`;
+  html+=`<ol class="lst hist o">${P.map((p,j)=>j<n?`<li class="${sv.res[j]?'w':'l'}"><span>${nm(p[0])} <i>vs</i> ${nm(p[1])}</span><span class="pill">${sv.res[j]?'Right':'Wrong'}</span></li>`:`<li><span>Round ${j+1}</span><span class="pill">${j===n?'Now':'?'}</span></li>`).join('')}</ol>`;
+  panel.innerHTML=html;if(busy)return;
+  if(dyShown)bar(`${sv.res[n-1]?'Right':'Wrong'}. ${CH[pr[0]].n} ${CH[pr[0]].o} – ${CH[pr[1]].o} ${CH[pr[1]].n}.`,n>=5?'See my score':'Next',true);
+  else if(!done)bar(`Daily ${sv.date}, round ${n+1} of 5. Same fights for everyone today. Who wins?`,'Tap a card',false);
+  else bar('','Back tomorrow',false,verdict(`${right} of 5 today`,`Streak ${sv.streak||0} ${sv.streak===1?'day':'days'} · plain ratings, no extras`),'Share result',shareDaily)}
+function dyPick(i){if(dyShown)return;const sv=dyLoad();if(sv.res.length>=5)return;const p=dyPairs()[sv.res.length],ok=CH[p[i]].o>CH[p[1-i]].o;sv.res.push(ok?1:0);
+  if(sv.res.length===5){const y=new Date();y.setDate(y.getDate()-1);sv.streak=sv.last===fmtD(y)?(sv.streak||0)+1:sv.last===sv.date?(sv.streak||1):1;sv.last=sv.date;sv.best=Math.max(sv.best||0,sv.streak)}
+  store.set('dd-daily',sv);collect(p);dyShown=true;ok?land():boo();render()}
+function shareDaily(){const sv=dyLoad(),s=sv.res.filter(Boolean).length,text=`Draft Duel daily ${sv.date}\n${sv.res.map(r=>r?'🟩':'🟥').join('')} ${s}/5\nStreak ${sv.streak||0}`;
+  const flat=text.replace(/\n/g,' · '),copy=()=>{try{navigator.clipboard.writeText(text).then(()=>say('Result copied. Paste it anywhere.'),()=>say(flat,true))}catch(e){say(flat,true)}};
+  if(navigator.share)navigator.share({text}).catch(e=>{if(!e||e.name!=='AbortError')copy()});else copy()}
+
+/* ---------- guess who ---------- */
+const freshG=()=>({ans:null,opts:[],clue:1,phase:'spin',score:0,round:0,pick:null});
+const baseNm=n=>n.replace(/\s*\(.*\)$/,'');
+function redact(t,n){const b=baseNm(n);let s=t.split(b).join('???');
+  for(const w of b.split(/[\s-]+/))if(w.length>3&&!/^(the|king|lord|master|doctor|captain|mister|black|iron|supreme|prime|marvel|ghost|rider|spider|woman|girl|order|chaos|living)$/i.test(w))s=s.replace(new RegExp('\\b'+w.replace(/[^A-Za-z0-9]/g,'\\$&')+'\\b','gi'),'???');
+  return s}
+function gSpin(){const g=S.g,p=S.pool==='FC'?'all':S.pool,ans=draw(p,[]),bn=baseNm(CH[ans].n);
+  const near=CH.map((c,i)=>i).filter(i=>{const m=baseNm(CH[i].n);return i!==ans&&!m.includes(bn)&&!bn.includes(m)}).sort((a,b)=>Math.abs(CH[a].o-CH[ans].o)-Math.abs(CH[b].o-CH[ans].o)).slice(0,12);
+  const ds=[];while(ds.length<3){const x=near[Math.random()*near.length|0];if(!ds.includes(x))ds.push(x)}
+  const opts=[ans,...ds].sort(()=>Math.random()-.5);
+  shuffle([L],[ans],[p],()=>{Object.assign(g,{ans,opts,clue:1,phase:'guess',pick:null});render()})}
+function rGuess(){const g=S.g,c=g.ans!=null?CH[g.ans]:null,done=g.phase==='done';
+  if(!c)setCard(L,null,{label:'Guess who'});else setCard(L,g.ans,done?{own:g.pick===g.ans?`+${6-g.clue}`:'The answer'}:{hide:true,blur:[22,16,11,6,0][g.clue-1]});
+  if(done&&g.pick!==g.ans)setCard(R,g.pick,{own:'Your guess'});else setCard(R,null,{label:`Score ${g.score}`});
+  let html=`<div class="streak o"><b>${g.score}</b><span>points after ${g.round} ${g.round===1?'round':'rounds'}</span></div>`;
+  if(c){const f=INFO[c.n]||{o:'',p:[],w:[]},best=c.st.indexOf(Math.max(...c.st));
+    const CL=[['The basics',`${c.s==='F'?'Movie':'Comic'} version · ${tierOf(c.o)} · best at ${STATS[best]}`],['Origin',redact(f.o,c.n)],['Main powers',redact(f.p.join(' · '),c.n)],['Weaknesses',redact(f.w.join(' · '),c.n)],['Picture','The picture is fully clear now.']];
+    html+=CL.slice(0,done?4:g.clue).map(([h,t])=>`<div class="clue"><b>${h}</b>${esc(t)}</div>`).join('');
+    html+=`<div class="rows o" style="margin-top:6px">${g.opts.map(i=>{const r=done?(i===g.ans?'w':i===g.pick?'l':''):'';
+      return`<button class="row ${r}" data-gopt="${i}"${done?' tabindex="-1"':''}><span class="hint">${CH[i].s==='F'?'Movie':'Comic'}</span><span class="nm-t" style="--c:${CH[i].c}">${CH[i].n}</span>${done&&i===g.ans?'<span class="pill">Answer</span>':done&&i===g.pick?'<span class="pill">Wrong</span>':''}</button>`}).join('')}</div>`}
+  panel.innerHTML=html;if(busy)return;
+  if(g.phase==='spin')bar('A hidden character and four names. Guess with fewer clues for more points.','Start',true);
+  else if(g.phase==='guess')bar(`Clue ${g.clue} of 5, worth ${6-g.clue} ${g.clue===5?'point':'points'}. Tap a name to guess.`,g.clue<5?'Next clue':'No more clues',g.clue<5);
+  else bar('','Next character',true,verdict(g.pick===g.ans?`Right, +${6-g.clue}`:`It was ${c.n}`,g.pick===g.ans?`Guessed on clue ${g.clue}`:'No points this round'))}
+function gAnswer(i){const g=S.g;if(g.phase!=='guess')return;g.pick=i;g.round++;if(i===g.ans){g.score+=6-g.clue;land()}else boo();g.phase='done';collect([g.ans]);render()}
+
+/* ---------- higher or lower ---------- */
+const freshH=()=>({pair:null,stat:0,phase:'spin',streak:0});
+function rHilo(){const h=S.h,sh=h.phase==='shown'||h.phase==='over';
+  if(h.pair)[L,R].forEach((el,k)=>setCard(el,h.pair[k],sh?{own:`${STATS[h.stat]} ${CH[h.pair[k]].st[h.stat]}`}:{can:h.phase==='guess'}));
+  else{setCard(L,null,{label:'Higher'});setCard(R,null,{label:'or lower'})}
+  let html=`<div class="streak o"><b>${h.streak}</b><span>in a row · best ${S.hbest||0}</span></div>`;
+  if(h.pair){html+=`<h2 class="lh o oh" style="text-align:center;margin:6px 0">Who has the higher ${STATS[h.stat]}?</h2>`;
+    if(sh)html+=`<div class="rows o">${STATS.map((s,k)=>`<div class="row${k===h.stat?' open':''}" style="cursor:default"><span>${s}</span><span></span><span class="pill">${CH[h.pair[0]].st[k]} – ${CH[h.pair[1]].st[k]}</span></div>`).join('')}</div>`}
+  panel.innerHTML=html;if(busy)return;
+  if(h.phase==='spin')bar('Two characters and one stat. Tap who has the higher number.','Spin',true);
+  else if(h.phase==='guess')bar('Tap the higher one. A tie counts as right.','Tap a card',false);
+  else if(h.phase==='shown')bar(`Right. ${STATS[h.stat]}: ${CH[h.pair[0]].st[h.stat]} – ${CH[h.pair[1]].st[h.stat]}.`,'Next',true);
+  else bar('','Play again',true,verdict(`Streak over at ${h.streak}`,`${STATS[h.stat]}: ${CH[h.pair[0]].n} ${CH[h.pair[0]].st[h.stat]} – ${CH[h.pair[1]].st[h.stat]} ${CH[h.pair[1]].n}`))}
+function hGuess(i){const h=S.h;if(h.phase!=='guess')return;const ok=CH[h.pair[i]].st[h.stat]>=CH[h.pair[1-i]].st[h.stat];
+  if(ok){h.streak++;S.hbest=Math.max(S.hbest||0,h.streak);h.phase='shown';land()}else{h.phase='over';boo()}render()}
+
+/* ---------- budget draft ---------- */
+const BUD=300,BN=5,cost=i=>CH[i].o,spent=a=>a.reduce((x,i)=>x+cost(i),0);
+const freshBu=()=>({shop:null,mine:[],cpu:null,phase:'spin',last:null,ar:null});
+function shopOf(ex){const p=S.pool==='FC'?'all':S.pool;let out=[];
+  for(let k=0;k<40;k++){out=[];while(out.length<12){const x=draw(p,[...ex,...out]);if(x==null)break;out.push(x)}
+    if(spent([...out].sort((a,b)=>cost(a)-cost(b)).slice(0,BN))<=BUD)break}
+  return out.sort((a,b)=>cost(b)-cost(a))}
+function bestTeam(shop,ar){let best=null,bv=-1;const c=[];
+  const rec=s=>{if(c.length===BN){const v=c.reduce((a,i)=>a+base(i,c,ar),0);if(v>bv){bv=v;best=[...c]}return}
+    for(let k=s;k<shop.length;k++){c.push(shop[k]);if(spent(c)<=BUD)rec(k+1);c.pop()}};
+  rec(0);return best||[...shop].sort((a,b)=>cost(a)-cost(b)).slice(0,BN)}
+function newShop(){const b=S.bu,shop=shopOf([]),p=S.pool==='FC'?'all':S.pool;shuffle([L],[shop[0]],[p],()=>{Object.assign(b,{shop,mine:[],cpu:null,last:null,phase:'shop'});render()})}
+function buToggle(i){const b=S.bu;if(b.phase!=='shop')return;const k=b.mine.indexOf(i);
+  if(k>=0)b.mine.splice(k,1);else if(b.mine.length>=BN){say('Your team is full. Tap someone to sell them.');return}
+  else if(spent(b.mine)+cost(i)>BUD){say(`Not enough left: ${BUD-spent(b.mine)} to spend.`);return}else b.mine.push(i);
+  b.last=k>=0?null:i;tick();render()}
+function rBudget(){const b=S.bu,ar=arOf(b),done=b.phase==='done';
+  setCard(L,b.last,b.last!=null?{own:`Cost ${cost(b.last)}`}:{label:b.phase==='spin'?'Budget':done?'My team':'Tap to buy'});
+  if(done){const top=b.cpu.reduce((a,x)=>CH[x].o>CH[a].o?x:a);setCard(R,top,{own:'CPU star'})}else setCard(R,null,{label:`${BUD} to spend`});
+  let html=arChip(ar),TT=null;
+  if(b.phase==='shop')html+=`<h2 class="lh o oh">Shop · ${BUD-spent(b.mine)} left</h2><div class="rows o">${b.shop.map(i=>{const sel=b.mine.includes(i);
+    return`<button class="row${sel?' sel':''}" data-bu="${i}"><span class="pill">${cost(i)}</span><span class="nm-t" style="--c:${CH[i].c}">${CH[i].n}</span><span class="hint">${sel?'Bought':'Buy'}</span></button>`}).join('')}</div>`;
+  else if(done){TT=twoTeams(b.mine,b.cpu,'My team','CPU team',ar,`bu${b.mine}|${b.cpu}`);html+=`<p class="lbl" style="text-align:center">Spent ${spent(b.mine)} vs CPU ${spent(b.cpu)} of ${BUD}</p>`+TT.html}
+  else html+=`<p class="lbl" style="text-align:center">You get ${BUD} to buy a team of ${BN}. Stronger characters cost more.</p>`;
+  panel.innerHTML=html;if(busy)return;
+  if(b.phase==='spin')bar('Open the shop: 12 characters, price = their rating. The CPU shops too.','Open the shop',true);
+  else if(b.phase==='shop')bar(`${b.mine.length} of ${BN} bought · ${BUD-spent(b.mine)} left. Tap a name to buy or sell.`,'Lock in',b.mine.length===BN,null,'New shop',newShop);
+  else bar('','New round',true,TT.vd,...RB())}
+function lockBudget(){const b=S.bu;if(b.mine.length!==BN)return;b.cpu=bestTeam(shopOf(b.mine),arOf(b));b.phase='done';collect(b.cpu);land();render()}
+
+/* ---------- gauntlet ---------- */
+const freshGa=()=>({pair:null,hero:null,lad:[],k:0,hp:100,phase:'spin',res:[],ar:null});
+function ladder(hero){const out=[],all=CH.map((x,i)=>i);for(let s=0;s<10;s++){const tg=40+s*6.4;
+    let c=all.filter(i=>i!==hero&&!out.includes(i)&&Math.abs(CH[i].o-tg)<=4);
+    if(!c.length)c=all.filter(i=>i!==hero&&!out.includes(i)).sort((a,b)=>Math.abs(CH[a].o-tg)-Math.abs(CH[b].o-tg)).slice(0,3);
+    out.push(c[Math.random()*c.length|0])}return out}
+function rGaunt(){const g=S.ga,ar=arOf(g),cur=g.k>0?g.lad[g.k-1]:null,wins=g.res.filter(r=>r.w).length;
+  if(g.phase==='choose'){setCard(L,g.pair[0],{can:true});setCard(R,g.pair[1],{can:true})}
+  else if(g.hero!=null){setCard(L,g.hero,{own:`HP ${g.hp}`});setCard(R,cur,cur!=null?{own:g.res[g.k-1].w?'Beaten':'Winner'}:{label:'Opponent 1'})}
+  else{setCard(L,null,{label:'Gauntlet'});setCard(R,null,{label:'10 fights'})}
+  let html=arChip(ar)+`<div class="streak o"><b>${wins}</b><span>wins · best ${S.gabest||0}</span></div>`;
+  if(g.hero!=null){html+=`<div class="hpbar" aria-label="HP ${g.hp}"><b style="width:${g.hp}%"></b></div><ol class="lst hist o">${g.lad.map((x,k)=>{const r=g.res[k];
+      return r?`<li class="${r.w?'w':'l'}"><span>${k+1}. ${nm(x)}</span><span class="pill">${r.e[0]} – ${r.e[1]}${r.w&&r.d?` · −${r.d} HP`:''}</span></li>`:`<li><span>${k+1}. ???</span><span class="pill">about ${Math.round(40+k*6.4)}</span></li>`}).join('')}</ol>`;
+    if(cur!=null)html+=notes([[g.hero,cur]],ar,[[g.hero],[cur]])}
+  panel.innerHTML=html;if(busy)return;
+  if(g.phase==='spin')bar('Pick a champion, then fight 10 opponents that keep getting stronger. Close fights cost HP.','Spin',true);
+  else if(g.phase==='choose')bar('Tap your champion.','Tap a card',false);
+  else if(g.phase==='fight')bar(`${CH[g.hero].n} has ${g.hp} HP left.`,`Fight #${g.k+1}`,true);
+  else{const lost=!g.res[g.k-1].w;bar('','Play again',true,verdict(g.phase==='won'?`${CH[g.hero].n} cleared the gauntlet`:lost?`${CH[g.hero].n} fell at fight ${g.k}`:`${CH[g.hero].n} ran out of HP after fight ${g.k}`,`${wins} of 10 won · ${g.hp} HP left`))}}
+function gaChoose(i){const g=S.ga;if(g.phase!=='choose')return;Object.assign(g,{hero:g.pair[i],lad:ladder(g.pair[i]),k:0,hp:100,res:[],phase:'fight'});land();render()}
+function gaFight(){const g=S.ga,ar=arOf(g),x=g.lad[g.k];
+  shuffle([R],[x],['all'],()=>{const e=duel(g.hero,x,ar,null,null),w=e[0]>e[1],d=w?Math.round(100*Math.exp(-(e[0]-e[1])/6)):0;
+    g.hp=w?Math.max(0,g.hp-d):0;g.res[g.k]={w,d,e};g.k++;S.gabest=Math.max(S.gabest||0,g.res.filter(r=>r.w).length);
+    g.phase=g.hp<=0?'over':g.k>=10?'won':'fight';if(g.hp<=0)boo();render()})}
+
+/* ---------- new-mode wiring ---------- */
+Object.assign(FRESH,{t:freshT,g:freshG,h:freshH,bu:freshBu,ga:freshGa});
+const GO={
+  tourney(){const t=S.t;if(t.phase==='setup'){t.teams=Array.from({length:t.n},()=>[]);t.cur=0;t.phase='spin';render()}
+    else if(t.phase==='spin')spinPair(t.teams.flat(),(a,b)=>{t.pair=[a,b];t.phase='pick';t.last=null;render()});
+    else if(t.phase==='bracket'){t.shown++;if(t.shown>=t.rounds.length)t.phase='done';land();render()}
+    else if(t.phase==='done'){S.t=Object.assign(freshT(),{n:t.n,names:t.names});render()}},
+  daily(){if(dyShown){dyShown=false;render()}},
+  guess(){const g=S.g;if(g.phase==='guess'){if(g.clue<5){g.clue++;tick();render()}}else gSpin()},
+  hilo(){const h=S.h;if(h.phase==='over'){S.h=freshH();render();return}if(h.phase==='guess')return;
+    spinPair([],(a,b)=>{h.pair=[a,b];const ks=[0,1,2,3,4,5,6].filter(k=>CH[a].st[k]!==CH[b].st[k]);h.stat=ks.length?ks[Math.random()*ks.length|0]:Math.random()*7|0;h.phase='guess';render()})},
+  budget(){const b=S.bu;if(b.phase==='shop')lockBudget();else{if(b.phase==='done')Object.assign(b,freshBu());newShop()}},
+  gaunt(){const g=S.ga;if(g.phase==='spin')spinPair([],(a,b)=>{g.pair=[a,b];g.phase='choose';render()});else if(g.phase==='fight')gaFight();else if(g.phase==='over'||g.phase==='won'){S.ga=freshGa();render()}}};
+function cardTap(i){const m=S.mode;
+  if(m==='tourney'&&S.t.phase==='pick'){au();tPick(i);return true}
+  if(m==='daily'){au();dyPick(i);return true}
+  if(m==='hilo'&&S.h.phase==='guess'){au();hGuess(i);return true}
+  if(m==='gaunt'&&S.ga.phase==='choose'){au();gaChoose(i);return true}
+  return false}
+function extraClick(e){const t=e.target;
+  const bu=t.closest('[data-bu]');if(bu&&S.mode==='budget'){buToggle(+bu.dataset.bu);return true}
+  const go_=t.closest('[data-gopt]');if(go_&&S.mode==='guess'){au();gAnswer(+go_.dataset.gopt);return true}
+  const tn_=t.closest('[data-tn]');if(tn_&&S.mode==='tourney'){S.t.n=+tn_.dataset.tn;render();return true}
+  return false}
+panel.addEventListener('input',e=>{const x=e.target.closest('[data-tname]');if(x&&S.t)S.t.names[+x.dataset.tname]=x.value.slice(0,14)});
+function extraOn(m){
+  if(m==='tourney')return[...(S.t.pair||[]),...S.t.teams.flat()];
+  if(m==='daily'){const sv=dyLoad();return dyPairs().slice(0,Math.min(5,sv.res.length+1)).flat()}
+  if(m==='guess')return S.g.opts||[];
+  if(m==='hilo')return S.h.pair||[];
+  if(m==='budget')return[...(S.bu.shop||[]),...S.bu.mine,...(S.bu.cpu||[])];
+  if(m==='gaunt')return[...(S.ga.pair||[]),...(S.ga.hero!=null?[S.ga.hero]:[]),...S.ga.lad.slice(0,S.ga.k)];
+  return[]}
+
+/* ---------- comic emblems and ink style for the drawn portraits ---------- */
+function emblem(n){const G=x=>`<g transform="translate(50 90)">${x}</g>`,star=f=>`<path d="M0 -6.5 L1.9 -2 L6.6 -2 L2.8 1 L4.2 5.8 L0 3 L-4.2 5.8 L-2.8 1 L-6.6 -2 L-1.9 -2Z" fill="${f}"/>`;
+  if(/^(Captain America|Captain America \(comics\)|Captain Carter|Falcon)$/.test(n))return G(star('#f4f4f4'));
+  if(/^(Captain Marvel|Mar-Vell|Genis-Vell|Nova Prime|Quasar)$/.test(n))return G(star('#ffd84a'));
+  if((/Spider/.test(n)||n==='Miles Morales')&&n!=='Cosmic Spider-Man'){const f=/^(Miles Morales|Superior Spider-Man)$/.test(n)?'#e8202a':n==='Spider-Gwen'?'#f4f4f4':'#111';
+    return G(`<g stroke="${f}" stroke-width="1.1" fill="none" stroke-linecap="round"><path d="M-1.5 -2 L-6 -6 L-7 -9 M1.5 -2 L6 -6 L7 -9 M-1.5 0 L-7 -1 M1.5 0 L7 -1 M-1.5 1.5 L-6 4 L-7 8 M1.5 1.5 L6 4 L7 8"/></g><ellipse cy="-1.5" rx="1.8" ry="2.4" fill="${f}"/><ellipse cy="3" rx="2.4" ry="3.6" fill="${f}"/>`)}
+  if(/^(Wolverine|Wolverine \(comics\)|Old Man Logan|X-23|Storm|Cyclops|Professor X|Professor X \(film\)|Gambit|Rogue|Nightcrawler|Colossus|Iceman|Emma Frost|Bishop|Magik)$/.test(n))return G('<circle r="7" fill="#151515"/><path d="M-4 -4 L4 4 M4 -4 L-4 4" stroke="#ffd84a" stroke-width="2.6" stroke-linecap="round"/>');
+  if(TAG.ff.has(id(n)))return G('<circle r="7.5" fill="#f4f4f4"/><path d="M1.8 -4.5 L-3.6 1.8 H3.8 M1.8 -4.5 V5" stroke="#2d5bd8" stroke-width="2.2" fill="none" stroke-linejoin="round"/>');
+  if(n==='Punisher')return G('<path d="M-7 -6 C-7 -11 7 -11 7 -6 L6 2 L3 4 V10 H-3 V4 L-6 2Z" fill="#f4f4f4"/><ellipse cx="-3" cy="-3.5" rx="2" ry="2.2" fill="#111"/><ellipse cx="3" cy="-3.5" rx="2" ry="2.2" fill="#111"/><path d="M-1.5 4 V10 M0 4 V10 M1.5 4 V10" stroke="#111" stroke-width=".6"/>');
+  if(n==='Moon Knight')return G('<path d="M2 -7 A7 7 0 1 0 2 7 A5.5 5.5 0 1 1 2 -7Z" fill="#f4f4f4"/>');
+  if(/^(Dark )?Phoenix$/.test(n))return G(`<path d="M0 7 C-2 1 -9 -1 -11 -7 C-5 -4 -2 -4 0 -1 C2 -4 5 -4 11 -7 C9 -1 2 1 0 7Z" fill="${n==='Phoenix'?'#ffd84a':'#ff3b30'}"/>`);
+  if(/^(Thor|King Thor|Rune King Thor|Jane Foster Thor|Beta Ray Bill)$/.test(n))return G([-11,-5,5,11].map(x=>`<circle cx="${x}" cy="-3" r="2.6" fill="#cfd6dc"/><circle cx="${x}" cy="4" r="2.6" fill="#cfd6dc"/>`).join(''));
+  if(/^(Doctor Strange|Sorcerer Supreme|Strange Supreme)$/.test(n))return G('<path d="M-7 -12 L0 -3 L7 -12" stroke="#c9a032" stroke-width="1.2" fill="none"/><circle r="4.2" fill="#e6b840"/><ellipse rx="2.6" ry="1.5" fill="#2f9e5a"/>');
+  if(n==='Black Bolt')return G('<path d="M-6 -7 V1 Q0 7 6 1 V-7 M0 5 V11" stroke="#9fd0ff" stroke-width="2" fill="none" stroke-linecap="round"/>');
+  if(/^(Quicksilver|Ms\. Marvel)$/.test(n))return G(`<path d="M2 -8 L-4 1 H1 L-2 8 L5 -2 H0Z" fill="${n==='Ms. Marvel'?'#ffd84a':'#f4f4f4'}"/>`);
+  if(/^(Hawkeye|Kate Bishop)$/.test(n))return G('<path d="M-6 3 L0 -5 L6 3 M0 -5 V9" stroke="#f4f4f4" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>');
+  if(/^(Black Panther|Black Panther \(comics\)|Shuri)$/.test(n))return G('<path d="M-11 -9 Q0 1 11 -9" stroke="#cfd6dc" stroke-width="1.4" fill="none"/>'+[-7,-3.5,0,3.5,7].map(x=>`<path d="M${x-1} ${(-4-x*x/24).toFixed(1)} h2 l-1 3z" fill="#cfd6dc"/>`).join(''));
+  if(n==='Infinity Thanos')return G(['#ffd84a','#e8574c','#5b95f0','#5cc05f','#a982ec','#ff9a52'].map((c,k)=>`<circle cx="${-10+k*4}" cy="${k%2?-1:2}" r="2" fill="${c}"/>`).join(''));
+  if(/^Sentry/.test(n))return G('<circle r="5" fill="#ffd84a"/>'+Array.from({length:8},(_,k)=>{const a=k*Math.PI/4;return`<path d="M${(7*Math.cos(a)).toFixed(1)} ${(7*Math.sin(a)).toFixed(1)} L${(10*Math.cos(a)).toFixed(1)} ${(10*Math.sin(a)).toFixed(1)}" stroke="#ffd84a" stroke-width="1.6" stroke-linecap="round"/>`}).join(''));
+  return''}
+function inkify(s,g){s=s.replace(/<(path|ellipse|rect|circle)\b([^>]*?)(\/?)>/g,(m,tag,rest,sl)=>/\bstroke=|\bopacity=|url\(#p\d+a\)|clip-path=|fill="none"/.test(rest)?m:
+    `<${tag}${rest} stroke="#1b0d24" stroke-width="${tag==='ellipse'&&/rx="[0-3](\.\d+)?"/.test(rest)?'.5':'1.1'}" stroke-linejoin="round"${sl}>`);
+  return s+`<defs><pattern id="${g}d" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="1.3" cy="1.3" r=".6" fill="#120818" opacity=".5"/></pattern></defs><rect x="54" y="58" width="56" height="52" fill="url(#${g}d)" clip-path="url(#${g}c)"/>`}
+
+/* ---------- draw your own fan art ---------- */
+const dS=$('#draw'),dc=$('#dc'),dx=dc.getContext('2d');let dI=null,dCol='#111111',dSz=8,dUndo=[],dDown=false,dLast=null,dDirty=false;
+const SW=['#111111','#ffffff','#e8574c','#ff9a52','#ffd84a','#5cc05f','#4fd6d6','#5b95f0','#a982ec','#ff7ab8','#8a5a34','#f3cfb3','#c98a62','#6e4429','#9aa3ad'];
+function openDraw(i){if(i==null||!CH[i])return;dI=i;const c=CH[i];$('#dTitle').textContent='Draw '+c.n;dUndo=[];dDirty=false;dx.fillStyle='#fff';dx.fillRect(0,0,512,512);
+  $('#dSw').innerHTML=[...new Set([c.c,...SW])].map((x,k)=>`<button data-c="${x}" style="--c:${x}" aria-label="${x==='#ffffff'?'White (eraser)':'Colour '+(k+1)}" aria-pressed="${x===dCol}"></button>`).join('');
+  $('#dSz').innerHTML=[[4,'Thin'],[8,'Medium'],[16,'Thick'],[34,'Huge']].map(([v,t])=>`<button data-s="${v}" aria-pressed="${v===dSz}">${t}</button>`).join('');
+  const sv=$('#dSave');sv.disabled=!picCan;sv.textContent='Save';$('#dCancel').textContent='Cancel';delete $('#dCancel').dataset.armed;
+  $('#dNote').textContent=picCan?`Draw with your finger. Save puts it on ${c.n}'s card everywhere in the game. White works as an eraser.`:'Drawings can’t be saved in this browser.';
+  document.querySelectorAll('.sheet').forEach(s=>s.hidden=true);$('#toast').hidden=true;dS.hidden=false}
+const dpt=e=>{const r=dc.getBoundingClientRect();return[(e.clientX-r.left)*512/r.width,(e.clientY-r.top)*512/r.height]};
+function dPush(){try{dUndo.push(dx.getImageData(0,0,512,512));if(dUndo.length>12)dUndo.shift()}catch(e){}}
+dc.onpointerdown=e=>{e.preventDefault();try{dc.setPointerCapture(e.pointerId)}catch(x){}dPush();dDown=true;dLast=dpt(e);dx.fillStyle=dCol;dx.beginPath();dx.arc(dLast[0],dLast[1],dSz/2,0,7);dx.fill();dDirty=true};
+dc.onpointermove=e=>{if(!dDown)return;e.preventDefault();const evs=(e.getCoalescedEvents&&e.getCoalescedEvents())||[];dx.strokeStyle=dCol;dx.lineWidth=dSz;dx.lineCap='round';dx.lineJoin='round';
+  dx.beginPath();dx.moveTo(dLast[0],dLast[1]);for(const ev of(evs.length?evs:[e])){const p=dpt(ev);dx.lineTo(p[0],p[1]);dLast=p}dx.stroke()};
+dc.onpointerup=dc.onpointercancel=()=>{dDown=false};
+$('#dUndo').onclick=()=>{const u=dUndo.pop();if(u)dx.putImageData(u,0,0)};
+$('#dClr').onclick=()=>{dPush();dx.fillStyle='#fff';dx.fillRect(0,0,512,512)};
+$('#dSw').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;dCol=b.dataset.c;$('#dSw').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('#dSz').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;dSz=+b.dataset.s;$('#dSz').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('#dBase').onclick=()=>{if(dI==null)return;const src=PICS[dI]||'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(portrait(dI).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" '));
+  const im=new Image();im.onload=()=>{dPush();dx.fillStyle=CH[dI].c;dx.fillRect(0,0,512,512);const w=im.naturalWidth||512,h=im.naturalHeight||512,s=Math.min(w,h);dx.drawImage(im,(w-s)/2,(h-s)/2,s,s,0,0,512,512);dDirty=true};
+  im.onerror=()=>{$('#dNote').textContent='Could not load that picture to draw on.'};im.src=src};
+$('#dCancel').onclick=()=>{const b=$('#dCancel');if(dDirty&&!b.dataset.armed){b.dataset.armed='1';b.textContent='Tap again to discard';setTimeout(()=>{delete b.dataset.armed;b.textContent='Cancel'},2500);return}dS.hidden=true};
+$('#dSave').onclick=()=>{if(!picCan||dI==null)return;const b=$('#dSave');b.disabled=true;b.textContent='Saving…';
+  dc.toBlob(async bl=>{try{if(!bl)throw{message:'Could not read the drawing.'};await savePic(dI,bl);dS.hidden=true;say(`Saved. ${CH[dI].n} now uses your drawing.`);render();renderPics()}catch(err){$('#dNote').textContent=errMsg(err)}b.disabled=false;b.textContent='Save'},'image/png')};
+const addc=$('#addc');
+$('#acPhoto').onclick=()=>{addc.hidden=true;fileIn.value='';fileIn.click()};
+$('#acDraw').onclick=()=>{addc.hidden=true;openDraw(picTarget)};
+
+/* ---------- settings for the extras ---------- */
+const xm=$('#xModes');xm.innerHTML=MODES.map(([m,t])=>`<button data-m="${m}">${t}</button>`).join('');
+xm.onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.m;
+  if(X.modes[m]&&MODES.filter(x=>X.modes[x[0]]).length<=1){say('Keep at least one mode on.');return}X.modes[m]=!X.modes[m];saveX();render()};
+document.querySelectorAll('.seg[data-x]').forEach(el=>{const k=el.dataset.x;el.innerHTML=XOPTS[k].map(([v,t],j)=>`<button data-j="${j}">${t}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=XOPTS[k][b.dataset.j][0];if(X[k]===v)return;X[k]=v;saveX();if(k==='art')for(const p in PC)delete PC[p];applyX();render();if(k==='rec'&&v)sheet.hidden=true}});
+function renderX(){document.querySelectorAll('.seg[data-x]').forEach(el=>{const k=el.dataset.x;el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',XOPTS[k][b.dataset.j][0]===X[k]))});
+  xm.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',!!X.modes[b.dataset.m]))}
+function applyX(){document.body.classList.toggle('rec',!!X.rec);$('#recX').hidden=!X.rec}
+$('#recX').onclick=()=>{X.rec=false;saveX();applyX();render();say('Record mode off.')};
+
+/* ---------- wiring ---------- */
+const RENDER={draft:rDraft,build:rBuild,fusion:rFusion,rank:rRank,versus:rVersus,tourney:rTourney,daily:rDaily,guess:rGuess,hilo:rHilo,budget:rBudget,gaunt:rGaunt};
+function render(){REP=null;if(!X.modes[S.mode])S.mode=(MODES.find(m=>X.modes[m[0]])||MODES[0])[0];
+  document.querySelectorAll('.tabs button').forEach(b=>{b.hidden=!X.modes[b.dataset.m];b.setAttribute('aria-pressed',b.dataset.m===S.mode)});RENDER[S.mode]();
+  document.querySelectorAll('.seg[data-k]').forEach(el=>{const k=el.dataset.k;el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',OPTS[k][b.dataset.j][0]===S[k]))});renderX();autoRep()}
+
+go.onclick=()=>{if(busy)return;au();const m=S.mode;if(GO[m]){GO[m]();return}
   if(m==='draft'){const d=S.d;if(d.phase==='spin')spinPair([...d.my,...d.your],(a,b)=>{d.pair=[a,b];d.phase='pick';d.last=null;render();cpuMaybe()});else if(d.phase==='done'){S.d=freshD();render()}}
   else if(m==='build'){const b=S.b;
     if(b.phase==='spin'||(b.phase==='place'&&b.skips>0)){if(b.phase==='place')b.skips--;const x=draw(S.bMe,b.slots.filter(v=>v!=null));shuffle([L],[x],[S.bMe],()=>{b.cur=x;b.phase='place';render()})}
@@ -956,17 +1418,18 @@ go.onclick=()=>{if(busy)return;au();const m=S.mode;
     else if(b.phase==='done'){S.b=freshB();render()}}
   else if(m==='fusion'){const f=S.f;if(f.phase==='spin')spinFusion();else if(f.phase==='place')fAssign(true);else{S.f=freshF();render()}}
   else if(m==='rank'){const r=S.r;if(r.phase==='spin')spinRank();else if(r.phase==='done'){S.r=freshR();render()}}
-  else{const v=S.v;if(v.phase==='over'){S.v=freshV();render()}else if(v.phase!=='guess'){if(S.fight==='team'){const[p1,p2]=pp(),A=[],B=[];for(let k=0;k<3;k++){A.push(draw(p1,[...A,...B]));B.push(draw(p2,[...A,...B]))}shuffle([L,R],[A[0],B[0]],[p1,p2],()=>{v.pair=[A,B];v.phase='guess';render()})}else spinPair([],(a,b)=>{v.pair=[a,b];v.phase='guess';render()})}}};
-const KEY={draft:'d',build:'b',fusion:'f',rank:'r',versus:'v'},rst=$('#rst');let armT=null;
+  else{const v=S.v;if(v.phase==='over'){S.v=freshV();render()}else if(v.phase!=='guess'){if(S.fight==='team'){const[p1,p2]=pp(),A=[],B=[];for(let k=0;k<3;k++){A.push(draw(p1,[...A,...B]));B.push(draw(p2,[...A,...B]))}shuffle([L,R],[A[0],B[0]],[p1,p2],()=>{v.pair=[A,B];v.ar=null;v.phase='guess';render()})}else spinPair([],(a,b)=>{v.pair=[a,b];v.ar=null;v.phase='guess';render()})}}};
+const KEY={draft:'d',build:'b',fusion:'f',rank:'r',versus:'v',tourney:'t',guess:'g',hilo:'h',budget:'bu',gaunt:'ga'},rst=$('#rst');let armT=null;
 const disarm=()=>{clearTimeout(armT);delete rst.dataset.armed;rst.classList.remove('armed')};
-rst.onclick=()=>{if(busy)return;
+rst.onclick=()=>{if(busy)return;if(S.mode==='daily'){say('The daily can’t be reset. A new one comes out tomorrow.');return}
   if(!rst.dataset.armed){rst.dataset.armed='1';rst.classList.add('armed');prompt.textContent='Tap reset again to start this round over.';clearTimeout(armT);armT=setTimeout(()=>{disarm();render()},3000);return}
   disarm();const k=KEY[S.mode];S[k]=FRESH[k]();render();say('Round reset.')};
-go2.onclick=()=>{if(!busy&&S.mode==='fusion'&&S.f.phase==='place'){au();fAssign(false)}};
+go2.onclick=()=>{if(!busy&&ALT)ALT()};
 [L,R].forEach((el,i)=>el.onclick=()=>{if(busy)return;
   if(S.mode==='draft'){const d=S.d;if(d.phase==='pick'&&(picker()==='me'||!S.cpu)){au();pick(i)}}
-  else if(S.mode==='versus'&&S.v.phase==='guess'){au();guess(i)}});
-panel.onclick=e=>{if(busy)return;const r=e.target.closest('.row'),i=r?+r.dataset.i:-1,w=e.target.closest('[data-who]');
+  else if(S.mode==='versus'&&S.v.phase==='guess'){au();guess(i)}
+  else cardTap(i)});
+panel.onclick=e=>{if(busy)return;if(extraClick(e))return;const r=e.target.closest('.row'),i=r?+r.dataset.i:-1,w=e.target.closest('[data-who]');
   const st=S.mode==='build'?S.b:S.mode==='rank'?S.r:null;if(!r||!st||st.phase!=='place'||st.slots[i]!=null){if(w)openWho(+w.dataset.who);return}
   st.slots[i]=st.cur;st.last=st.cur;st.cur=null;const full=st.slots.every(x=>x!=null);
   st.phase=full?(S.mode==='build'?'reveal':'done'):'spin';land();render()};
@@ -975,23 +1438,23 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{if(busy)retu
 const sheet=$('#sheet'),picsSheet=$('#pics'),whoSheet=$('#who');
 $('#setBtn').onclick=()=>{if(!busy)sheet.hidden=false};
 $('#picBtn').onclick=()=>{if(busy)return;$('#toast').hidden=true;picsSheet.hidden=false;$('#picStatus').textContent='';BQ=[];bk=0;showBulk()};
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{sheet.hidden=true;picsSheet.hidden=true;whoSheet.hidden=true});
-[sheet,picsSheet,whoSheet].forEach(s=>s.onclick=e=>{if(e.target===s)s.hidden=true});
-document.querySelectorAll('.seg').forEach(el=>{const k=el.dataset.k;
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.sheet').forEach(s=>s.hidden=true);clearTimeout(RT)});
+document.querySelectorAll('.sheet:not(#draw)').forEach(s=>s.onclick=e=>{if(e.target===s){s.hidden=true;clearTimeout(RT)}});
+document.querySelectorAll('.seg[data-k]').forEach(el=>{const k=el.dataset.k;
   el.innerHTML=OPTS[k].map(([v,t],j)=>`<button data-j="${j}">${t}</button>`).join('');
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=OPTS[k][b.dataset.j][0];if(v===S[k])return;S[k]=v;(RESET[k]||[]).forEach(g=>S[g]=FRESH[g]());render()}});
 
-function onScreen(){const m=S.mode,a=m==='draft'?[...(S.d.pair||[]),...(S.d.last?S.d.last.p:[]),...S.d.my,...S.d.your]:m==='build'?[S.b.cur,S.b.opp,...S.b.slots]:m==='fusion'?[S.f.cur,S.f.last,...S.f.parts,...S.f.them]:m==='rank'?[S.r.cur,...S.r.slots]:(S.v.pair||[]).flat();return[...new Set(a.filter(x=>x!=null))]}
+function onScreen(){const m=S.mode,a=m==='draft'?[...(S.d.pair||[]),...(S.d.last?S.d.last.p:[]),...S.d.my,...S.d.your]:m==='build'?[S.b.cur,S.b.opp,...S.b.slots]:m==='fusion'?[S.f.cur,S.f.last,...S.f.parts,...S.f.them]:m==='rank'?[S.r.cur,...S.r.slots]:m==='versus'?(S.v.pair||[]).flat():extraOn(m);return[...new Set(a.filter(x=>x!=null))]}
 function renderPics(){if(picsSheet.hidden)return;$('#manyBtn').hidden=!picCan;
   $('#picNote').textContent=picMode==='cloud'?(picCan?'Photos you add are saved to this page, so everyone you share it with sees them. Pick any photo from your phone; it is cropped square.':'Only editors of this page can add photos.'):picMode==='local'?'Photos you add are saved in this browser on this device. Pick any photo from your phone; it is cropped square.':'Photos can’t be saved in this browser, so every character uses its drawn portrait.';
-  const q=$('#q').value.trim().toLowerCase(),row=i=>{const c=CH[i];return`<div class="pr"><span class="th" style="--c:${c.c}"><span class="art"></span>${pic(i)}</span><span class="pn">${c.n}<small>${PICS[i]?'Your photo':'Drawn portrait'}</small></span>${picCan?`<button class="sm" data-add="${i}">${PICS[i]?'Change':'Add photo'}</button>`:'<span></span>'}${picCan&&PICS[i]?`<button class="sm ghost" data-del="${i}">Remove</button>`:'<span></span>'}</div>`};
+  if(picCan)$('#picNote').textContent+=' Tap Draw to make your own fan art for any character.';const q=$('#q').value.trim().toLowerCase(),row=i=>{const c=CH[i];return`<div class="pr"><span class="th" style="--c:${c.c}"><span class="art"></span>${pic(i)}</span><span class="pn">${c.n}<small>${PICS[i]?'Your photo':'Drawn portrait'}</small></span><span class="acts">${picCan?`<button class="sm" data-add="${i}">Photo</button><button class="sm" data-draw="${i}">Draw</button>`:''}${picCan&&PICS[i]?`<button class="sm ghost" data-del="${i}">Remove</button>`:''}</span></div>`};
   let html='';
   if(q){const hits=CH.map((c,i)=>i).filter(i=>CH[i].n.toLowerCase().includes(q));html=hits.length?hits.slice(0,40).map(row).join(''):'<p class="fine">No character by that name.</p>'}
   else{const on=onScreen(),mine=Object.keys(PICS).map(Number).filter(i=>!on.includes(i));html=`<h3>On screen now</h3>${on.map(row).join('')}${mine.length?`<h3>Your other photos</h3>${mine.map(row).join('')}`:''}`}
   $('#picList').innerHTML=html}
 $('#q').oninput=renderPics;
 let picTarget=null;const fileIn=$('#file');
-$('#picList').onclick=async e=>{const add=e.target.closest('[data-add]'),del=e.target.closest('[data-del]');
+$('#picList').onclick=async e=>{const dr=e.target.closest('[data-draw]');if(dr){openDraw(+dr.dataset.draw);return}const add=e.target.closest('[data-add]'),del=e.target.closest('[data-del]');
   if(add){picTarget=+add.dataset.add;fileIn.value='';fileIn.click()}
   if(del){if(!del.dataset.armed){del.dataset.armed='1';del.textContent='Tap to remove';return}
     const st=$('#picStatus');st.textContent='Removing…';try{await delPic(+del.dataset.del);st.textContent='Photo removed.'}catch(err){st.textContent='Could not remove that photo.'}render();renderPics()}};
@@ -1019,19 +1482,19 @@ function whoHTML(i){const c=CH[i],f=INFO[c.n]||{o:'',p:[],w:[]},rk=1+CH.filter(x
   <button class="sm ghost" id="wBack">Search another character</button>`}
 function whoList(){const q=$('#wq').value.trim().toLowerCase(),row=i=>{const c=CH[i];return`<button class="cmp" data-who="${i}"><span style="display:flex;gap:10px;align-items:center;min-width:0"><span class="th" style="--c:${c.c};flex:none"><span class="art"></span>${pic(i)}</span><span><b style="color:${c.c}">${c.n}</b><small>${c.s==='F'?'Movie':'Comic'} · overall ${c.o}</small></span></span><span class="tg">Profile</span></button>`};
   if(q){const hits=CH.map((c,i)=>i).filter(i=>CH[i].n.toLowerCase().includes(q));return hits.length?hits.slice(0,40).map(row).join(''):'<p class="fine">No character by that name.</p>'}
-  const on=onScreen();return(on.length?`<h3>On screen now</h3>${on.map(row).join('')}`:'')+`<h3>Everyone, strongest first</h3>${CH.map((c,i)=>i).sort((a,b)=>CH[b].o-CH[a].o).map(row).join('')}`}
+  const on=onScreen();return(X.shiny?bookBtn():'')+(on.length?`<h3>On screen now</h3>${on.map(row).join('')}`:'')+`<h3>Everyone, strongest first</h3>${CH.map((c,i)=>i).sort((a,b)=>CH[b].o-CH[a].o).map(row).join('')}`}
 function openWho(i){if(i!=null&&isNaN(i))i=null;$('#toast').hidden=true;whoSheet.hidden=false;const b=$('#wBody');
   if(i==null){b.innerHTML=whoList()}else{$('#wq').value='';b.innerHTML=whoHTML(i)}
   whoSheet.querySelector('.sheet-in').scrollTop=0}
 $('#whoBtn').onclick=()=>{if(!busy){$('#wq').value='';openWho(null)}};
 $('#wq').oninput=()=>{$('#wBody').innerHTML=whoList()};
-$('#wBody').onclick=e=>{const w=e.target.closest('[data-who]');if(w){openWho(+w.dataset.who);return}if(e.target.closest('#wBack')){$('#wq').value='';openWho(null);try{$('#wq').focus()}catch(x){}}};
+$('#wBody').onclick=e=>{if(e.target.closest('#bookBtn')){$('#wBody').innerHTML=bookHTML();whoSheet.querySelector('.sheet-in').scrollTop=0;return}const w=e.target.closest('[data-who]');if(w){openWho(+w.dataset.who);return}if(e.target.closest('#wBack')){$('#wq').value='';openWho(null);try{$('#wq').focus()}catch(x){}}};
 document.querySelectorAll('.infob').forEach(b=>b.onclick=e=>{e.stopPropagation();if(busy||!b.dataset.i)return;openWho(+b.dataset.i)});
 let tT;function say(m,keep){if(!picsSheet.hidden){$('#picStatus').textContent=m;return}const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tT);if(!keep)tT=setTimeout(()=>t.hidden=true,2600)}
 fileIn.onchange=async()=>{const f=fileIn.files&&fileIn.files[0];if(!f||picTarget==null)return;const n=CH[picTarget].n;say(`Saving photo for ${n}…`,true);
   try{await savePic(picTarget,f);say(`Saved. ${n} now uses your photo.`)}catch(err){say(errMsg(err))}
   render();renderPics()};
-document.querySelectorAll('.addp').forEach(b=>b.onclick=e=>{e.stopPropagation();if(busy||!b.dataset.i)return;picTarget=+b.dataset.i;fileIn.value='';fileIn.click()});
+document.querySelectorAll('.addp').forEach(b=>b.onclick=e=>{e.stopPropagation();if(busy||!b.dataset.i)return;picTarget=+b.dataset.i;$('#toast').hidden=true;addc.hidden=false});
 let BQ=[],bk=0,bURL=null,bBusy=false;const fileMany=$('#fileMany');
 $('#manyBtn').onclick=()=>{fileMany.value='';fileMany.click()};
 fileMany.onchange=()=>{BQ=[...(fileMany.files||[])];bk=0;showBulk()};
@@ -1059,7 +1522,8 @@ camBtn.onclick=async()=>{
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});cam.srcObject=stream;cam.hidden=false;await cam.play().catch(()=>{});document.body.classList.add('camon');camBtn.setAttribute('aria-pressed','true')}
   catch(e){camBtn.hidden=true;prompt.textContent='Camera not available here. Allow camera access in Safari settings to use it.'}};
 
-const start=data=>{const base=seed();S=data&&data.d?Object.assign(base,data):base;render();cpuMaybe();initPics()};
+window.DD={get S(){return S},get busy(){return busy},render:()=>render(),pic:i=>pic(i),FRESH,CH};
+const start=data=>{const b0=Object.assign(seed(),{t:freshT(),g:freshG(),h:freshH(),bu:freshBu(),ga:freshGa(),hbest:0,gabest:0});S=data&&data.d?Object.assign(b0,data):b0;applyX();render();cpuMaybe();initPics()};
 try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
