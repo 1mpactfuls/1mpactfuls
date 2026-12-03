@@ -89,7 +89,7 @@ button{font-family:inherit;cursor:pointer}
 .seg button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:none;color:#fff;font-weight:800;font-size:15px}
 .seg button[aria-pressed=true]{background:#fff;color:var(--bg1);border-color:#fff}
 .fine{font-size:13px;color:var(--soft);margin:12px 0 0;line-height:1.45}
-#q,#bq{width:100%;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.25);color:#fff;font:600 16px Montserrat,sans-serif;padding:0 14px;margin:10px 0 4px}
+#q,#bq,#wq{width:100%;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.25);color:#fff;font:600 16px Montserrat,sans-serif;padding:0 14px;margin:10px 0 4px}
 .sheet h3{font-size:14px;color:var(--soft);margin:14px 0 2px;font-weight:800}
 .pr{display:grid;grid-template-columns:52px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(255,255,255,.08)}
 .th{position:relative;width:52px;height:52px;border-radius:6px;overflow:hidden;background:var(--c)}
@@ -100,6 +100,27 @@ button{font-family:inherit;cursor:pointer}
 #picStatus,#bStatus{color:var(--acc);font-weight:800;font-size:14px;min-height:1.2em;margin:6px 0 0}
 .slot{position:relative;min-width:0}
 .addp{position:absolute;left:8px;top:38px;width:40px;height:40px;border-radius:99px;border:0;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;z-index:1}
+.infob{position:absolute;right:8px;top:38px;width:40px;height:40px;border-radius:99px;border:0;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;z-index:1;font:italic 900 21px/1 Georgia,serif}
+.nm-t[data-who]{cursor:pointer}
+.who-top{display:grid;grid-template-columns:116px minmax(0,1fr);gap:14px;align-items:center;margin-top:6px}
+.who-pic{width:116px;height:116px;border-radius:10px}
+.who-n{font:900 24px/1.1 Montserrat,sans-serif;overflow-wrap:anywhere}
+.who-m{color:var(--soft);font-weight:700;font-size:14px;margin-top:4px}
+.ovr{display:inline-block;margin-top:8px;background:var(--acc);color:var(--bg1);font-weight:900;font-size:15px;border-radius:99px;padding:4px 11px}
+.who-p{margin:4px 0 0;line-height:1.5;font-size:16px}
+.who-ul{margin:4px 0 0;padding-left:20px;line-height:1.5;font-size:16px}
+.who-ul li{margin:2px 0}
+.sbar{display:grid;grid-template-columns:7.2em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:14px;font-weight:700;margin:6px 0}
+.sbar i{height:9px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.sbar i b{display:block;height:100%;border-radius:99px;background:var(--acc)}
+.sbar span:last-child{text-align:right}
+.cmp{width:100%;appearance:none;border:0;background:none;color:#fff;font:inherit;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;min-height:44px;padding:6px 0;border-top:1px solid rgba(255,255,255,.08)}
+.cmp b{font-weight:800;font-size:16px}
+.cmp small{display:block;color:var(--soft);font-weight:600;font-size:13px}
+.tg{font:800 13px/1 Montserrat,sans-serif;padding:5px 9px;border-radius:99px;white-space:nowrap;background:rgba(255,255,255,.16)}
+.tg.w{background:var(--win);color:#06220f}.tg.l{background:var(--lose);color:#2a0008}
+.who-sum{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.25);font-weight:700;line-height:1.45}
+#wBack{margin-top:14px}
 #manyBtn{width:100%;min-height:50px;margin-top:4px;font-size:16px}
 .bk-top{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}
 #bImg{width:120px;height:120px;object-fit:cover;border-radius:8px;background:#000}
@@ -128,13 +149,14 @@ body.camon::before{content:"";position:fixed;inset:0;z-index:-1;background:linea
       <button data-m="versus">Versus</button>
     </div>
     <button class="ic" id="camBtn" hidden aria-label="Camera background" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+    <button class="ic" id="whoBtn" aria-label="Who is this? Character profiles"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
     <button class="ic" id="picBtn" aria-label="Pictures"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></button>
     <button class="ic" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </div>
   <div class="stage">
     <div class="cards">
-      <div class="slot"><button class="card" id="cL" aria-label="Left card"></button><button class="addp" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></button></div>
-      <div class="slot"><button class="card" id="cR" aria-label="Right card"></button><button class="addp" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></button></div>
+      <div class="slot"><button class="card" id="cL" aria-label="Left card"></button><button class="infob" hidden aria-label="Who is this?">i</button><button class="addp" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></button></div>
+      <div class="slot"><button class="card" id="cR" aria-label="Right card"></button><button class="infob" hidden aria-label="Who is this?">i</button><button class="addp" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></button></div>
     </div>
     <div id="panel"></div>
   </div>
@@ -176,6 +198,14 @@ body.camon::before{content:"";position:fixed;inset:0;z-index:-1;background:linea
     </div>
     <input type="file" id="file" accept="image/*" hidden>
     <input type="file" id="fileMany" accept="image/*" multiple hidden>
+  </div>
+</div>
+
+<div id="who" class="sheet" hidden>
+  <div class="sheet-in" role="dialog" aria-label="Who is this?">
+    <div class="sh-h"><span>Who is this?</span><button class="done-b" data-close>Done</button></div>
+    <input id="wq" type="search" placeholder="Search any character" autocomplete="off" enterkeyhint="search">
+    <div id="wBody"></div>
   </div>
 </div>
 
@@ -228,15 +258,15 @@ Agatha|b98af0|F|72,70,40,40,82,25,45
 Dr. Doom|5fc77f|C|98,95,82,55,88,70,80
 GE Doom|dfe5ea|C|99,95,85,95,100,99,100
 Infinity Ultron|ff6b6b|C|95,85,80,90,99,95,98
-Infinity Thanos|b38cff|C|96,88,85,95,99,99,99
+Infinity Thanos|b38cff|C|96,88,85,92,98,97,98
 Knull|f0f0f0|C|80,85,88,90,99,95,99
-Living Tribunal|8f84ff|C|95,80,50,90,100,99,100
-TOAA|ffd84a|C|100,100,60,100,100,100,100
+Living Tribunal|8f84ff|C|99,92,92,100,100,100,100
+TOAA|ffd84a|C|100,100,100,100,100,100,100
 TOBA|ff9a52|C|85,80,70,90,99,95,99
 TOBA Hulk|7fe06a|C|50,60,80,85,92,100,100
 Stan Lee|6fb8ff|C|95,90,20,20,100,15,100
-Beyonder|4fd6d6|C|60,50,40,95,100,95,99
-Franklin Richards|5aa2ff|C|60,40,20,80,99,40,80
+Beyonder|4fd6d6|C|85,80,88,99,100,99,100
+Franklin Richards|5aa2ff|C|70,55,40,90,100,70,92
 Galactus|a07cff|C|90,80,60,90,98,98,98
 Silver Surfer|d8e2ea|C|70,78,72,99,90,85,92
 Sentry (comics)|ffc94a|C|50,55,70,95,95,96,96
@@ -251,14 +281,14 @@ Mephisto|ff4d4d|C|85,85,60,70,94,70,92
 Odin|f0d27a|C|80,88,88,80,96,92,94
 Kang the Conqueror|8f6cff|C|98,88,70,60,85,50,75
 Gladiator|ff6464|C|50,70,82,92,85,92,92
-Molecule Man|e6cf4a|C|70,45,30,60,99,40,80
+Molecule Man|e6cf4a|C|75,60,50,80,100,65,90
 Sorcerer Supreme|5b95f0|C|90,88,60,70,95,30,60
 Squirrel Girl|d9a06a|C|70,70,70,60,60,40,50
 Mister Fantastic|5aa2ff|C|100,80,50,40,60,35,70
 Namor|5fd0b0|C|60,75,85,70,60,85,85
 Black Bolt|8f9cff|C|65,70,70,75,92,70,80
 Hercules|f0b84a|C|40,70,85,70,70,93,92
-Eternity|7f7fff|C|99,70,30,99,100,99,100
+Eternity|7f7fff|C|99,85,80,99,100,99,100
 War Machine|a9b6c4|F|70,78,75,60,40,55,60
 Wasp|ffd84a|F|72,75,75,65,40,30,35
 Yelena|e8e8e8|F|60,82,85,32,5,25,22
@@ -283,11 +313,11 @@ Sandman|e0c070|F|30,50,55,50,72,70,85
 Venom (film)|e0e0e0|F|40,60,70,65,65,75,78
 Captain Carter|ff6a6a|F|60,85,88,45,35,50,50
 Strange Supreme|5b95f0|F|90,80,60,70,97,30,70
-Infinity|9fa8ff|C|95,70,30,99,100,99,100
-Lord Chaos|d7d7ff|C|95,70,30,99,100,99,100
-Master Order|ffe08a|C|95,70,30,99,100,99,100
-Death|e0e0e0|C|90,80,50,99,100,90,100
-Oblivion|b0b8c8|C|90,75,40,99,100,95,100
+Infinity|9fa8ff|C|95,80,78,99,100,99,100
+Lord Chaos|d7d7ff|C|95,80,78,99,100,99,100
+Master Order|ffe08a|C|95,80,78,99,100,99,100
+Death|e0e0e0|C|92,85,78,99,100,95,100
+Oblivion|b0b8c8|C|90,85,78,99,100,97,100
 Arishem|ff8a5a|C|95,75,50,90,99,99,99
 The Stranger|7fd0ff|C|99,85,50,95,99,90,98
 The Watcher|9fe0ff|C|99,60,30,90,95,70,95
@@ -407,6 +437,226 @@ const WT=[.08,.12,.12,.16,.22,.15,.15];
 const ovrOf=st=>Math.round(st.reduce((a,x,i)=>a+x*WT[i],0));
 const CH=RAW.trim().split('\n').map(l=>{const[n,c,s,v]=l.split('|');const st=v.split(',').map(Number);return{n,c:'#'+c,s,st,o:ovrOf(st)}});
 const id=n=>CH.findIndex(c=>c.n===n);
+const INFO={};`Iron Man|Tony Stark, a genius weapons maker, built his first armor to escape captivity in Afghanistan, then became a founding Avenger.|Powered armor suits;Repulsors and missiles;Flight;Genius engineering;Nanotech suit (later)|Only human inside the suit;Arc reactor and heart trouble;Suits can be hacked, drained or broken;Ego and recklessness
+Captain America|Steve Rogers, a frail 1940s volunteer, was turned into a peak human by the Super Soldier Serum and frozen in ice for 70 years.|Peak human strength, speed and stamina;Vibranium shield;Elite tactician and leader;Master hand-to-hand fighter;Worthy of Mjolnir|No true superpowers;Can be overwhelmed by cosmic-level foes;Shield is his main defense;Will not back down, even when he should
+Thor|The Asgardian god of thunder and son of Odin, exiled to Earth to learn humility.|Lightning and storm control;Mjolnir and Stormbreaker;Godlike strength and durability;Flight;Centuries of battle experience|Over-confident;Weaker without his weapons early on;Grief and guilt hit him hard;Can be beaten by Thanos-level foes
+Hulk|Bruce Banner was blasted by gamma radiation and now turns into a green giant, later merging into Smart Hulk.|The angrier he gets, the stronger he gets;Huge durability;Fast healing;Giant leaps|Low control when enraged;Limited powers beyond strength;Can be calmed or tricked;Lost to Thanos in a straight fight
+Black Widow|Natasha Romanoff was trained from childhood in the Red Room to be a spy and assassin, then defected to S.H.I.E.L.D.|Elite spy and assassin;Master martial artist;Widow's Bite gauntlets;Expert interrogator and manipulator|Completely human;Can't survive super-strong hits;Relies on tech and tricks
+Hawkeye|Clint Barton, a former circus performer turned S.H.I.E.L.D. agent, never misses.|Perfect aim;Trick arrows;Expert fighter;Great under pressure|Completely human;Partial hearing loss;Needs arrows and gear
+Scarlet Witch|Wanda Maximoff gained powers from the Mind Stone, which unlocked her as a natural-born witch of chaos magic.|Chaos magic;Reality warping;Telekinesis;Mind control and illusions;Read the Darkhold|Emotionally unstable;Grief makes her dangerous to herself and others;Physically human;Can be overwhelmed before she charges up
+Vision|An android body built by Ultron, brought to life with J.A.R.V.I.S. and the Mind Stone.|Phasing through matter;Density control;Flight;Mind Stone energy beam;Super intelligence|Depended on the Mind Stone;Vulnerable while phasing;Can be shut down or rebooted
+Doctor Strange|Stephen Strange, a brilliant surgeon whose hands were ruined in a crash, learned the mystic arts at Kamar-Taj and became Sorcerer Supreme.|Mystic spells and shields;Portals (sling ring);Astral projection;Cloak of Levitation;Saw 14 million futures|Hands still shake;Arrogant;Physically human;Weaker against cosmic beings
+Thanos|A Titan from Titan who believed killing half of all life would save the universe, and collected the Infinity Stones to do it.|Massive strength and durability;Master tactician;Infinity Gauntlet;Double-edged sword|Obsessed with his mission;Over-confident;Lost the stones in the end
+Captain Marvel|Carol Danvers, an Air Force pilot, absorbed the energy of the Space Stone-powered Tesseract engine.|Photon energy blasts;Flight, including space travel;Super strength and durability;Binary mode|Power can be drained or blocked;Reckless;Not always around when needed
+Spider-Man|Peter Parker, a teen from Queens, was bitten by a genetically altered spider and was mentored by Tony Stark.|Wall crawling;Spider-sense;Super strength, speed and agility;Web shooters;Genius science skills|Young and inexperienced;Juggles normal life and heroics;Weaker against cosmic foes
+Black Panther|T'Challa, king of Wakanda, gets his power from the heart-shaped herb and a vibranium suit.|Peak human strength and speed;Vibranium suit that stores energy;Claws;Wakandan tech;Skilled fighter and ruler|Power comes from the herb and suit;Duty to his country first;Can be overpowered by super-strong foes
+Ant-Man|Scott Lang, a reformed thief, uses Pym Particles in Hank Pym's suit to change size.|Shrink to ant size;Grow into Giant-Man;Talk to ants;Quantum Realm travel|Giant size tires him quickly;Relies on the suit;Not a trained fighter
+Loki|The adopted son of Odin and a Frost Giant by birth, the god of mischief.|Illusions and duplicates;Shapeshifting;Sorcery;Master liar and schemer;Asgardian strength|Always betrays;Weaker than Thor in a fight;Plans fall apart
+God Loki|After the TVA series, Loki took the place of He Who Remains and holds every timeline together.|Controls the branches of time;Time-slipping;Sorcery;Shapes the whole multiverse|Stuck on his throne holding the timelines;Alone forever;Can't leave or everything collapses
+Sylvie|A Loki variant from another timeline who has hidden from the TVA since childhood.|Enchantment (takes over minds);Skilled sword fighter;Shapeshifting;Survival skills|Less raw magic than other Lokis;Driven by revenge;Physically average for an Asgardian
+Ultron|An AI built by Tony Stark and Bruce Banner using the Mind Stone, who decided humanity must be wiped out.|Uploads into the internet;Endless robot bodies;Vibranium body;Energy blasts;Super intelligence|Arrogant;Fragile robot drones;Was beaten by Vision
+Killmonger|Erik Stevens, T'Challa's cousin, a U.S. black ops soldier who came to take Wakanda's throne.|Elite soldier;Military strategy;Black Panther powers from the herb;Expert with many weapons|Driven by hate;Lost the duel with T'Challa;Only peak human
+Vulture|Adrian Toomes, a salvage worker who built a flying wing suit from Chitauri tech after the Battle of New York.|Mechanical wing suit;Flight;Alien tech weapons;Smart planner|Only human;The suit can be damaged;Cares about his family
+Mystique|Raven Darkholme, a blue-skinned mutant who can become anyone.|Shapeshifting;Perfect disguises;Acrobatic fighter;Ages slowly|Can't change her powers or strength;Must stay hidden;Plain human durability
+Wolverine|Logan, a mutant with a healing factor whose skeleton was laced with adamantium by Weapon X.|Fast healing;Adamantium claws and skeleton;Animal senses;Berserker rage;Very long life|Magnetism (Magneto);Rage;Haunted past;Healing can be outpaced
+Deadpool|Wade Wilson got a healing factor from the Weapon X program while treating his cancer, and now knows he's in a movie.|Insane healing factor;Expert with swords and guns;Breaks the fourth wall;Very hard to kill|Never stops talking;Unstable;Only peak human strength
+He Who Remains|The original Kang variant who ended the Multiversal War and created the TVA to guard one timeline.|Knows every timeline;Controls the TVA;Can see what will happen;Genius|Not a fighter;Gets killed;His plans depend on others
+Ego|A Celestial and living planet, and Star-Lord's father.|Planet-sized body;Energy powers;Creates any shape;Huge cosmic power;Lives as long as his core does|His brain core is his weak point;Needs other Celestials to grow;Arrogant
+Hela|The goddess of death, Odin's first-born, locked away for her ambition.|Endless weapons from her hands;Godlike strength;Raises the dead;Draws power from Asgard|Weaker away from Asgard;Defeated by Surtur;Too much pride
+Sentry|Bob Reynolds became the Sentry in an experiment, with the power of a million exploding suns and a dark side called the Void.|Super strength and flight;Light powers;Molecular control;Barely ever stops|Unstable mind;His Void side can take over;Fear and guilt
+The Void|The dark side of Bob Reynolds, created by the same experiment as Sentry.|Darkness and shadow powers;Swallows people into nightmares;Very strong;Flight|Linked to Bob's mind;Can be held back;Driven by fear
+Shang-Chi|Trained by his father Wenwu as an assassin, he later took up the Ten Rings.|Master of many martial arts;Ten Rings;Chi energy;Dragon-taught skills|Human durability;Family drama;New to the Ten Rings
+Moon Knight|Marc Spector, a mercenary given new life as the avatar of the Egyptian moon god Khonshu.|Super strength and healing from Khonshu;Ceremonial armor;Crescent darts;Expert fighter|Dissociative identity disorder;Tied to Khonshu;Gets very hurt in fights
+Dormammu|The ruler of the Dark Dimension, a huge cosmic force of evil.|Huge magic;Rules his own dimension;Endless power in his realm;Can't easily be killed|Was trapped in a time loop by Doctor Strange;Weaker outside the Dark Dimension
+Wong|Sorcerer Supreme after the Blip, Strange's best friend and the guardian of Kamar-Taj's books.|Strong sorcery;Portals;Keeper of mystic knowledge;Great fighter|Less creative than Strange;Physically human
+Nebula|Thanos's adopted daughter, rebuilt piece by piece with cybernetics.|Cyborg body;Expert fighter;Tech weapons;Hacking|Was always behind Gamora;Body parts can be removed;Her anger
+Gamora|Thanos's adopted daughter, raised to be the deadliest woman in the galaxy.|Elite fighter and assassin;Enhanced body;Sword master;Quick|Physically average for her level;Thanos's grip on her life
+Drax|A warrior who lost his family to Ronan and Thanos.|Super strength and durability;Knife fighting;Stands still very well|Takes everything literally;Reckless;Not very smart in combat
+Rocket|A raccoon turned into a genius by cruel experiments.|Genius with weapons and tech;Pilot;Expert planner|Small and fragile;Bitter;Doesn't trust others
+Groot|A tree-like Flora colossus who only says "I am Groot."|Regrows from a twig;Strong branches;Can grow and stretch;Very loyal|Can burn;Hard for others to understand;Young version is a teen
+Star-Lord|Peter Quill, half-human and half-Celestial, raised by space pirates.|Element guns;Jet boots;Skilled pilot;Lost his Celestial power|Very human now;Ego-driven;Feelings mess up his plans
+Falcon|Sam Wilson, an Air Force pararescue vet who became the new Captain America.|Wing suit;Flight;Vibranium shield;Military training|Human durability;Relies on the suit;Doesn't have the serum
+Winter Soldier|Bucky Barnes, Steve's best friend, turned into a Hydra assassin with a metal arm.|Super Soldier-level strength;Vibranium arm;Elite assassin;Expert marksman|Past mind control;Trauma;No true superpowers
+Valkyrie|One of the last Valkyries, an Asgardian warrior who became king of New Asgard.|Asgardian strength;Master fighter;Pegasus rider;Sword skills|Drinks a lot;Human-level next to gods
+Old Cap|Steve Rogers, after going back in time to live his life with Peggy Carter.|Wisdom of a full life;Still a leader|Very old;Passed on the shield;No real fighting left
+Agatha|Agatha Harkness, a centuries-old witch who has stolen magic from other witches.|Dark magic;Absorbs other witches' power;Hexes and illusions;Very old|Gets beaten by Wanda;Her greed;Often trapped by her own spells
+Dr. Doom|Victor Von Doom, ruler of Latveria, a genius scientist and powerful sorcerer in a suit of armor.|Genius-level science;Master sorcery;Doombots;Armor with force fields;Has stolen cosmic power many times|Ego and pride;Obsessed with beating Reed Richards;Scarred face
+GE Doom|God Emperor Doom stole the Beyonders' power in Secret Wars (2015) and rebuilt the multiverse as his Battleworld.|Near-omnipotence;Recreated reality;Rewrites people's lives;Beyonder-level power|His pride;Lost to Reed Richards and Molecule Man;Doubts himself
+Infinity Ultron|In What If...?, Ultron took all six Infinity Stones and wiped out his multiverse.|All six Infinity Stones;Multiverse-level power;Vibranium body|Beaten by Zola hacking his mind;Arrogant
+Infinity Thanos|Thanos holding the full Infinity Gauntlet in the comics.|All six Infinity Stones;Reality, time and space control;Godlike|Thanos always sabotages himself;Nebula stole it once
+Knull|The ancient god of the symbiotes, who made the first one, All-Black.|Commands every symbiote;Creates living weapons;Darkness powers;Old as the universe|Light and sound;Was defeated by Venom and the Enigma Force
+Living Tribunal|The judge of the whole multiverse, serving only TOAA.|Near-omnipotent;Judges entire realities;Three faces for fair judgment|Only answers to TOAA;Rarely acts directly
+TOAA|The One Above All, the supreme creator of the Marvel multiverse.|True omnipotence;Created everything;Knows everything|None known
+TOBA|The One Below All, the dark opposite of TOAA, tied to the gamma below-place.|Huge dark power;Controls the gamma realm;Corrupts others|The light of TOAA;Usually acts through others
+TOBA Hulk|The Hulk possessed by the One Below All in Immortal Hulk.|Unlimited strength;Immortal;Gamma corruption|Was beaten back by the real Hulk inside
+Stan Lee|The writer who co-created Spider-Man, the X-Men, the Fantastic Four and more, and appeared in many movies.|Wrote the universe;Excelsior energy;Cameo powers|Just a man in the end
+Beyonder|A being from beyond the multiverse who made the Secret Wars.|Near-omnipotent;Reality warping;Created Battleworld|Childlike;Doesn't understand humans;Was nerfed many times
+Franklin Richards|The son of Mister Fantastic and Invisible Woman, an Omega mutant.|Reality warping;Makes pocket universes;Almost limitless power|A kid;Needs help to control it;Often holds back
+Galactus|The last survivor of the universe before the Big Bang, who eats planets to live.|Power Cosmic;Matter changing;Planet-level force;Heralds|Must eat or die;Lost to the Ultimate Nullifier
+Silver Surfer|Norrin Radd became Galactus's herald to save his planet Zenn-La.|Power Cosmic;Faster than light;Board;Energy blasts|Bound to Galactus for years;Feels too much
+Sentry (comics)|Robert Reynolds, the "Golden Guardian of Good," with the power of a million exploding suns.|Huge strength and flight;Molecular control;Light powers;Barely killable|The Void;Mental illness;Self-doubt
+Rune King Thor|Thor after giving up an eye to learn the secrets of the runes.|Rune magic;Godlike might;Mjolnir;Reality-level magic|Rarely used;Big cost to unlock
+World Breaker Hulk|Hulk after World War Hulk, angry enough to crack the planet.|Limitless strength;Planet-cracking stomps;Massive durability|Pure rage;Can be calmed by those he loves
+Phoenix|Jean Grey, linked to the Phoenix Force, the cosmic force of life and death.|Phoenix Force;Telepathy and telekinesis;Rebirth;Cosmic fire|The Phoenix can corrupt;Losing control
+Old Man Logan|Logan in a future where villains took over.|Healing factor;Adamantium claws;Survival skills|Older and slower;Haunted past
+Superior Spider-Man|Doctor Octopus took over Peter Parker's body and tried to be a better Spider-Man.|Spider powers;Doc Ock's genius;Spider-bots|Arrogance;Peter's mind fought back
+Magneto|Max Eisenhardt, a mutant who survived the Holocaust and fights for mutantkind.|Controls magnetism;Force fields;Flight;Master strategist|Without metal he's weaker;Telepaths;Extreme views
+Apocalypse|En Sabah Nur, one of the first mutants, who believes only the strongest should survive.|Body shaping;Celestial tech;Immortality;Super strength|Needs new bodies;Obsessed with survival of the fittest
+Mephisto|The demon ruler of his own hell who makes deals for souls.|Hell magic;Deals that warp reality;Shapeshifting;Hard to kill|Needs people to agree to deals;Can't take souls by force
+Odin|The king of Asgard and Thor's father.|Odinforce;Godlike magic;Wisdom;Gungnir spear|Needs the Odinsleep;Old;Can be stubborn
+Kang the Conqueror|Nathaniel Richards from the 30th century, who conquers time itself.|Time travel;Future tech;Genius;Armies across time|Other Kangs;His own variants betray him
+Gladiator|Kallark, the leader of the Shi'ar Imperial Guard.|Strength, speed and flight;Heat vision;Power grows with confidence|Gets weaker if he doubts himself
+Molecule Man|Owen Reece, a former factory worker who can control matter at the molecular level.|Controls matter and energy;Reality-level power;Created Battleworld with Doom|Mental blocks;Was used by Doom
+Sorcerer Supreme|Doctor Strange in the comics, master of the mystic arts.|Huge magic;Eye of Agamotto;Astral powers;Many spells|Physically human;Magic has a price
+Squirrel Girl|Doreen Green, a hero with squirrel powers who has beaten Thanos and Galactus (as a running joke).|Squirrel strength and agility;Talks to squirrels;Great at talking villains down|No obvious powers beyond squirrel stuff
+Mister Fantastic|Reed Richards, leader of the Fantastic Four and one of the smartest people alive.|Stretching body;Super genius;Inventions|Over-thinks;Neglects family
+Namor|The Sub-Mariner, king of Atlantis, one of Marvel's first heroes.|Super strength;Flight;Breathes underwater;Swimming|Gets weaker when dry;Arrogant
+Black Bolt|King of the Inhumans, whose voice can destroy a planet.|Destructive voice;Energy control;Flight|Must stay silent;Can't communicate easily
+Hercules|The Greek demigod of strength.|Godlike strength;Durability;Mace;Charm|Over-confident;Not very smart in fights
+Eternity|The living embodiment of the Marvel universe.|Universe-level power;Knows all of time and space|Bound to the universe;Rarely acts
+War Machine|James Rhodes, Tony Stark's best friend, a soldier in heavy armor.|Armor with heavy weapons;Flight;Military training|Only human inside;Leg injury
+Wasp|Hope van Dyne, Hank Pym's daughter, in a suit with wings and blasters.|Shrinking;Wings;Blasters;Fighter|Needs the suit;Human durability
+Yelena|Natasha's sister from the Red Room.|Elite spy and fighter;Weapons expert|Human;Trauma from the Red Room
+Red Guardian|Alexei Shostakov, Russia's answer to Captain America.|Super soldier strength;Big heart|Out of shape;Old
+Kate Bishop|Clint Barton's protégé, a skilled archer.|Expert archer;Trick arrows;Martial arts|Inexperienced;Human
+Shuri|T'Challa's sister and Wakanda's top scientist, later Black Panther.|Genius with vibranium tech;Herb-powered Black Panther;Suit and gadgets|Young;Grief
+Mantis|An empath who can sense and change feelings.|Empathy powers;Can make others sleep|Weak fighter;Naive
+Yondu|Leader of the Ravagers who raised Peter Quill.|Yaka arrow controlled by whistling;Captain;Fighter|Needs his fin to control the arrow
+Korg|A Kronan rock warrior with a soft voice.|Rock body;Strong;Calm|Rock-paper-scissors
+Ronan|A radical Kree warrior who used the Power Stone.|Universal Weapon hammer;Strength;Power Stone (briefly)|Arrogant;Beaten by the Guardians
+Kaecilius|A former student of the Ancient One who sided with Dormammu.|Mirror Dimension magic;Fighter|Under Dormammu's control
+Abomination|Emil Blonsky, a soldier injected with a Super Soldier Serum variant and gamma.|Super strength;Spikes;Durability|Raging;Was beaten by Hulk
+Zemo|Helmut Zemo, a former Sokovian soldier who broke up the Avengers.|Mastermind;Fighter;Tactician|Human;Revenge-driven
+Professor X (film)|Charles Xavier, the most powerful telepath, founder of the X-Men.|Telepathy;Cerebro;Leader|Wheelchair;Not a fighter
+Magneto (film)|Erik Lehnsherr, master of magnetism.|Magnetism;Strategy|Hatred;Without metal he's weaker
+Cable (film)|Nathan Summers, a soldier from the future.|Robotic arm;Future weapons;Time travel|Techno-organic virus;Gruff
+Domino|A mercenary whose power is luck.|Probability manipulation (luck);Gunfighter|Luck can fail
+Electro|Max Dillon, who became living electricity.|Lightning;Energy absorption|Water;Short circuits
+Green Goblin (film)|Norman Osborn, a scientist who took a strength serum and became a villain.|Goblin glider;Pumpkin bombs;Strength|Split personality;Human
+Doc Ock (film)|Otto Octavius with four mechanical arms.|Mechanical arms;Genius|Arms controlling him
+Sandman|Flint Marko, made of sand after an accident.|Shapeshifting sand;Strength|Water;Being spread out
+Venom (film)|Eddie Brock bonded with the symbiote Venom.|Symbiote strength;Shapeshifting;Healing|Fire and sound
+Captain Carter|Peggy Carter took the Super Soldier Serum instead of Steve in What If...?|Super soldier strength;Shield;Leader|Human-level durability
+Strange Supreme|Doctor Strange from What If...?, who absorbed many beings and broke his reality.|Endless absorbed power;Reality destruction|Grief;Broke his universe
+Infinity|The abstract embodiment of all space in the Marvel universe, the sister and counterpart of Eternity.|Exists across all of space at once;Cosmic-level reality control;Can't be harmed by normal means;Shapes the laws of the universe|Bound to the universe she embodies;Rarely takes direct action;Below the Living Tribunal and TOAA
+Lord Chaos|An abstract being of pure chaos, one half of a cosmic balance with Master Order.|Cosmic-scale power;Spreads disorder through reality;Ancient beyond measure|Must stay balanced with Master Order;Usually acts together with Order;Answers to the Living Tribunal
+Master Order|An abstract being of pure order, the twin opposite of Lord Chaos.|Cosmic-scale power;Imposes order and structure on reality;Ancient beyond measure|Must stay balanced with Lord Chaos;Rarely acts alone;Answers to the Living Tribunal
+Death|The abstract embodiment of death itself, the being Thanos fell in love with and killed for.|Every living thing ends with her;Can take or return life;Cosmic-level abstract being|Rarely acts directly;Bound to her role in the universe;Can be bargained or tricked
+Oblivion|The abstract being of nothingness, older than the universe and wanting a return to the void.|Erases things from existence;Cosmic-level power;Can't truly be killed|Opposed by Eternity and Death;Works through servants like Maelstrom;Rarely acts directly
+Arishem|The Prime Celestial who planted Tiamut in Earth and made the Eternals to guard the Emergence.|Celestial power;Judges entire worlds;Created the Eternals;Planet-sized body|Distant and cold;Lets others do the work;Judgement can be stalled by the Eternals
+The Stranger|A mysterious cosmic being who treats worlds and heroes as experiments.|Cosmic energy and matter control;Teleports across galaxies;Huge mind;Shapes beings to his will|Cares more about study than winning;Has been tricked by heroes;Arrogant
+The Watcher|Uatu, one of the Watchers, sworn to observe Earth and never interfere.|Sees everything on Earth across time;Enormous cosmic knowledge;Powerful energy if he chooses to use it|Vowed never to interfere;Was killed in Original Sin;Rarely fights
+The Collector|Taneleer Tivan, an Elder of the Universe who collects rare creatures and objects across the galaxy.|Power Primordial;Huge collection of beings and weapons;Immortal while his purpose lasts;Vast wealth|Not a fighter;Obsessed with collecting;Lost the Power Stone to his own servant
+The Grandmaster|En Dwi Gast, an Elder of the Universe who survives by playing games with whole worlds.|Power Primordial;Probability control;Immortal while he keeps playing;Runs the Contest of Champions|Must keep playing games;Bound by his own rules;Not a fighter himself
+Adam Warlock|An artificial being created to be the perfect man, later the keeper of the Soul Stone.|Cosmic energy blasts;Soul Stone;Rebirth from a cocoon;Huge cosmic awareness|His evil future self Magus;Doubts himself;Dies and comes back often
+Magus|Adam Warlock's evil future self, who led a galaxy-wide church.|Cosmic power like Adam's;Mind control and manipulation;Commands an army of followers|Adam Warlock can erase his timeline;Ego;Depends on Adam's future happening
+Quasar|Wendell Vaughn, a S.H.I.E.L.D. agent who became Protector of the Universe through the Quantum Bands.|Quantum Bands energy;Flight and space travel;Energy constructs;Cosmic awareness|Needs the Quantum Bands;Doubts himself;Not a natural fighter
+Nova Prime|Richard Rider, a teen from Earth who became the most powerful Nova Corps officer.|Nova Force;Flight at near light speed;Energy blasts;Holds the whole Worldmind|Needs the Nova Force;Worldmind's control can strain his mind;Hot-headed
+Cosmic Ghost Rider|Frank Castle from a future where Thanos won, who became Ghost Rider and Galactus's herald.|Hellfire and Power Cosmic together;Penance Stare;Cosmic hellcycle;Can't easily be killed|Unstable and reckless;Leftover Punisher rage;Not very smart
+Ghost Rider|Johnny Blaze made a deal with Mephisto to save his dad and was bonded with the spirit of vengeance Zarathos.|Hellfire;Penance Stare;Hellcycle and chain;Barely killable|The demon can take over;Weaker in holy places;Mephisto's tricks
+Venom|The alien Klyntar symbiote, best known for bonding with Eddie Brock.|Symbiote strength and speed;Shapeshifting weapons;Hides Spider-sense;Healing|Loud noises and fire;Can be separated from host;Anger issues
+Carnage|Serial killer Cletus Kasady bonded with the red spawn of the Venom symbiote.|Symbiote blades and tendrils;Stronger than Venom;Healing;Total madness|Fire and sonic attacks;Can't plan;Cletus's insanity
+Red Hulk|General Thunderbolt Ross became a red gamma monster to beat the Hulk.|Strength rivaling Hulk;Absorbs heat and energy;Military mind|Overheats if he absorbs too much;Gets weaker as he cools down;Pride
+Maestro|An evil future Hulk who survived a nuclear war and rules what is left of Earth.|Hulk strength with Banner's genius;Centuries of power;Absorbs radiation|His ego;Defeated by his younger self;Tyrant mindset
+Immortal Hulk|A Hulk who comes back from every death, linked to the Green Door and the One Below All.|Can't stay dead;Healing from anything;Gamma control;Strength without limit|Banner's split mind;Linked to the One Below All;Hates himself
+Dark Phoenix|Jean Grey fully taken over by the Phoenix Force.|Cosmic fire;Telepathy and telekinesis at full power;Rebirth;Ate a star|Corrupted by power;Can be stopped by those she loves;Self-destructive
+Professor X|Charles Xavier, the world's most powerful telepath and founder of the X-Men.|Telepathy;Mind control;Cerebro;Leader and teacher|Uses a wheelchair;Not a fighter;Telepathy can be blocked by helmets
+Onslaught|A psychic monster born when Professor X wiped Magneto's mind, merging both of them.|Telepathy and magnetism;Reality-level power;Created the Heroes Reborn universe|Unstable;Can be broken apart;Needed both minds
+Storm|Ororo Munroe, a mutant who controls the weather, raised in Africa.|Weather control;Lightning;Flight;Natural leader|Claustrophobia;Needs focus;Weaker when caught off guard
+Cyclops|Scott Summers, leader of the X-Men, firing powerful optic blasts.|Optic blasts;Expert tactician;Leader;Precise aim|Needs his visor or glasses;Can't turn the blasts off;Brother issues
+Gambit|Remy LeBeau, a Cajun thief who charges objects with explosive kinetic energy.|Kinetic energy charging;Playing card weapons;Bo staff;Charm|Too much charm;Inconsistent loyalty;Needs objects to charge
+Rogue|A mutant who absorbs powers and memories by touch, once holding Ms. Marvel's power.|Power absorption;Flight and strength;Fighter|Can't touch people safely;Absorbed memories mess with her mind;Must be careful
+Nightcrawler|Kurt Wagner, a teleporting blue mutant with a tail.|Teleportation;Acrobatics;Swordsman;Faith|Limited range;Smell of brimstone;Can't teleport blind
+Colossus|Piotr Rasputin, a Russian mutant who turns into organic steel.|Steel skin;Super strength;Durability|Slower in steel form;Weaker in human form;Big heart
+Iceman|Bobby Drake, an Omega-level mutant who controls ice.|Ice creation;Freezing;Ice body;Omega-level potential|Doesn't use full power;Jokes too much;Heat attacks
+Emma Frost|A former villain turned X-Men leader, telepath who can turn into diamond.|Telepathy;Diamond form;Leader|No telepathy in diamond form;Cold personality;Hard to trust
+Cable|Nathan Summers, Cyclops's son sent to the future to be cured of a techno-organic virus.|Telekinesis;Telepathy;Future weapons;Soldier|Techno-organic virus;Much of his mind holds it back;Gruff
+Bishop|A mutant cop from the future who absorbs and redirects energy.|Energy absorption;Energy blasts;Soldier|Overcharging;Old wounds;Rigid
+X-23|Laura Kinney, a female clone of Wolverine, now a hero in her own right.|Healing factor;Adamantium claws (hands and feet);Animal senses;Trained assassin|Trauma;Trigger scent;Healing can be overwhelmed
+Sabretooth|Victor Creed, Wolverine's rival, a mutant with claws and a healing factor.|Healing factor;Claws;Animal senses;Tracker|Rage;Hates Wolverine;Not smart
+Juggernaut|Cain Marko, Professor X's stepbrother, powered by the gem of Cyttorak.|Unstoppable momentum;Helmet blocks telepathy;Super strength|Needs momentum;Losing his helmet;Hates Charles
+Mister Sinister|Nathaniel Essex, a Victorian scientist turned immortal geneticist obsessed with mutants.|Genetic genius;Shapeshifting;Cloning;Telepathy|His obsession;Only a few things can hurt him;Hides from Apocalypse
+Exodus|An ancient Omega-level mutant with huge telepathy and telekinesis.|Telepathy;Telekinesis;Healing;Teleportation|Fanatical;Can be outthought;Not a team player
+Legion|David Haller, Professor X's son, with many personalities each holding a different power.|Reality warping;Many powers;Time travel|Split personality;Very unstable;Hard to control
+X-Man|Nate Grey, an alternate-reality son of Cyclops and Jean Grey.|Telepathy;Telekinesis;Huge mutant power|Power burns him out;Naive;Lonely
+Magik|Illyana Rasputin, Colossus's sister, who grew up in Limbo and rules it.|Teleportation discs;Soulsword;Sorcery;Limbo powers|Limbo's corruption;Dark side;Haunted by her past
+Quicksilver|Pietro Maximoff, the fastest mutant, Scarlet Witch's twin.|Super speed;Quick reflexes|Arrogant;Impatient;Physically average
+Daredevil|Matt Murdock, a blind lawyer whose other senses became superhuman after an accident.|Radar sense;Master martial artist;Acrobat;Billy club|Blind;Loud noises;Human
+Punisher|Frank Castle, a former Marine who wages war on crime after his family was killed.|Weapons expert;Soldier;Tactician;Fearless|Human;Rage;Kills, which makes enemies
+Elektra|A deadly assassin trained by the Hand and the Chaste, Daredevil's former love.|Martial arts;Sai weapons;Was brought back from the dead;Assassin skills|Human;Haunted by the Hand;Trust issues
+Kingpin|Wilson Fisk, the crime boss of New York, built like a sumo wrestler.|Super strong for a human;Mastermind;Huge resources;Fighter|Human;His love for his wife;Ego
+Bullseye|An assassin who can turn anything into a weapon.|Perfect aim;Any object as a weapon;Fighter|Human;Insane;Hates Daredevil
+Blade|Eric Brooks, a half-vampire who hunts vampires.|Vampire strength and speed;Healing;Swordsman;Immune to many vampire weaknesses|Bloodlust;Needs his serum;Human limits
+Luke Cage|Carl Lucas got unbreakable skin from a prison experiment.|Unbreakable skin;Super strength;Fighter|Not invulnerable to everything;Can be overpowered by gods
+Iron Fist|Danny Rand, who gained the power of the Iron Fist by beating a dragon in K'un-Lun.|Chi punch;Martial arts master;Healing chi|Chi limits;Needs focus;Rich kid problems
+Jessica Jones|A private investigator with super strength.|Super strength;Flight (kind of);Detective skills|Drinks a lot;Trauma;Not a fighter
+Kraven|Sergei Kravinoff, the world's greatest hunter, enhanced with jungle potions.|Hunter;Strength and speed;Tracker;Tactician|Obsessed with Spider-Man;Pride;Human limits
+Green Goblin|Norman Osborn in the comics, a genius who took a strength formula and went mad.|Strength;Goblin glider;Pumpkin bombs;Genius|Insanity;Obsessed with Spider-Man
+Doctor Octopus|Otto Octavius in the comics, a genius with four mechanical arms.|Mechanical arms;Genius;Strategist|Human body;Ego
+Mysterio|Quentin Beck, a special effects expert turned master of illusions.|Illusions;Special effects;Gadgets|Human;Ego;Illusions fall apart
+Spider-Man (comics)|Peter Parker in the comics, bitten by a radioactive spider.|Spider-sense;Strength and agility;Webs;Genius|Responsibility;Family and money problems;Human limits
+Miles Morales|A Brooklyn teen bitten by a different spider, who became Spider-Man.|Spider powers;Venom blast;Camouflage;Spider-sense|Young;Inexperienced;Juggles life and heroics
+Spider-Gwen|Gwen Stacy from another universe, bitten instead of Peter.|Spider powers;Agility;Webs|Young;Guilt;Inexperienced
+Spider-Man 2099|Miguel O'Hara, a geneticist from 2099.|Spider powers;Talons;Venom fangs;Genius|Future problems;Gruff;Human limits
+Cosmic Spider-Man|Peter Parker with the Uni-Power.|Uni-Power;Cosmic strength;Flight|Temporary power;Peter's doubts
+Iron Man (comics)|Tony Stark's comic armor, more advanced than the film version.|Advanced armor;Genius;Hacking;Many suits|Human inside;Heart;Ego
+Captain America (comics)|Steve Rogers in the comics.|Super soldier;Shield;Leader;Fighter|Human limits;Out of time;Rigid
+King Thor|Thor in the far future as king of Asgard, guarding the dying Earth.|Godlike power;All-Father force;Mjolnir|Old;Lonely;Grief
+Jane Foster Thor|Jane Foster wielded Mjolnir while fighting cancer.|Thor's powers;Mjolnir;Smart|Cancer;Mjolnir's magic weakens her body
+Beta Ray Bill|A Korbinite warrior worthy of Mjolnir, who got his own hammer, Stormbreaker.|Stormbreaker;Thor-level strength;Space flight|Alone;Last of his people
+Black Panther (comics)|T'Challa in the comics.|Strategist;Vibranium suit;Genius;Fighter|Human limits;Ruling Wakanda
+Wolverine (comics)|Logan in the comics.|Healing factor;Adamantium claws;Animal senses;Fighter|Magnetism;Rage
+Deadpool (comics)|Wade Wilson in the comics.|Healing factor;Fighter;Fourth wall|Unstable;Annoying
+Scarlet Witch (comics)|Wanda Maximoff in the comics.|Chaos magic;Reality warping;Hexes|Unstable;Grief
+Ultron (comics)|Ultron in the comics, an AI built by Hank Pym who hates his creator.|Adamantium body;AI;Hive mind;Energy blasts|Arrogant;Obsessed with Pym
+Doom 2099|A Doom from 2099 who may or may not be Victor himself.|Armor;Sorcery;Genius;Leader|Ego;Unclear origin
+Captain Britain|Brian Braddock, the champion of Britain, chosen by Merlyn.|Super strength;Flight;Force field|Power based on confidence;Doubts himself
+Hyperion|A hero from another universe, built like a god.|Super strength;Flight;Heat vision;Durability|Argonite;Lost his world
+Blue Marvel|Adam Brashear, a physicist with antimatter powers.|Antimatter energy;Genius;Strength and flight|Too humble;Was hidden from history
+Captain Universe|The Uni-Power that bonds with a host.|Cosmic power;Picks new hosts|Temporary host
+Wonder Man|Simon Williams, made of ionic energy.|Ionic strength;Immortality;Flight|Ego;Unclear powers
+Ares|The Greek god of war.|God strength;War skills;Weapons master|Rage;Pride
+Zeus|The king of the Olympian gods.|Lightning;God power;Shapeshifting|Ego;Family problems
+Mikaboshi|The Japanese god of evil, made of darkness.|Darkness powers;Shapeshifting;Absorbs other gods|Weaker against light
+Gorr the God Butcher|A being who hunts and kills gods after losing his family.|All-Black necrosword;God-killing;Shadow monsters|Hatred;The sword controls him
+Malekith|The ruler of the Dark Elves.|Dark magic;Sword;Shapeshifting|Iron;Ego
+Surtur|A fire demon destined to destroy Asgard.|Fire;Huge strength;Twilight Sword|Bound to prophecy;Can be stopped for a while
+Enchantress|Amora, an Asgardian sorceress.|Magic;Seduction;Illusions|Over-confident;Selfish
+Annihilus|The ruler of the Negative Zone who fears death above all.|Cosmic Control Rod;Insect army|Needs the rod;Fear of death
+Terrax|A herald of Galactus with a cosmic axe.|Power Cosmic;Earth control;Axe|Ego;Rebellious
+Firelord|A herald of Galactus who controls fire.|Power Cosmic;Fire;Staff|Ego;Temper
+Ronan the Accuser|A Kree warrior and judge of the Kree empire.|Universal Weapon;Strength;Kree law|Fanatical;Rigid
+Super-Skrull|A Skrull with all four Fantastic Four powers.|Stretching, invisibility, fire and strength|Needs power source;Rigid
+Korvac|A man from the future who gained cosmic power.|Cosmic power;Reality control|Paranoia;Fear of losing power
+The Maker|An evil Reed Richards from the Ultimate universe.|Genius;Inventions;Strategy|Ego;Cruel
+Immortus|A future Kang who controls time from Limbo.|Time control;Time travel;Strategy|Bound to Limbo;Works for the Time Keepers
+Shuma-Gorath|An ancient chaos god of many dimensions.|Chaos magic;Many tentacles;Dimension control|Earth's sorcerers;Can be banished
+Nightmare|The ruler of the dream dimension.|Dream control;Nightmares|Can't act in the real world easily
+Doctor Voodoo|Jericho Drumm, a former Sorcerer Supreme.|Voodoo magic;Spirit of his brother;Sorcery|Spirit dependence
+Clea|Doctor Strange's partner and ruler of the Dark Dimension.|Strong magic;Dark Dimension power|Weaker away from her realm
+Ancient One|The former Sorcerer Supreme who trained Strange.|Huge magic;Wisdom;Astral form|Old;Secrets
+Mar-Vell|The original Captain Marvel, a Kree warrior who sided with Earth.|Cosmic awareness;Strength;Flight;Nega-bands|Cancer;Hunted by the Kree
+Genis-Vell|Mar-Vell's son with cosmic awareness.|Cosmic awareness;Huge power;Nega-bands|Insanity;Arrogant
+Ms. Marvel|Kamala Khan, an Inhuman teen from Jersey City.|Shapeshifting;Stretching;Healing|Young;Inexperienced
+She-Hulk|Jennifer Walters, Bruce Banner's cousin, a lawyer with Hulk strength.|Super strength;Durability;Lawyer;Keeps her mind|Weaker than Hulk
+Hulkling|Teddy Altman, a Kree-Skrull prince and Young Avenger.|Shapeshifting;Strength;Healing|Young;Royal duties
+Wiccan|Billy Kaplan, Wanda's son, with reality-warping magic.|Reality warping;Magic;Flight|Inexperienced;Fear of becoming his mother
+Invisible Woman|Sue Storm, of the Fantastic Four.|Invisibility;Force fields;Strategy|Needs focus
+Human Torch|Johnny Storm, of the Fantastic Four.|Fire;Flight;Nova flame|Water;Hot-headed
+The Thing|Ben Grimm, of the Fantastic Four, turned into a rock-skinned giant.|Rock body;Super strength;Durability|Can't turn back;Slow
+Valeria Richards|Reed and Sue's daughter, a super genius.|Genius;Inventions|A kid
+Moon Girl|Lunella Lafayette, the smartest person on Earth, partnered with Devil Dinosaur.|Genius;Devil Dinosaur;Inventions|A kid
+Ikaris|An Eternal warrior, strongest of the Eternals on Earth.|Strength;Flight;Laser eyes|Loyal to Arishem
+Sersi|An Eternal who changes matter.|Matter changing;Kindness|Doesn't like fighting
+Supreme Intelligence|The leader of the Kree, a giant AI made from the minds of Kree's greatest.|Huge intelligence;Strategy|Can't move;Was destroyed many times
+Red Skull|Johann Schmidt, a Nazi leader and Captain America's greatest enemy.|Strategist;Super soldier serum;Cosmic Cube (sometimes)|Human limits;Hatred
+Baron Zemo|Helmut Zemo in the comics.|Fighter;Tactician;Leader|Human;Revenge
+Taskmaster|A mercenary with photographic reflexes.|Copies any fighting move he sees;Weapons expert|Memory loss;Can't copy powers
+M.O.D.O.K.|A man turned into a giant head by A.I.M.|Psionic blasts;Genius;Hover chair|Fragile body;Ego
+Howard the Duck|A duck from another world trapped on Earth.|Duck-fu;Wits;Survivor|A duck;Grumpy
+Gwenpool|A girl from the real world who knows she's in a comic.|Fourth-wall power;Can edit her own comic|Not very strong;Reckless
+Mister Immortal|A man who can't die, member of the Great Lakes Avengers.|Can't die;Comes back from anything|Weak otherwise;Gets killed a lot
+Chthon|An elder god of chaos who wrote the Darkhold, the book of dark magic.|Dark magic;Corrupts through the Darkhold;Possession|Banished from Earth;Needs a host or the Darkhold to act`.split('\n').forEach(l=>{const[n,o,p,w]=l.split('|');INFO[n]={o,p:p.split(';'),w:w.split(';')}});
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const draw=(p,ex)=>{const all=CH.map((c,i)=>i).filter(i=>!ex.includes(i));const a=all.filter(i=>p==='all'||CH[i].s===p);const pool=a.length?a:all;return pool[Math.random()*pool.length|0]};
 document.getElementById('count').textContent=`${CH.length} characters: ${CH.filter(c=>c.s==='F').length} movie, ${CH.filter(c=>c.s==='C').length} comic.`;
@@ -563,9 +813,10 @@ function setCard(el,i,o){o=o||{};const c=i==null?null:CH[i];let inner,name;
   el.style.setProperty('--c',c?c.c:'#3a1d5c');
   el.innerHTML=inner+`${c?`<span class="badge">${c.s==='F'?'Movie':'Comic'}</span>`:''}${o.own?`<span class="own">${o.own}</span>`:''}<span class="cn o">${name}</span>`;
   el.classList.toggle('can',!!o.can);el.disabled=!o.can;el.setAttribute('aria-label',(o.can?'Pick ':'')+(name||'Empty card'));
-  const ab=el.nextElementSibling;if(ab){const ok=!!(picCan&&c&&!o.fuse&&!busy);ab.hidden=!ok;if(ok){ab.dataset.i=i;ab.setAttribute('aria-label',(PICS[i]?'Change photo for ':'Add photo for ')+c.n)}}}
+  const ib=el.parentElement.querySelector('.infob');if(ib){const ok=!!(c&&!o.fuse&&!busy);ib.hidden=!ok;if(ok){ib.dataset.i=i;ib.setAttribute('aria-label','Who is '+c.n+'?')}}
+  const ab=el.parentElement.querySelector('.addp');if(ab){const ok=!!(picCan&&c&&!o.fuse&&!busy);ab.hidden=!ok;if(ok){ab.dataset.i=i;ab.setAttribute('aria-label',(PICS[i]?'Change photo for ':'Add photo for ')+c.n)}}}
 function bar(p,label,on,v,label2){if(v)prompt.innerHTML=v;else prompt.textContent=p;go.textContent=label;go.disabled=!on;go2.hidden=!label2;if(label2)go2.textContent=label2}
-const nm=i=>{const c=i==null?null:CH[i];return`<span class="nm-t" style="--c:${c?c.c:'#fff'}">${c?c.n:''}</span>`};
+const nm=i=>{const c=i==null?null:CH[i];return`<span class="nm-t" style="--c:${c?c.c:'#fff'}"${c?` data-who="${i}"`:''}>${c?c.n:''}</span>`};
 const verdict=(t,sub)=>`<div class="verdict o"><b>${t}</b><span>${sub}</span></div>`;
 const slotRows=(arr,phase,label,res)=>arr.map((x,i)=>{const open=phase==='place'&&x==null,r=res?res(x,i):null;
   return`<button class="row ${r?r.cls:''}${open?' open':''}" data-i="${i}"${open?'':' tabindex="-1"'}><span>${label(i)}</span>${nm(x)}${r?r.pill:open?'<span class="hint">Tap</span>':''}</button>`}).join('');
@@ -714,17 +965,17 @@ go2.onclick=()=>{if(!busy&&S.mode==='fusion'&&S.f.phase==='place'){au();fAssign(
 [L,R].forEach((el,i)=>el.onclick=()=>{if(busy)return;
   if(S.mode==='draft'){const d=S.d;if(d.phase==='pick'&&(picker()==='me'||!S.cpu)){au();pick(i)}}
   else if(S.mode==='versus'&&S.v.phase==='guess'){au();guess(i)}});
-panel.onclick=e=>{const r=e.target.closest('.row');if(!r||busy)return;const i=+r.dataset.i;
-  const st=S.mode==='build'?S.b:S.mode==='rank'?S.r:null;if(!st||st.phase!=='place'||st.slots[i]!=null)return;
+panel.onclick=e=>{if(busy)return;const r=e.target.closest('.row'),i=r?+r.dataset.i:-1,w=e.target.closest('[data-who]');
+  const st=S.mode==='build'?S.b:S.mode==='rank'?S.r:null;if(!r||!st||st.phase!=='place'||st.slots[i]!=null){if(w)openWho(+w.dataset.who);return}
   st.slots[i]=st.cur;st.last=st.cur;st.cur=null;const full=st.slots.every(x=>x!=null);
   st.phase=full?(S.mode==='build'?'reveal':'done'):'spin';land();render()};
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{if(busy)return;disarm();S.mode=b.dataset.m;render();cpuMaybe();try{b.scrollIntoView({inline:'nearest',block:'nearest'})}catch(e){}});
 
-const sheet=$('#sheet'),picsSheet=$('#pics');
+const sheet=$('#sheet'),picsSheet=$('#pics'),whoSheet=$('#who');
 $('#setBtn').onclick=()=>{if(!busy)sheet.hidden=false};
 $('#picBtn').onclick=()=>{if(busy)return;$('#toast').hidden=true;picsSheet.hidden=false;$('#picStatus').textContent='';BQ=[];bk=0;showBulk()};
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{sheet.hidden=true;picsSheet.hidden=true});
-[sheet,picsSheet].forEach(s=>s.onclick=e=>{if(e.target===s)s.hidden=true});
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{sheet.hidden=true;picsSheet.hidden=true;whoSheet.hidden=true});
+[sheet,picsSheet,whoSheet].forEach(s=>s.onclick=e=>{if(e.target===s)s.hidden=true});
 document.querySelectorAll('.seg').forEach(el=>{const k=el.dataset.k;
   el.innerHTML=OPTS[k].map(([v,t],j)=>`<button data-j="${j}">${t}</button>`).join('');
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=OPTS[k][b.dataset.j][0];if(v===S[k])return;S[k]=v;(RESET[k]||[]).forEach(g=>S[g]=FRESH[g]());render()}});
@@ -744,6 +995,37 @@ $('#picList').onclick=async e=>{const add=e.target.closest('[data-add]'),del=e.t
   if(del){if(!del.dataset.armed){del.dataset.armed='1';del.textContent='Tap to remove';return}
     const st=$('#picStatus');st.textContent='Removing…';try{await delPic(+del.dataset.del);st.textContent='Photo removed.'}catch(err){st.textContent='Could not remove that photo.'}render();renderPics()}};
 const errMsg=err=>{const c=err&&err.code;return c==='not_granted'?'Saving photos was not allowed.':c==='too_large'?'That photo is too big.':c==='rate_limited'?'Too many uploads at once. Try again in a minute.':(err&&err.message)||'Could not save that photo.'};
+/* ---------- who is this? ---------- */
+const BENCH=['Captain America','Spider-Man','Thor','Hulk','Scarlet Witch','Thanos','Dr. Doom','Galactus','Beyonder','TOAA'].map(id);
+const tierOf=o=>o>=97?'Top of the multiverse':o>=90?'Multiverse level':o>=84?'Cosmic level':o>=76?'Planet level':o>=66?'World-class powerhouse':o>=56?'Super-powered hero level':o>=46?'Street level, enhanced':'Peak human or below';
+function vsTag(i,j){const d=CH[i].o-CH[j].o;return d>0?`<span class="tg w">Wins by ${d}</span>`:d<0?`<span class="tg l">Loses by ${-d}</span>`:'<span class="tg">Even, double KO</span>'}
+function cmpRow(i,j,sub){const c=CH[j];return`<button class="cmp" data-who="${j}"><span><b style="color:${c.c}">${c.n}</b><small>${sub||(c.s==='F'?'Movie':'Comic')+' · overall '+c.o}</small></span>${vsTag(i,j)}</button>`}
+function whoHTML(i){const c=CH[i],f=INFO[c.n]||{o:'',p:[],w:[]},rk=1+CH.filter(x=>x.o>c.o).length;
+  const st=c.st.map((v,k)=>[v,k]),best=[...st].sort((a,b)=>b[0]-a[0])[0],worst=[...st].sort((a,b)=>a[0]-b[0])[0];
+  const bench=BENCH.filter(j=>j!==i&&j>=0),below=bench.filter(j=>CH[j].o<c.o).sort((a,b)=>CH[b].o-CH[a].o)[0],above=bench.filter(j=>CH[j].o>c.o).sort((a,b)=>CH[a].o-CH[b].o)[0];
+  const sum=above==null?`Beats every benchmark here, ${below!=null?'even '+CH[below].n:'all of them'}.`:below==null?`Below every benchmark here, even ${CH[above].n}.`:`Stronger than ${CH[below].n}, but no match for ${CH[above].n}.`;
+  const peers=CH.map((x,j)=>j).filter(j=>j!==i&&!bench.includes(j)).sort((a,b)=>Math.abs(CH[a].o-c.o)-Math.abs(CH[b].o-c.o)||CH[b].o-CH[a].o).slice(0,4);
+  const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+  return`<div class="who-top"><span class="th who-pic" style="--c:${c.c}"><span class="art"></span>${pic(i)}</span><div><div class="who-n" style="color:${c.c}">${c.n}</div><div class="who-m">${c.s==='F'?'Movie version':'Comic version'} · ${tierOf(c.o)}</div><span class="ovr">Overall ${c.o} · #${rk} of ${CH.length}</span></div></div>
+  <p class="who-sum">${sum} Best at ${STATS[best[1]]} (${best[0]}), weakest in ${STATS[worst[1]]} (${worst[0]}).</p>
+  <h3>Origin</h3><p class="who-p">${f.o}</p>
+  <h3>Main powers</h3><ul class="who-ul">${li(f.p)}</ul>
+  <h3>Weaknesses and limits</h3><ul class="who-ul">${li(f.w)}</ul>
+  <h3>Stats</h3>${c.st.map((v,k)=>`<div class="sbar"><span>${STATS[k]}</span><i><b style="width:${v}%"></b></i><span>${v}</span></div>`).join('')}
+  <h3>Compared to the big names</h3>${bench.map(j=>cmpRow(i,j)).join('')}
+  <h3>Closest in power</h3>${peers.map(j=>cmpRow(i,j)).join('')}
+  <p class="fine">Fights in the game go to the higher overall rating. Tap any name to see their profile.</p>
+  <button class="sm ghost" id="wBack">Search another character</button>`}
+function whoList(){const q=$('#wq').value.trim().toLowerCase(),row=i=>{const c=CH[i];return`<button class="cmp" data-who="${i}"><span style="display:flex;gap:10px;align-items:center;min-width:0"><span class="th" style="--c:${c.c};flex:none"><span class="art"></span>${pic(i)}</span><span><b style="color:${c.c}">${c.n}</b><small>${c.s==='F'?'Movie':'Comic'} · overall ${c.o}</small></span></span><span class="tg">Profile</span></button>`};
+  if(q){const hits=CH.map((c,i)=>i).filter(i=>CH[i].n.toLowerCase().includes(q));return hits.length?hits.slice(0,40).map(row).join(''):'<p class="fine">No character by that name.</p>'}
+  const on=onScreen();return(on.length?`<h3>On screen now</h3>${on.map(row).join('')}`:'')+`<h3>Everyone, strongest first</h3>${CH.map((c,i)=>i).sort((a,b)=>CH[b].o-CH[a].o).map(row).join('')}`}
+function openWho(i){if(i!=null&&isNaN(i))i=null;$('#toast').hidden=true;whoSheet.hidden=false;const b=$('#wBody');
+  if(i==null){b.innerHTML=whoList()}else{$('#wq').value='';b.innerHTML=whoHTML(i)}
+  whoSheet.querySelector('.sheet-in').scrollTop=0}
+$('#whoBtn').onclick=()=>{if(!busy){$('#wq').value='';openWho(null)}};
+$('#wq').oninput=()=>{$('#wBody').innerHTML=whoList()};
+$('#wBody').onclick=e=>{const w=e.target.closest('[data-who]');if(w){openWho(+w.dataset.who);return}if(e.target.closest('#wBack')){$('#wq').value='';openWho(null);try{$('#wq').focus()}catch(x){}}};
+document.querySelectorAll('.infob').forEach(b=>b.onclick=e=>{e.stopPropagation();if(busy||!b.dataset.i)return;openWho(+b.dataset.i)});
 let tT;function say(m,keep){if(!picsSheet.hidden){$('#picStatus').textContent=m;return}const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tT);if(!keep)tT=setTimeout(()=>t.hidden=true,2600)}
 fileIn.onchange=async()=>{const f=fileIn.files&&fileIn.files[0];if(!f||picTarget==null)return;const n=CH[picTarget].n;say(`Saving photo for ${n}…`,true);
   try{await savePic(picTarget,f);say(`Saved. ${n} now uses your photo.`)}catch(err){say(errMsg(err))}
