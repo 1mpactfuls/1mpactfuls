@@ -107,6 +107,15 @@ button{font-family:inherit;cursor:pointer}
 .who-pic{width:116px;height:116px;border-radius:10px}
 .who-n{font:900 24px/1.1 Montserrat,sans-serif;overflow-wrap:anywhere}
 .who-m{color:var(--soft);font-weight:700;font-size:14px;margin-top:4px}
+.tier{flex:none;display:inline-grid;place-items:center;min-width:34px;height:26px;padding:0 6px;border-radius:8px;background:var(--t);color:#120a1e;font-weight:900;font-size:14px}
+.tierh{display:flex;align-items:center;gap:8px}.tierh small{margin-left:auto;opacity:.6;font-weight:600}
+.prt{display:flex;gap:10px;align-items:stretch;margin:6px 0 10px}.prt-t{flex:none;width:86px;border-radius:14px;background:var(--t);color:#120a1e;display:grid;place-items:center;text-align:center;padding:8px 4px}
+.prt-t b{font-size:34px;line-height:1;font-weight:900}.prt-t span{font-size:11px;font-weight:700}
+.prt-s{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.prt-s div{background:rgba(255,255,255,.07);border-radius:12px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.prt-s b{font-size:18px}.prt-s span{font-size:10.5px;opacity:.75;line-height:1.2}
+.grd{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}.grd div{background:rgba(255,255,255,.06);border-radius:10px;padding:6px 8px;display:grid;grid-template-columns:1fr auto;gap:3px 4px;align-items:center}
+.grd span{font-size:11.5px;opacity:.8}.grd b{font-size:15px}.grd i{grid-column:1/-1;height:4px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.grd u{display:block;height:100%;background:var(--acc)}
+.trt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.trt span{font-size:12px;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.1)}
 .ovr{display:inline-block;margin-top:8px;background:var(--acc);color:var(--bg1);font-weight:900;font-size:15px;border-radius:99px;padding:4px 11px}
 .who-p{margin:4px 0 0;line-height:1.5;font-size:16px}
 .who-ul{margin:4px 0 0;padding-left:20px;line-height:1.5;font-size:16px}
@@ -1388,6 +1397,18 @@ const arOf=st=>{if(!X.arena||!st)return null;if(st.ar==null)st.ar=Math.random()*
 const arB=(i,ar)=>X.arena&&ar!=null?ARENAS[ar].f(i):0;
 const base=(i,team,ar)=>CH[i].o+(X.syn&&team?syn(i,team).v:0)+arB(i,ar);
 const duel=(i,j,ar,ti,tj)=>[base(i,ti,ar)+edge(i,j).v,base(j,tj,ar)+edge(j,i).v];
+/* ---------- Power rating: everyone fights everyone ---------- */
+const WP=d=>1/(1+Math.exp(-d/4));
+const TIERS=[['S+',.97,'#ffd54a','Top of everything'],['S',.9,'#ff9f43','Beats almost everyone'],['A',.75,'#ff6b9a','Elite'],['B',.55,'#b388ff','Strong'],['C',.35,'#4fc3f7','Solid'],['D',.15,'#6fdc8c','Underdog'],['F',-1,'#9aa0aa','Long shot']];
+let PR=null,PRk='';
+function power(){const k=`${X.mu?1:0}${X.ctr?1:0}${CH.length}`;if(PR&&PRk===k)return PR;PRk=k;const N=CH.length,E=CH.map((_,i)=>CH.map((_,j)=>i===j?0:CH[i].o+edge(i,j).v));
+  const p=CH.map((_,i)=>{let s=0,w=0;for(let j=0;j<N;j++)if(j!==i){const d=E[i][j]-E[j][i];s+=WP(d);if(d>0)w++}return{p:s/(N-1),w}});
+  const ord=CH.map((_,i)=>i).sort((a,b)=>p[b].p-p[a].p||CH[b].o-CH[a].o),rk=[];ord.forEach((i,k)=>rk[i]=k+1);
+  PR={ord,E,of:i=>{const t=TIERS.find(t=>p[i].p>=t[1]);return{p:p[i].p,w:p[i].w,rk:rk[i],t:t[0],tc:t[2],td:t[3]}}};return PR}
+const chance=(i,j)=>{const E=power().E;return WP(E[i][j]-E[j][i])};
+const pct=x=>Math.round(x*100)+'%';
+const GR=v=>v>=95?'S':v>=88?'A+':v>=80?'A':v>=72?'B+':v>=64?'B':v>=55?'C+':v>=45?'C':v>=35?'D':'F';
+const tierTag=i=>{const r=power().of(i);return`<span class="tier" style="--t:${r.tc}">${r.t}</span>`};
 const arChip=ar=>X.arena&&ar!=null?`<div class="arena o">Arena: <b>${ARENAS[ar].n}</b><span>${ARENAS[ar].d}</span></div>`:'';
 function notes(pairs,ar,teams){const out=[];
   if(X.ctr||X.mu)pairs.forEach(([i,j])=>[[i,j],[j,i]].forEach(([p,q])=>{const c=edge(p,q);if(c.v)out.push(`${CH[p].n} +${c.v} vs ${CH[q].n}: ${c.why.join(', ')}`)}));
@@ -2069,17 +2090,20 @@ const errMsg=err=>{const c=err&&err.code;return c==='not_granted'?'Saving photos
 /* ---------- who is this? ---------- */
 const BENCH=['Captain America','Spider-Man','Thor','Hulk','Scarlet Witch','Thanos','Dr. Doom','Galactus','Beyonder','TOAA'].map(id);
 function fightVs(i,j){const e1=edge(i,j),e2=edge(j,i);return{d:(CH[i].o+e1.v)-(CH[j].o+e2.v),w:e1.why,l:e2.why}}
-function vsTag(i,j){const d=fightVs(i,j).d;return d>0?'<span class="tg w">Wins</span>':d<0?'<span class="tg l">Loses</span>':'<span class="tg">Too close</span>'}
+function vsTag(i,j){const d=fightVs(i,j).d,c=pct(chance(i,j));return d>0?`<span class="tg w">Wins ${c}</span>`:d<0?`<span class="tg l">Loses · ${c}</span>`:'<span class="tg">Toss-up</span>'}
 function cmpRow(i,j){const c=CH[j],f=fightVs(i,j),r=f.d>0?f.w:f.d<0?f.l:[];
-  const sub=r.length?(f.d>0?'Edge: ':'Their edge: ')+r.join(', '):`${SCN[c.sc]} · rating ${CH[i].o} vs ${c.o}`;
+  const pj=power().of(j),sub=r.length?(f.d>0?'Edge: ':'Their edge: ')+r.join(', '):`${SCN[c.sc]} · Tier ${pj.t} · #${pj.rk}`;
   return`<button class="cmp" data-who="${j}"><span><b style="color:${c.c}">${esc(c.n)}</b><small>${esc(sub)}</small></span>${vsTag(i,j)}</button>`}
-function whoHTML(i){const c=CH[i],f=INFO[c.n]||{o:'',p:[],w:[]},rk=1+CH.filter(x=>x.o>c.o).length,li=a=>a.map(x=>`<li>${x}</li>`).join('');
+function whoHTML(i){const c=CH[i],f=INFO[c.n]||{o:'',p:[],w:[]},P=power().of(i),li=a=>a.map(x=>`<li>${x}</li>`).join('');
   const others=CH.map((x,j)=>j).filter(j=>j!==i),fv=Object.fromEntries(others.map(j=>[j,fightVs(i,j).d]));
   const beats=others.filter(j=>fv[j]>0).sort((a,b)=>CH[b].o-CH[a].o).slice(0,3),loses=others.filter(j=>fv[j]<0).sort((a,b)=>CH[a].o-CH[b].o).slice(0,3);
   const bench=BENCH.filter(j=>j!==i&&j>=0&&!beats.includes(j)&&!loses.includes(j));
   const lad=SCN.map((n,k)=>`<i class="${k<=c.sc?'f':''}"></i>`).join('');
-  return`<div class="who-top"><span class="th who-pic" style="--c:${c.c}"><span class="art"></span>${pic(i)}</span><div><div class="who-n" style="color:${c.c}">${c.n}</div><div class="who-m">${c.s==='F'?'Movie version':'Comic version'} · ${SCN[c.sc]}</div><span class="ovr">Rating ${c.o} · #${rk} of ${CH.length}</span></div></div>
+  return`<div class="who-top"><span class="th who-pic" style="--c:${c.c}"><span class="art"></span>${pic(i)}</span><div><div class="who-n" style="color:${c.c}">${c.n}</div><div class="who-m">${c.s==='F'?'Movie version':'Comic version'} · ${SCN[c.sc]}</div><span class="ovr" style="background:${P.tc}">Tier ${P.t} · #${P.rk} of ${CH.length}</span></div></div>
   ${c.sh?`<p class="who-sum">${esc(c.sh)}</p>`:''}
+  <h3>Power rating</h3><div class="prt"><div class="prt-t" style="--t:${P.tc}"><b>${P.t}</b><span>${P.td}</span></div><div class="prt-s"><div><b>#${P.rk}</b><span>of ${CH.length}</span></div><div><b>${pct(P.p)}</b><span>win chance vs everyone</span></div><div><b>${P.w}</b><span>straight wins</span></div></div></div>
+  <div class="grd">${[['Strength',c.st[5]],['Toughness',c.st[6]],['Speed',c.st[3]],['Powers',c.st[4]],['Fighting',c.st[2]],['Smarts',Math.round((c.st[0]+c.st[1])/2)]].map(([n,v])=>`<div><span>${n}</span><b>${GR(v)}</b><i><u style="width:${v}%"></u></i></div>`).join('')}</div>
+  ${c.fl?`<div class="trt">${[['h','Reality, mind or magic powers'],['b','Genius planner'],['r','Heals and comes back']].filter(([k])=>c.fl.includes(k)).map(([,t])=>`<span>${t}</span>`).join('')}</div>`:''}
   <h3>How strong</h3><div class="lad">${lad}</div><p class="who-p"><b>${SCN[c.sc]}.</b> ${SCD[c.sc]}</p>
   ${c.ft.length?`<h3>Best feats</h3><ul class="who-ul">${li(c.ft.map(esc))}</ul>`:''}
   ${c.db?`<h3>Fan debate</h3><p class="who-db">${esc(c.db)}</p>`:''}
@@ -2089,12 +2113,12 @@ function whoHTML(i){const c=CH[i],f=INFO[c.n]||{o:'',p:[],w:[]},rk=1+CH.filter(x
   ${loses.length?`<h3>Would lose to</h3>${loses.map(j=>cmpRow(i,j)).join('')}`:''}
   ${bench.length?`<h3>Against the big names</h3>${bench.map(j=>cmpRow(i,j)).join('')}`:''}
   <h3>Origin</h3><p class="who-p">${f.o}</p>
-  <details class="who-st"><summary>Stats</summary>${c.st.map((v,k)=>`<div class="sbar"><span>${STATS[k]}</span><i><b style="width:${v}%"></b></i><span>${v}</span></div>`).join('')}</details>
-  <p class="fine">How fights work: two or more power levels higher always wins. Otherwise the higher rating wins, plus edges for reality-warping, speed, brains, healing and counters. Tap any name to see their profile.</p>
+  <details class="who-st"><summary>Raw stats · base rating ${c.o}</summary>${c.st.map((v,k)=>`<div class="sbar"><span>${STATS[k]}</span><i><b style="width:${v}%"></b></i><span>${v}</span></div>`).join('')}</details>
+  <p class="fine">How the rating works: every character fights all ${CH.length-1} others with the same rules the game uses. The tier and rank come from their average win chance across all those fights, so edges like speed, brains, healing and counters count, not just raw stats. How fights work: two or more power levels higher always wins. Otherwise the higher rating wins, plus edges for reality-warping, speed, brains, healing and counters. Tap any name to see their profile.</p>
   <button class="sm ghost" id="wBack">Search another character</button>`}
-function whoList(){const q=$('#wq').value.trim().toLowerCase(),row=i=>{const c=CH[i];return`<button class="cmp" data-who="${i}"><span style="display:flex;gap:10px;align-items:center;min-width:0"><span class="th" style="--c:${c.c};flex:none"><span class="art"></span>${pic(i)}</span><span><b style="color:${c.c}">${c.n}</b><small>${c.s==='F'?'Movie':'Comic'} · ${SCN[c.sc]} · rating ${c.o}</small></span></span><span class="tg">Profile</span></button>`};
+function whoList(){const q=$('#wq').value.trim().toLowerCase(),row=i=>{const c=CH[i];return`<button class="cmp" data-who="${i}"><span style="display:flex;gap:10px;align-items:center;min-width:0"><span class="th" style="--c:${c.c};flex:none"><span class="art"></span>${pic(i)}</span><span><b style="color:${c.c}">${c.n}</b><small>${c.s==='F'?'Movie':'Comic'} · ${SCN[c.sc]} · #${power().of(i).rk}</small></span></span>${tierTag(i)}</button>`};
   if(q){const hits=CH.map((c,i)=>i).filter(i=>CH[i].n.toLowerCase().includes(q));return hits.length?hits.slice(0,40).map(row).join(''):'<p class="fine">No character by that name.</p>'}
-  const on=onScreen();return(X.shiny?bookBtn():'')+(on.length?`<h3>On screen now</h3>${on.map(row).join('')}`:'')+`<h3>Everyone, strongest first</h3>${CH.map((c,i)=>i).sort((a,b)=>CH[b].o-CH[a].o).map(row).join('')}`}
+  const on=onScreen();return(X.shiny?bookBtn():'')+(on.length?`<h3>On screen now</h3>${on.map(row).join('')}`:'')+TIERS.map(([t,,tc,td])=>{const m=power().ord.filter(i=>power().of(i).t===t);return m.length?`<h3 class="tierh"><span class="tier" style="--t:${tc}">${t}</span> ${td} <small>${m.length}</small></h3>${m.map(row).join('')}`:''}).join('')}
 function openWho(i){if(i!=null&&isNaN(i))i=null;$('#toast').hidden=true;whoSheet.hidden=false;const b=$('#wBody');
   if(i==null){b.innerHTML=whoList()}else{$('#wq').value='';b.innerHTML=whoHTML(i)}
   whoSheet.querySelector('.sheet-in').scrollTop=0}
