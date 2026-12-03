@@ -77,3 +77,11 @@ Code runs from a timer on Blender's main thread, without a window context:
 - Containers are temporary. Without the environment setup script, re-run `install.sh` each session.
 - GitHub Codespaces (not used here): free personal quota is about 120 core-hours and 15 GB storage per month, no GPU,
   idle stop after about 30 minutes, ports private unless made public. Check GitHub billing settings for current numbers.
+
+## Projects
+
+`projects/draft-duel/` builds the Draft Duel game's 3D assets from scripts (no binaries in git):
+
+- `fighter_parts.py` — original armored-fighter kit (torso, pelvis, 3 helmets, limbs, shield/hammer/blade props), Draco `.glb`. `--preview` renders a Cycles preview.
+- `arenas.py` — 360° Cycles panoramas (cosmic, city, temple, lab, inferno) used as backdrop and reflections in the game's cutscene.
+- `build_assets.sh` — runs both and stages `fighters.js` + `arena_*.jpg` beside the game (git-ignored; published as artifact files).
