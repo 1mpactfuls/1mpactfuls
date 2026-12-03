@@ -35,6 +35,7 @@ button{font-family:inherit;cursor:pointer}
 .ph{object-fit:cover}
 .half{position:absolute;inset:0;background:var(--c)}
 .h2{clip-path:polygon(53% 0,100% 0,100% 100%,47% 100%)}
+.sl{position:absolute;inset:0}
 .split{position:absolute;top:-10%;bottom:-10%;left:calc(50% - 1.5px);width:3px;background:#fff;transform:rotate(3.4deg);box-shadow:0 0 14px #fff}
 .mono{position:absolute;left:0;right:0;top:40%;transform:translateY(-50%);text-align:center;font:900 clamp(48px,16vw,96px)/1 Montserrat,sans-serif;color:rgba(255,255,255,.93);text-shadow:0 5px 0 rgba(0,0,0,.25)}
 .cn{position:absolute;left:6px;right:6px;bottom:7px;text-align:center;font:900 clamp(15px,4.4vw,22px)/1.1 Montserrat,sans-serif}
@@ -151,6 +152,7 @@ body.camon::before{content:"";position:fixed;inset:0;z-index:-1;background:linea
     <div class="opt"><span>Cards come from (draft, fusions, versus)</span><div class="seg" data-k="pool"></div></div>
     <div class="opt"><span>My fighter is built from (stat build)</span><div class="seg" data-k="bMe"></div></div>
     <div class="opt"><span>The opponent comes from (stat build)</span><div class="seg" data-k="bOpp"></div></div>
+    <div class="opt"><span>How teams fight (draft, stat build, fusions, versus)</span><div class="seg" data-k="fight"></div><p class="fine" style="margin-top:6px">1 v 1: slot 1 fights slot 1, and so on. Whole team: the strongest on each side fight first and the winner stays on, so one powerhouse can beat a whole team. Close fights wear the winner down.</p></div>
     <div class="opt"><span>Sound</span><div class="seg" data-k="sound"></div></div>
     <p class="fine">Changing a setting starts the games it affects over. Fan-made: portraits are original drawings, and every rating is a made-up fan estimate out of 100. Argue in the comments. <span id="count"></span></p>
   </div>
@@ -534,14 +536,14 @@ const freshB=()=>({slots:Array(7).fill(null),cur:null,opp:null,phase:'spin',skip
 const freshF=()=>({parts:[null,null,null,null],them:[],cur:null,last:null,lastTo:'',phase:'spin'});
 const freshR=()=>({slots:Array(S.size).fill(null),cur:null,last:null,phase:'spin'});
 const freshV=()=>({pair:null,phase:'spin',streak:0,hist:[]});
-const seed=()=>({mode:'draft',size:5,cpu:true,pool:'all',bMe:'F',bOpp:'C',sound:true,best:7,
+const seed=()=>({mode:'draft',fight:'slots',size:5,cpu:true,pool:'all',bMe:'F',bOpp:'C',sound:true,best:7,
   d:{my:[id('Dr. Doom'),id('Sylvie')],your:[id('Vulture'),id('Living Tribunal')],turn:2,pair:[id('Killmonger'),id('Beyonder')],last:null,phase:'pick'},
   b:{slots:[id('Ultron'),id('Black Panther'),id('Captain America'),null,id('Scarlet Witch'),id('Thanos'),null],cur:id('Black Widow'),opp:null,phase:'place',skips:1},
   f:{parts:[id('God Loki'),null,null,null],them:[id('Wong'),id('Ant-Man')],cur:id('Sentry'),last:null,lastTo:'',phase:'place'},
   r:{slots:[null,id('Thor'),null,null,id('Hawkeye')],cur:id('Hulk'),last:id('Hawkeye'),phase:'place'},
   v:{pair:[id('Black Widow'),id('Captain America')],phase:'guess',streak:3,hist:[{p:[id('Thanos'),id('Vision')],pick:0,ok:true},{p:[id('Knull'),id('Hela')],pick:0,ok:true},{p:[id('Wong'),id('Mantis')],pick:0,ok:true}]}});
-const OPTS={size:[[4,'4'],[5,'5'],[6,'6'],[7,'7'],[8,'8']],cpu:[[true,'CPU'],[false,'A friend']],pool:[['all','All'],['F','Movies'],['C','Comics'],['FC','Movies vs comics']],bMe:[['F','Movies'],['C','Comics'],['all','All']],bOpp:[['C','Comics'],['F','Movies'],['all','All']],sound:[[true,'On'],[false,'Off']]};
-const RESET={size:['d','r'],cpu:['d'],pool:['d','f','v'],bMe:['b'],bOpp:['b']};
+const OPTS={size:[[4,'4'],[5,'5'],[6,'6'],[7,'7'],[8,'8']],cpu:[[true,'CPU'],[false,'A friend']],pool:[['all','All'],['F','Movies'],['C','Comics'],['FC','Movies vs comics']],bMe:[['F','Movies'],['C','Comics'],['all','All']],bOpp:[['C','Comics'],['F','Movies'],['all','All']],sound:[[true,'On'],[false,'Off']],fight:[['slots','1 v 1'],['team','Whole team']]};
+const RESET={size:['d','r'],cpu:['d'],pool:['d','f','v'],bMe:['b'],bOpp:['b'],fight:['v']};
 const FRESH={d:freshD,b:freshB,f:freshF,r:freshR,v:freshV};
 const $=s=>document.querySelector(s);
 const L=$('#cL'),R=$('#cR'),go=$('#go'),go2=$('#go2'),prompt=$('#prompt'),panel=$('#panel');
@@ -555,6 +557,8 @@ const boo=()=>{beep(300,.25,.06,'sawtooth');setTimeout(()=>beep(200,.3,.06,'sawt
 
 function setCard(el,i,o){o=o||{};const c=i==null?null:CH[i];let inner,name;
   if(o.fuse){const[a,b]=o.fuse;inner=`<span class="half" style="--c:${CH[a].c}"><span class="art"></span>${pic(a)}</span><span class="half h2" style="--c:${CH[b].c}"><span class="art"></span>${pic(b)}</span><span class="split"></span>`;name=`${CH[a].n} + ${CH[b].n}`}
+  else if(o.parts){const n=o.parts.length,sl=3;inner=o.parts.map((p,k)=>{const l=k/n*100,r=(k+1)/n*100,a0=k?l+sl:0,a1=k?l-sl:0,b0=k<n-1?r+sl:100,b1=k<n-1?r-sl:100;
+      return`<span class="half" style="--c:${CH[p].c};clip-path:polygon(${a0}% 0,${b0}% 0,${b1}% 100%,${a1}% 100%)"><span class="sl" style="transform:translateX(${((k+.5)/n-.5)*100}%)"><span class="art"></span>${pic(p)}</span></span>`}).join('')+o.parts.slice(1).map((_,k)=>`<span class="split" style="left:calc(${(k+1)/n*100}% - 1.5px)"></span>`).join('');name=o.label||''}
   else{inner=`<span class="art"></span>${c?pic(i):'<span class="mono">?</span>'}`;name=c?c.n:(o.label||'')}
   el.style.setProperty('--c',c?c.c:'#3a1d5c');
   el.innerHTML=inner+`${c?`<span class="badge">${c.s==='F'?'Movie':'Comic'}</span>`:''}${o.own?`<span class="own">${o.own}</span>`:''}<span class="cn o">${name}</span>`;
@@ -574,20 +578,33 @@ function shuffle(els,finals,pools,cb){busy=true;bar('Shuffling…','…',false);
 const pp=()=>S.pool==='FC'?['F','C']:[S.pool,S.pool];
 function spinPair(used,cb){const[p1,p2]=pp();const a=draw(p1,used),b=draw(p2,[...used,a]);shuffle([L,R],[a,b],[p1,p2],()=>cb(a,b))}
 
+/* ---------- whole-team brawl ---------- */
+function brawl(A,B){const mk=x=>x.map(o=>({o,hp:100,ko:0,out:false})),a=mk(A),b=mk(B),top=t=>t.filter(x=>!x.out).sort((p,q)=>q.o-p.o)[0];
+  for(let g=0;g<64;g++){const x=top(a),y=top(b);if(!x||!y)break;if(x.o===y.o){x.out=y.out=true;continue}
+    const[w,l]=x.o>y.o?[x,y]:[y,x];l.out=true;w.ko++;w.hp-=Math.round(100*Math.exp(-(w.o-l.o)/6));if(w.hp<=0){w.hp=0;w.out=true}}
+  const al=a.some(x=>!x.out),bl=b.some(x=>!x.out);return{a,b,win:al&&!bl?1:bl&&!al?-1:0}}
+const koPill=f=>`<span class="pill">${f.ko} KO</span>`;
+function brawlVerdict(B,me,them,labA,labB){const side=B.win>0?B.a:B.win<0?B.b:null;
+  if(!side)return verdict('Double KO, it’s a draw','Whole team: strongest fight first, the winner stays on');
+  const k=side.reduce((p,x,i)=>x.ko>side[p].ko?i:p,0),left=side.filter(x=>!x.out).length;
+  return verdict(`${B.win>0?me:them} won the brawl`,`MVP ${(B.win>0?labA:labB)(k)}: ${side[k].ko} KO${side[k].ko===1?'':'s'} · ${left} still standing`)}
+
 /* ---------- team draft ---------- */
 const picker=()=>S.d.turn%2?'you':'me';
 function rDraft(){const d=S.d,pk=picker(),human=pk==='me'||!S.cpu,done=d.phase==='done';
   if(d.phase==='pick'){setCard(L,d.pair[0],{can:human});setCard(R,d.pair[1],{can:human})}
   else if(d.last){const lm=d.last.leftMine;setCard(L,d.last.p[0],{own:lm?'My team':'Your team'});setCard(R,d.last.p[1],{own:lm?'Your team':'My team'})}
   else{setCard(L,null,{label:'Spin'});setCard(R,null,{label:'Spin'})}
-  const res=done?d.my.map((m,i)=>Math.sign(CH[m].o-CH[d.your[i]].o)):[];
-  const lst=(arr,side)=>Array.from({length:S.size},(_,i)=>{const x=arr[i],r=done?res[i]*side:null;
-    return`<li class="${r===1?'w':r===-1?'l':''}"><span>${i+1}.</span>${nm(x)}${done?`<span class="pill">${CH[x].o}</span>`:''}</li>`}).join('');
+  const res=done?d.my.map((m,i)=>Math.sign(CH[m].o-CH[d.your[i]].o)):[],B=done&&S.fight==='team'?brawl(d.my.map(i=>CH[i].o),d.your.map(i=>CH[i].o)):null;
+  const lst=(arr,side)=>Array.from({length:S.size},(_,i)=>{const x=arr[i];
+    if(B){const f=(side>0?B.a:B.b)[i];return`<li class="${f.out?'l':'w'}"><span>${i+1}.</span>${nm(x)}${koPill(f)}</li>`}
+    const r=done?res[i]*side:null;return`<li class="${r===1?'w':r===-1?'l':''}"><span>${i+1}.</span>${nm(x)}${done?`<span class="pill">${CH[x].o}</span>`:''}</li>`}).join('');
   panel.innerHTML=`<div class="cols"><div><h2 class="lh o">My team</h2><ol class="lst o">${lst(d.my,1)}</ol></div><div><h2 class="lh o">Your team</h2><ol class="lst o">${lst(d.your,-1)}</ol></div></div>`;
   if(busy)return;
   const who=pk==='me'?'I pick':S.cpu?'CPU picks for your team':'You pick';
   if(d.phase==='spin')bar(`Round ${d.my.length+1} of ${S.size}. ${who} next.`,'Spin',true);
   else if(d.phase==='pick')bar(!human?'CPU is picking for your team…':pk==='me'?'Tap the card I keep. The other one goes to your team.':'Your pick: tap the card you keep. The other one goes to my team.','Tap a card',false);
+  else if(B)bar('','Play again',true,brawlVerdict(B,'My team','Your team',k=>CH[d.my[k]].n,k=>CH[d.your[k]].n));
   else{const w=res.filter(x=>x>0).length,l=res.filter(x=>x<0).length,tm=d.my.reduce((a,i)=>a+CH[i].o,0),ty=d.your.reduce((a,i)=>a+CH[i].o,0);
     bar('','Play again',true,verdict(w>l?`My team wins ${w}–${l}`:l>w?`Your team wins ${l}–${w}`:tm>=ty?`Tied ${w}–${l}, my team wins on power`:`Tied ${w}–${l}, your team wins on power`,`Slot vs slot · power ${tm} vs ${ty} · fan ratings`))}}
 function cpuMaybe(){const d=S.d;if(S.mode!=='draft'||d.phase!=='pick'||picker()!=='you'||!S.cpu)return;
@@ -605,13 +622,15 @@ function rBuild(){const b=S.b,done=b.phase==='done';let w=0,l=0;
   if(b.phase==='spin')bar(`Spin a character, then put them on a stat. ${filled} of 7 set.`,'Spin',true);
   else if(b.phase==='place')bar(`Where does ${CH[b.cur].n} go? Tap an open stat.`,b.skips?'Skip (1 left)':'Tap a stat',b.skips>0);
   else if(b.phase==='reveal')bar('Fighter built. Time to meet the opponent.','Reveal opponent',true);
+  else if(S.fight==='team'){const m=ovrOf(STATS.map((_,i)=>CH[b.slots[i]].st[i])),o=CH[b.opp].o;
+    bar('','Play again',true,verdict(m>o?`My build wins ${m}–${o}`:m<o?`${CH[b.opp].n} wins ${o}–${m}`:`Draw at ${m}`,'Whole fighter vs whole fighter, by overall rating'))}
   else bar('','Play again',true,verdict(w>l?`My build wins ${w}–${l}`:l>w?`${CH[b.opp].n} wins ${l}–${w}`:`Draw ${w}–${l}`,'Higher number wins each stat · fan ratings'))}
 
 /* ---------- fusions ---------- */
 const fuseOvr=(a,b)=>ovrOf(CH[a].st.map((x,j)=>Math.max(x,CH[b].st[j])));
 function gauntlet(){const f=S.f,F=[fuseOvr(f.parts[0],f.parts[1]),fuseOvr(f.parts[2],f.parts[3])];let fi=0,t=0;const ko=[];
   while(fi<2&&t<f.them.length){if(F[fi]>=CH[f.them[t]].o){ko[t]=fi;t++}else fi++}return{F,t,ko,fi}}
-function rFusion(){const f=S.f,done=f.phase==='done',G=done?gauntlet():null;
+function rFusion(){const f=S.f,done=f.phase==='done',G=done?gauntlet():null,B=G&&S.fight==='team'?brawl(G.F,f.them.map(i=>CH[i].o)):null;
   setCard(L,f.cur!=null?f.cur:f.last,f.cur!=null?{}:f.last!=null?{own:f.lastTo}:{label:'Spin'});
   const nx=f.parts.indexOf(null);
   if(nx===-1)setCard(R,null,{fuse:[f.parts[2],f.parts[3]],own:'Fusion 2'});
@@ -619,14 +638,15 @@ function rFusion(){const f=S.f,done=f.phase==='done',G=done?gauntlet():null;
   else if(nx===2)setCard(R,null,{fuse:[f.parts[0],f.parts[1]],own:'Fusion 1'});
   else setCard(R,null,{label:'Fusion 1'});
   const fus=[0,1].map(k=>{const a=f.parts[2*k],b=f.parts[2*k+1],fell=G&&k<G.fi;
-    return`<li class="${G?(fell?'l':'w'):''}"><span>${k+1}.</span><span>${nm(a)}<br><span class="plus">+ </span>${nm(b)}</span>${G?`<span class="pill">${G.F[k]}</span>`:''}</li>`}).join('');
+    return`<li class="${B?(B.a[k].out?'l':'w'):G?(fell?'l':'w'):''}"><span>${k+1}.</span><span>${nm(a)}<br><span class="plus">+ </span>${nm(b)}</span>${B?`<span class="pill">${G.F[k]} · ${B.a[k].ko} KO</span>`:G?`<span class="pill">${G.F[k]}</span>`:''}</li>`}).join('');
   const them=Array.from({length:8},(_,i)=>{const x=f.them[i];let cls='',pl='';
-    if(G){if(G.ko[i]!==undefined){cls='l';pl='KO'}else{cls=i===G.t?'w':'';pl=String(CH[x].o)}}
+    if(B){cls=B.b[i].out?'l':'w';pl=`${B.b[i].ko} KO`}else if(G){if(G.ko[i]!==undefined){cls='l';pl='KO'}else{cls=i===G.t?'w':'';pl=String(CH[x].o)}}
     return`<li class="${cls}"><span>${i+1}.</span>${nm(x)}${G?`<span class="pill">${pl}</span>`:''}</li>`}).join('');
   panel.innerHTML=`<div class="cols"><div><h2 class="lh o">My fusions</h2><ol class="lst o">${fus}</ol></div><div><h2 class="lh o">Your team</h2><ol class="lst small o">${them}</ol></div></div>`;
   if(busy)return;const got=f.parts.filter(x=>x!=null).length;
   if(f.phase==='spin')bar(`${got} of 4 fusion parts · ${f.them.length} of 8 on your team.`,'Spin',true);
   else if(f.phase==='place')bar(`Fuse ${CH[f.cur].n}, or give them to your team?`,'Fuse it',true,null,'Give away');
+  else if(B)bar('','Play again',true,brawlVerdict(B,'My fusions','Your team',k=>`Fusion ${k+1}`,k=>CH[f.them[k]].n));
   else bar('','Play again',true,verdict(G.t>=8?'My fusions beat all 8':`Your team wins · ${G.t} of 8 down`,'Fusions take the best stat of each half and fight your team in order'))}
 function fAssign(toMe){const f=S.f,x=f.cur;if(toMe)f.parts[f.parts.indexOf(null)]=x;else f.them.push(x);
   f.last=x;f.lastTo=toMe?'Fusion':'Your team';f.cur=null;f.phase=f.parts.indexOf(null)===-1&&f.them.length>=8?'done':'spin';land();render()}
@@ -650,18 +670,25 @@ function spinRank(){const r=S.r,x=draw(S.pool==='FC'?'all':S.pool,r.slots.filter
   shuffle([L],[x],[p],()=>{r.cur=x;r.phase='place';render()})}
 
 /* ---------- versus streak ---------- */
-function rVersus(){const v=S.v,shown=v.phase==='shown'||v.phase==='over';
-  if(v.pair){const[a,b]=v.pair,wi=CH[a].o>=CH[b].o?0:1;const o=k=>shown?{own:`${k===wi||CH[a].o===CH[b].o?'Wins':'Loses'} · ${CH[v.pair[k]].o}`}:{can:v.phase==='guess'};setCard(L,a,o(0));setCard(R,b,o(1))}
+const isTeam=v=>v.pair&&Array.isArray(v.pair[0]);
+const vsBrawl=v=>brawl(v.pair[0].map(i=>CH[i].o),v.pair[1].map(i=>CH[i].o));
+const tn=t=>Array.isArray(t)?`${nm(t[0])} <i>+${t.length-1}</i>`:nm(t);
+function rVersus(){const v=S.v,shown=v.phase==='shown'||v.phase==='over',team=isTeam(v),B=team&&shown?vsBrawl(v):null;
+  if(team)[L,R].forEach((el,k)=>setCard(el,null,{parts:v.pair[k],label:k?'Team B':'Team A',can:v.phase==='guess',own:B?(B.win===0?'Draw':(B.win>0)===(k===0)?'Wins':'Loses'):''}));
+  else if(v.pair){const[a,b]=v.pair,wi=CH[a].o>=CH[b].o?0:1;const o=k=>shown?{own:`${k===wi||CH[a].o===CH[b].o?'Wins':'Loses'} · ${CH[v.pair[k]].o}`}:{can:v.phase==='guess'};setCard(L,a,o(0));setCard(R,b,o(1))}
   else{setCard(L,null,{label:'Spin'});setCard(R,null,{label:'Spin'})}
-  const hist=v.hist.slice(0,5).map(h=>`<li class="${h.ok?'w':'l'}"><span>${nm(h.p[h.pick])} <i>over</i> ${nm(h.p[1-h.pick])}</span><span class="pill">${h.ok?'Right':'Wrong'}</span></li>`).join('');
-  panel.innerHTML=`<div class="streak o"><b>${v.streak}</b><span>in a row · best ${S.best}</span></div>${hist?`<h2 class="lh o oh" style="margin-top:8px">My calls</h2><ol class="lst hist o">${hist}</ol>`:''}`;
+  const streak=`<div class="streak o"><b>${v.streak}</b><span>in a row · best ${S.best}</span></div>`;
+  if(team)panel.innerHTML=streak+`<div class="cols" style="margin-top:8px">${[0,1].map(k=>`<div><h2 class="lh o oh">Team ${k?'B':'A'}</h2><ol class="lst small o">${v.pair[k].map((x,j)=>{const f=B&&(k?B.b:B.a)[j];return`<li class="${f?(f.out?'l':'w'):''}"><span>${j+1}.</span>${nm(x)}${f?koPill(f):''}</li>`}).join('')}</ol></div>`).join('')}</div>`;
+  else{const hist=v.hist.slice(0,5).map(h=>`<li class="${h.ok?'w':'l'}"><span>${tn(h.p[h.pick])} <i>over</i> ${tn(h.p[1-h.pick])}</span><span class="pill">${h.ok?'Right':'Wrong'}</span></li>`).join('');
+    panel.innerHTML=streak+(hist?`<h2 class="lh o oh" style="margin-top:8px">My calls</h2><ol class="lst hist o">${hist}</ol>`:'')}
   if(busy)return;
-  if(v.phase==='spin')bar('Spin two fighters, then tap who wins.','Spin',true);
-  else if(v.phase==='guess')bar('Who wins? Tap them.','Tap a card',false);
-  else{const[a,b]=v.pair,W=CH[a].o>=CH[b].o?a:b,Lo=W===a?b:a,t=`${CH[W].n} ${CH[W].o} – ${CH[Lo].o} ${CH[Lo].n}`;
-    v.phase==='shown'?bar(`Right. ${t}`,'Next',true):bar('','Play again',true,verdict(`Streak over at ${v.streak}`,t))}}
-function guess(i){const v=S.v,[a,b]=v.pair,ok=CH[v.pair[i]].o>=CH[v.pair[1-i]].o;
-  v.hist.unshift({p:[a,b],pick:i,ok});v.hist.length=Math.min(v.hist.length,20);
+  if(v.phase==='spin')bar(S.fight==='team'?'Spin two teams of 3, then tap the team that wins.':'Spin two fighters, then tap who wins.','Spin',true);
+  else if(v.phase==='guess')bar(team?'Which team wins the brawl? Tap it.':'Who wins? Tap them.','Tap a card',false);
+  else{let t;if(team)t=B.win===0?'Double KO, a draw':`Team ${B.win>0?'A':'B'} won the brawl`;
+    else{const[a,b]=v.pair,W=CH[a].o>=CH[b].o?a:b,Lo=W===a?b:a;t=`${CH[W].n} ${CH[W].o} – ${CH[Lo].o} ${CH[Lo].n}`}
+    v.phase==='shown'?bar(`Right. ${t}.`,'Next',true):bar('','Play again',true,verdict(`Streak over at ${v.streak}`,t))}}
+function guess(i){const v=S.v;let ok;if(isTeam(v)){const B=vsBrawl(v);ok=B.win===0||(B.win>0)===(i===0)}else ok=CH[v.pair[i]].o>=CH[v.pair[1-i]].o;
+  v.hist.unshift({p:[...v.pair],pick:i,ok});v.hist.length=Math.min(v.hist.length,20);
   if(ok){v.streak++;S.best=Math.max(S.best,v.streak);v.phase='shown';land()}else{v.phase='over';boo()}render()}
 
 /* ---------- wiring ---------- */
@@ -677,7 +704,7 @@ go.onclick=()=>{if(busy)return;au();const m=S.mode;
     else if(b.phase==='done'){S.b=freshB();render()}}
   else if(m==='fusion'){const f=S.f;if(f.phase==='spin')spinFusion();else if(f.phase==='place')fAssign(true);else{S.f=freshF();render()}}
   else if(m==='rank'){const r=S.r;if(r.phase==='spin')spinRank();else if(r.phase==='done'){S.r=freshR();render()}}
-  else{const v=S.v;if(v.phase==='over'){S.v=freshV();render()}else if(v.phase!=='guess')spinPair([],(a,b)=>{v.pair=[a,b];v.phase='guess';render()})}};
+  else{const v=S.v;if(v.phase==='over'){S.v=freshV();render()}else if(v.phase!=='guess'){if(S.fight==='team'){const[p1,p2]=pp(),A=[],B=[];for(let k=0;k<3;k++){A.push(draw(p1,[...A,...B]));B.push(draw(p2,[...A,...B]))}shuffle([L,R],[A[0],B[0]],[p1,p2],()=>{v.pair=[A,B];v.phase='guess';render()})}else spinPair([],(a,b)=>{v.pair=[a,b];v.phase='guess';render()})}}};
 const KEY={draft:'d',build:'b',fusion:'f',rank:'r',versus:'v'},rst=$('#rst');let armT=null;
 const disarm=()=>{clearTimeout(armT);delete rst.dataset.armed;rst.classList.remove('armed')};
 rst.onclick=()=>{if(busy)return;
@@ -702,7 +729,7 @@ document.querySelectorAll('.seg').forEach(el=>{const k=el.dataset.k;
   el.innerHTML=OPTS[k].map(([v,t],j)=>`<button data-j="${j}">${t}</button>`).join('');
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=OPTS[k][b.dataset.j][0];if(v===S[k])return;S[k]=v;(RESET[k]||[]).forEach(g=>S[g]=FRESH[g]());render()}});
 
-function onScreen(){const m=S.mode,a=m==='draft'?[...(S.d.pair||[]),...(S.d.last?S.d.last.p:[]),...S.d.my,...S.d.your]:m==='build'?[S.b.cur,S.b.opp,...S.b.slots]:m==='fusion'?[S.f.cur,S.f.last,...S.f.parts,...S.f.them]:m==='rank'?[S.r.cur,...S.r.slots]:[...(S.v.pair||[])];return[...new Set(a.filter(x=>x!=null))]}
+function onScreen(){const m=S.mode,a=m==='draft'?[...(S.d.pair||[]),...(S.d.last?S.d.last.p:[]),...S.d.my,...S.d.your]:m==='build'?[S.b.cur,S.b.opp,...S.b.slots]:m==='fusion'?[S.f.cur,S.f.last,...S.f.parts,...S.f.them]:m==='rank'?[S.r.cur,...S.r.slots]:(S.v.pair||[]).flat();return[...new Set(a.filter(x=>x!=null))]}
 function renderPics(){if(picsSheet.hidden)return;$('#manyBtn').hidden=!picCan;
   $('#picNote').textContent=picMode==='cloud'?(picCan?'Photos you add are saved to this page, so everyone you share it with sees them. Pick any photo from your phone; it is cropped square.':'Only editors of this page can add photos.'):picMode==='local'?'Photos you add are saved in this browser on this device. Pick any photo from your phone; it is cropped square.':'Photos can’t be saved in this browser, so every character uses its drawn portrait.';
   const q=$('#q').value.trim().toLowerCase(),row=i=>{const c=CH[i];return`<div class="pr"><span class="th" style="--c:${c.c}"><span class="art"></span>${pic(i)}</span><span class="pn">${c.n}<small>${PICS[i]?'Your photo':'Drawn portrait'}</small></span>${picCan?`<button class="sm" data-add="${i}">${PICS[i]?'Change':'Add photo'}</button>`:'<span></span>'}${picCan&&PICS[i]?`<button class="sm ghost" data-del="${i}">Remove</button>`:'<span></span>'}</div>`};
