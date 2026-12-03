@@ -1,0 +1,312 @@
+<title>Draft Duel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Draft Duel">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a party game you screen-record for TikTok / Reels
+   IDEA the creator "my team vs your team" randomizer overlay: two picture cards on top, numbered colour-coded lists under them
+   PICTURE the two shuffling character cards and the outlined lists, filling a phone screen
+   COLOUR deep purple room #2b1245 to #6a2d9c, white outlined text, every name in its own colour, yellow #ffd23f for the action
+   TYPE Montserrat 900 for names and buttons, 600 for small text
+   LAYOUT one phone-width column at every size: tabs, cards, lists, action bar at the bottom */
+html,body{height:100%}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+:root{color-scheme:dark;--bg1:#2b1245;--bg2:#6a2d9c;--soft:#dccbf2;--acc:#ffd23f;--win:#3ddc84;--lose:#ff5a6e}
+body{margin:0;background:radial-gradient(120% 80% at 85% 0%,var(--bg2),var(--bg1) 70%) fixed,var(--bg1);color:#fff;font:600 16px/1.3 Montserrat,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer}
+#app{height:100%;display:flex;flex-direction:column;max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 10px) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.o{text-shadow:1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,0 0 2px #000,0 3px 8px rgba(0,0,0,.45)}
+.top{display:flex;gap:8px;align-items:center;padding-bottom:12px}
+.tabs{display:flex;background:rgba(0,0,0,.3);border-radius:999px;padding:4px;flex:1}
+.tabs button{flex:1;height:40px;border:0;border-radius:999px;background:none;color:var(--soft);font-weight:800;font-size:15px;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--bg1)}
+.ic{height:48px;width:48px;flex:none;border-radius:999px;border:0;background:rgba(0,0,0,.3);color:#fff;display:grid;place-items:center}
+.ic[aria-pressed=true]{background:var(--acc);color:var(--bg1)}
+.stage{flex:1;overflow:auto;display:flex;flex-direction:column;gap:14px;padding-bottom:6px}
+.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.card{appearance:none;border:0;padding:0;position:relative;display:block;width:100%;aspect-ratio:1;border-radius:6px;overflow:hidden;background:var(--c,#3a1d5c);color:#fff;font:inherit;opacity:1}
+.card:disabled{cursor:default}
+.art{position:absolute;inset:0;background:radial-gradient(circle at 50% 36%,rgba(255,255,255,.5),transparent 40%),repeating-conic-gradient(from 0deg at 50% 36%,rgba(255,255,255,.1) 0 6deg,transparent 6deg 14deg),radial-gradient(rgba(0,0,0,.22) 1.2px,transparent 1.7px) 0 0/8px 8px,linear-gradient(160deg,color-mix(in srgb,var(--c) 72%,#fff),color-mix(in srgb,var(--c) 50%,#000))}
+.mono{position:absolute;left:0;right:0;top:36%;transform:translateY(-50%);text-align:center;font:900 clamp(48px,16vw,96px)/1 Montserrat,sans-serif;letter-spacing:-.04em;color:rgba(255,255,255,.93);text-shadow:0 5px 0 rgba(0,0,0,.25)}
+.cn{position:absolute;left:6px;right:6px;bottom:8px;text-align:center;font:900 clamp(15px,4.4vw,22px)/1.1 Montserrat,sans-serif}
+.badge,.own{position:absolute;top:8px;font-weight:800;font-size:13px;padding:3px 8px;border-radius:99px}
+.badge{left:8px;background:rgba(0,0,0,.5)}
+.own{right:8px;background:var(--acc);color:var(--bg1)}
+.card.can{box-shadow:0 0 0 3px var(--acc);animation:pulse .9s infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 0 7px rgba(255,210,63,.35)}}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.lh{font:900 clamp(21px,6.2vw,30px)/1.1 Montserrat,sans-serif;margin:0 0 4px;letter-spacing:-.01em}
+.oh{font-size:clamp(19px,5.4vw,26px)}
+.lst{list-style:none;margin:0;padding:0}
+.lst li{display:grid;grid-template-columns:1.35em minmax(0,1fr) auto;align-items:baseline;gap:2px;font:900 clamp(16px,4.6vw,23px)/1.18 Montserrat,sans-serif;padding:2px 0;min-height:1.6em}
+.nm-t{color:var(--c)}
+.pill{font:800 13px/1 Montserrat,sans-serif;padding:4px 7px;border-radius:99px;background:rgba(0,0,0,.5);color:#fff;text-shadow:none;align-self:center;white-space:nowrap}
+.w .pill{background:var(--win);color:#06220f}
+.l .pill{background:var(--lose);color:#2a0008}
+.l .nm-t{opacity:.5}
+.rows{display:grid;gap:2px}
+.row{appearance:none;border:0;background:none;color:#fff;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:8px;padding:3px 8px;margin:0 -8px;border-radius:8px;min-height:36px;font:900 clamp(17px,4.9vw,24px)/1.15 Montserrat,sans-serif;text-shadow:inherit;cursor:default}
+.row.open{background:rgba(255,210,63,.16);box-shadow:inset 0 0 0 2px rgba(255,210,63,.55);cursor:pointer}
+.row.open:active{background:rgba(255,210,63,.35)}
+.hint{font:800 13px Montserrat,sans-serif;color:var(--acc);text-shadow:none;align-self:center}
+.verdict{text-align:center;display:block}
+.verdict b{display:block;font:900 clamp(24px,7vw,32px)/1.1 Montserrat,sans-serif;color:var(--acc);animation:pop .4s ease-out}
+.verdict span{display:block;font-size:14px;color:var(--soft);text-shadow:none;margin-top:2px}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.bar{padding:10px 0 calc(env(safe-area-inset-bottom,0px) + 14px);display:grid;gap:8px}
+.prompt{font-size:15px;line-height:1.3;color:var(--soft);text-align:center;min-height:2.6em;display:grid;place-items:center}
+.go{height:56px;border:0;border-radius:999px;background:var(--acc);color:var(--bg1);font-weight:900;font-size:20px;box-shadow:0 4px 0 #b8901a}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #b8901a}
+.go:disabled{background:rgba(255,255,255,.14);color:var(--soft);box-shadow:none;transform:none;cursor:default}
+.sheet{position:fixed;inset:0;background:rgba(10,3,20,.6);display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.sheet-in{width:100%;max-width:520px;max-height:88%;overflow:auto;background:#24103b;border-radius:20px 20px 0 0;padding:18px max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 20px) max(16px,env(safe-area-inset-left,0px));box-shadow:0 -1px 0 rgba(255,255,255,.12)}
+.sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font:900 22px Montserrat,sans-serif}
+.done-b{height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--acc);color:var(--bg1);font-weight:900;font-size:16px}
+.opt{padding:10px 0;border-top:1px solid rgba(255,255,255,.1)}
+.opt>span{display:block;font-size:14px;color:var(--soft);margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:none;color:#fff;font-weight:800;font-size:15px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--bg1);border-color:#fff}
+.fine{font-size:13px;color:var(--soft);margin:12px 0 0;line-height:1.45}
+#cam{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);z-index:-1}
+body.camon{background:#000}
+body.camon::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(0,0,0,.25),transparent 30%,transparent 60%,rgba(0,0,0,.45))}
+@media(max-height:720px){.card{aspect-ratio:5/4}.mono{font-size:clamp(40px,12vw,72px)}}
+@media(prefers-reduced-motion:reduce){.card.can,.verdict b{animation:none}}
+</style>
+
+<video id="cam" playsinline muted autoplay hidden></video>
+<div id="app">
+  <div class="top">
+    <div class="tabs" role="group" aria-label="Game mode">
+      <button data-m="draft">Team draft</button>
+      <button data-m="build">Stat build</button>
+    </div>
+    <button class="ic" id="camBtn" hidden aria-label="Camera background" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+    <button class="ic" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </div>
+  <div class="stage">
+    <div class="cards">
+      <button class="card" id="cL" aria-label="Left card"></button>
+      <button class="card" id="cR" aria-label="Right card"></button>
+    </div>
+    <div id="panel"></div>
+  </div>
+  <div class="bar">
+    <div class="prompt" id="prompt" aria-live="polite"></div>
+    <button class="go" id="go">Spin</button>
+  </div>
+</div>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-in" role="dialog" aria-label="Settings">
+    <div class="sh-h"><span>Settings</span><button class="done-b" id="closeSet">Done</button></div>
+    <div class="opt"><span>Team size (team draft)</span><div class="seg" data-k="size"></div></div>
+    <div class="opt"><span>Your team is picked by</span><div class="seg" data-k="cpu"></div></div>
+    <div class="opt"><span>Draft cards come from</span><div class="seg" data-k="pool"></div></div>
+    <div class="opt"><span>My fighter is built from</span><div class="seg" data-k="bMe"></div></div>
+    <div class="opt"><span>The opponent comes from</span><div class="seg" data-k="bOpp"></div></div>
+    <div class="opt"><span>Sound</span><div class="seg" data-k="sound"></div></div>
+    <p class="fine">Changing a game setting starts that game over. Fan-made: characters appear as name cards, and every rating is a made-up fan estimate out of 100. Argue in the comments.</p>
+  </div>
+</div>
+
+<script>
+{
+const RAW=`Iron Man|e8574c|F|96,82,70,70,62,60,62
+Captain America|4f86f0|F|70,88,88,40,30,48,45
+Thor|f2c94c|F|50,70,82,85,88,88,88
+Hulk|5cc05f|F|35,40,60,55,55,92,90
+Black Widow|e05656|F|72,85,85,30,5,22,20
+Hawkeye|a77be8|F|62,80,78,28,5,22,20
+Scarlet Witch|ff5470|F|55,55,40,50,96,40,55
+Vision|f0b85a|F|90,70,70,72,70,72,78
+Doctor Strange|5b95f0|F|88,82,55,55,90,25,45
+Thanos|a982ec|F|85,90,85,50,80,92,90
+Captain Marvel|ff6b7a|F|50,60,72,90,88,85,88
+Spider-Man|ff4d4d|F|82,60,70,75,45,60,55
+Black Panther|9b8cff|F|80,82,85,50,25,45,55
+Ant-Man|ff6b5a|F|60,55,55,50,48,48,45
+Loki|5fd17e|F|80,78,60,45,65,45,45
+God Loki|3ee08a|F|85,80,55,60,98,45,80
+Sylvie|ff9cc8|F|70,72,70,40,62,30,35
+Ultron|d0d6dc|F|92,72,65,72,60,70,70
+Killmonger|c9a0ff|F|72,80,85,48,15,40,45
+Vulture|5fb08e|F|62,55,45,62,25,35,40
+Mystique|4fa3ff|F|65,72,78,40,30,28,30
+Wolverine|ffd23f|F|50,75,85,45,40,55,92
+Deadpool|ff5a52|F|45,65,80,45,30,45,94
+He Who Remains|b39cff|F|99,60,20,20,70,15,15
+Ego|7fb4ff|F|80,50,40,60,90,70,88
+Hela|4fd08a|F|60,78,88,62,80,82,85
+Sentry|f5b94a|F|40,45,55,90,92,92,92
+The Void|b0b0b0|F|40,50,50,85,92,85,90
+Shang-Chi|f0b44a|F|55,78,92,55,45,45,50
+Moon Knight|e6e6e6|F|50,70,80,45,40,45,55
+Dormammu|d27cff|F|70,60,40,50,95,70,96
+Wong|ff9a5a|F|70,72,72,40,70,30,35
+Nebula|7aa8e0|F|60,75,80,50,20,50,60
+Gamora|5ccf88|F|58,78,88,52,10,45,50
+Drax|a5b4c4|F|30,50,80,40,10,70,72
+Rocket|d9a774|F|88,70,60,50,15,15,20
+Groot|9cc46a|F|30,45,55,30,45,70,70
+Star-Lord|f08a5a|F|45,55,60,45,25,30,30
+Falcon|7ab8ff|F|55,72,75,70,25,35,35
+Winter Soldier|a9b6c4|F|55,82,88,45,20,55,55
+Valkyrie|c0ccdb|F|45,70,82,50,30,65,65
+Old Cap|8fa8d6|F|60,85,60,20,15,25,25
+Agatha|b98af0|F|72,70,40,40,82,25,45
+Dr. Doom|5fc77f|C|98,95,82,55,88,70,80
+GE Doom|dfe5ea|C|99,95,85,95,100,99,100
+Infinity Ultron|ff6b6b|C|95,85,80,90,99,95,98
+Infinity Thanos|b38cff|C|96,88,85,95,99,99,99
+Knull|f0f0f0|C|80,85,88,90,99,95,99
+Living Tribunal|8f84ff|C|95,80,50,90,100,99,100
+TOAA|ffd84a|C|100,100,60,100,100,100,100
+TOBA|ff9a52|C|85,80,70,90,99,95,99
+TOBA Hulk|7fe06a|C|50,60,80,85,92,100,100
+Stan Lee|6fb8ff|C|95,90,20,20,100,15,100
+Beyonder|4fd6d6|C|60,50,40,95,100,95,99
+Franklin Richards|5aa2ff|C|60,40,20,80,99,40,80
+Galactus|a07cff|C|90,80,60,90,98,98,98
+Silver Surfer|d8e2ea|C|70,78,72,99,90,85,92
+Sentry (comics)|ffc94a|C|50,55,70,95,95,96,96
+Rune King Thor|f7c948|C|70,85,90,95,99,97,98
+World Breaker Hulk|66d16a|C|40,55,75,75,80,99,98
+Phoenix|ff7a45|C|70,65,55,95,99,85,95
+Old Man Logan|f2c230|C|55,88,92,45,40,58,95
+Superior Spider-Man|ff5a5a|C|95,80,82,80,55,70,65
+Magneto|c07cff|C|88,88,75,60,90,40,55
+Apocalypse|6f95ff|C|80,82,80,60,85,85,92
+Mephisto|ff4d4d|C|85,85,60,70,94,70,92
+Odin|f0d27a|C|80,88,88,80,96,92,94
+Kang the Conqueror|8f6cff|C|98,88,70,60,85,50,75
+Gladiator|ff6464|C|50,70,82,92,85,92,92
+Molecule Man|e6cf4a|C|70,45,30,60,99,40,80
+Sorcerer Supreme|5b95f0|C|90,88,60,70,95,30,60
+Squirrel Girl|d9a06a|C|70,70,70,60,60,40,50
+Mister Fantastic|5aa2ff|C|100,80,50,40,60,35,70
+Namor|5fd0b0|C|60,75,85,70,60,85,85
+Black Bolt|8f9cff|C|65,70,70,75,92,70,80
+Hercules|f0b84a|C|40,70,85,70,70,93,92
+Eternity|7f7fff|C|99,70,30,99,100,99,100`;
+const STATS=['IQ','BIQ','Combat Skills','Speed','Powers','Strength','Durability'];
+const WT=[.08,.12,.12,.16,.22,.15,.15];
+const CH=RAW.trim().split('\n').map(l=>{const[n,c,s,v]=l.split('|');const st=v.split(',').map(Number);return{n,c:'#'+c,s,st,o:Math.round(st.reduce((a,x,i)=>a+x*WT[i],0))}});
+const id=n=>CH.findIndex(c=>c.n===n);
+const ini=n=>{const w=n.replace(/\(.*?\)/g,'').replace(/^The /,'').trim().split(/[\s-]+/);if(/^[A-Z]{3,4}$/.test(w[0]))return w[0];return(w.length>1?w[0][0]+w[1][0]:w[0].slice(0,2)).toUpperCase()};
+const draw=(p,ex)=>{const all=CH.map((c,i)=>i).filter(i=>!ex.includes(i));const a=all.filter(i=>p==='all'||CH[i].s===p);const pool=a.length?a:all;return pool[Math.random()*pool.length|0]};
+const freshD=()=>({my:[],your:[],turn:0,pair:null,last:null,phase:'spin'});
+const freshB=()=>({slots:Array(7).fill(null),cur:null,opp:null,phase:'spin',skips:1});
+const seed=()=>({mode:'draft',size:5,cpu:true,pool:'all',bMe:'F',bOpp:'C',sound:true,
+  d:{my:[id('Dr. Doom'),id('Sylvie')],your:[id('Vulture'),id('Living Tribunal')],turn:2,pair:[id('Killmonger'),id('Beyonder')],last:null,phase:'pick'},
+  b:{slots:[id('Ultron'),id('Black Panther'),id('Captain America'),null,id('Scarlet Witch'),id('Thanos'),null],cur:id('Black Widow'),opp:null,phase:'place',skips:1}});
+const OPTS={size:[[4,'4'],[5,'5'],[6,'6'],[7,'7'],[8,'8']],cpu:[[true,'CPU'],[false,'A friend']],pool:[['all','All'],['F','Movies'],['C','Comics'],['FC','Movies vs comics']],bMe:[['F','Movies'],['C','Comics'],['all','All']],bOpp:[['C','Comics'],['F','Movies'],['all','All']],sound:[[true,'On'],[false,'Off']]};
+const $=s=>document.querySelector(s);
+const L=$('#cL'),R=$('#cR'),go=$('#go'),prompt=$('#prompt'),panel=$('#panel');
+let S,busy=false,AC;
+
+function au(){if(!S.sound)return null;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function beep(f,d,v,type){const a=au();if(!a)return;try{const o=a.createOscillator(),g=a.createGain();o.type=type||'square';o.frequency.value=f;g.gain.setValueAtTime(v,a.currentTime);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+d);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+d)}catch(e){}}
+const tick=()=>beep(1400,.03,.03);
+const land=()=>{beep(660,.12,.06,'triangle');setTimeout(()=>beep(990,.18,.06,'triangle'),90)};
+
+function setCard(el,i,o){o=o||{};const c=i==null?null:CH[i];
+  el.style.setProperty('--c',c?c.c:'#3a1d5c');
+  el.innerHTML=`<span class="art"></span><span class="mono">${c?ini(c.n):'?'}</span>${c?`<span class="badge">${c.s==='F'?'Movie':'Comic'}</span>`:''}${o.own?`<span class="own">${o.own}</span>`:''}<span class="cn o">${c?c.n:(o.label||'')}</span>`;
+  el.classList.toggle('can',!!o.can);el.disabled=!o.can;el.setAttribute('aria-label',c?(o.can?'Pick ':'')+c.n:(o.label||'Empty card'))}
+function bar(p,label,on,v){if(v)prompt.innerHTML=v;else prompt.textContent=p;go.textContent=label;go.disabled=!on}
+const nm=(i)=>{const c=i==null?null:CH[i];return `<span class="nm-t" style="--c:${c?c.c:'#fff'}">${c?c.n:''}</span>`};
+
+function shuffle(els,finals,pools,cb){busy=true;bar('Shuffling…','…',false);
+  let t=0,delay=45;const n=matchMedia('(prefers-reduced-motion: reduce)').matches?1:16;
+  const step=()=>{t++;if(t>=n){busy=false;land();cb();return}
+    els.forEach((e,k)=>setCard(e,draw(pools[k],[])));tick();delay*=1.13;setTimeout(step,delay)};
+  step()}
+
+const picker=()=>S.d.turn%2?'you':'me';
+function rDraft(){const d=S.d,pk=picker(),human=pk==='me'||!S.cpu,done=d.phase==='done';
+  if(d.phase==='pick'){setCard(L,d.pair[0],{can:human});setCard(R,d.pair[1],{can:human})}
+  else if(d.last){const lm=d.last.leftMine;setCard(L,d.last.p[0],{own:lm?'My team':'Your team'});setCard(R,d.last.p[1],{own:lm?'Your team':'My team'})}
+  else{setCard(L,null,{label:'Spin'});setCard(R,null,{label:'Spin'})}
+  const res=done?d.my.map((m,i)=>Math.sign(CH[m].o-CH[d.your[i]].o)):[];
+  const lst=(arr,side)=>Array.from({length:S.size},(_,i)=>{const x=arr[i];const r=done?res[i]*side:null;
+    return `<li class="${r===1?'w':r===-1?'l':''}"><span>${i+1}.</span>${nm(x)}${done?`<span class="pill">${CH[x].o}</span>`:''}</li>`}).join('');
+  let v='';
+  if(done){const w=res.filter(x=>x>0).length,l=res.filter(x=>x<0).length,tm=d.my.reduce((a,i)=>a+CH[i].o,0),ty=d.your.reduce((a,i)=>a+CH[i].o,0);
+    const t=w>l?`My team wins ${w}–${l}`:l>w?`Your team wins ${l}–${w}`:tm>=ty?`Tied ${w}–${l}, my team wins on power`:`Tied ${w}–${l}, your team wins on power`;
+    v=`<div class="verdict o"><b>${t}</b><span>Slot vs slot · power ${tm} vs ${ty} · fan ratings</span></div>`}
+  panel.innerHTML=`<div class="cols"><div><h2 class="lh o">My team</h2><ol class="lst o">${lst(d.my,1)}</ol></div><div><h2 class="lh o">Your team</h2><ol class="lst o">${lst(d.your,-1)}</ol></div></div>`;
+  if(busy)return;
+  const who=pk==='me'?'I pick':S.cpu?'CPU picks for your team':'You pick';
+  if(d.phase==='spin')bar(`Round ${d.my.length+1} of ${S.size}. ${who} next.`,'Spin',true);
+  else if(d.phase==='pick')bar(!human?'CPU is picking for your team…':pk==='me'?'Tap the card I keep. The other one goes to your team.':'Your pick: tap the card you keep. The other one goes to my team.','Tap a card',false);
+  else bar('','Play again',true,v)}
+
+function rBuild(){const b=S.b,done=b.phase==='done';
+  setCard(L,b.cur,b.cur==null?{label:b.phase==='spin'?'Spin':'Fighter built'}:{});
+  setCard(R,b.opp,{label:'Opponent'});
+  let w=0,l=0;
+  const rows=STATS.map((s,i)=>{const x=b.slots[i],open=b.phase==='place'&&x==null;let cls='',res='';
+    if(done){const mv=CH[x].st[i],ov=CH[b.opp].st[i];cls=mv>ov?'w':mv<ov?'l':'';mv>ov?w++:mv<ov&&l++;res=`<span class="pill">${mv} – ${ov}</span>`}
+    else if(open)res='<span class="hint">Tap</span>';
+    return `<button class="row ${cls}${open?' open':''}" data-i="${i}"${open?'':' tabindex="-1"'}><span>${s}:</span>${nm(x)}${res}</button>`}).join('');
+  const v=done?`<div class="verdict o"><b>${w>l?`My build wins ${w}–${l}`:l>w?`${CH[b.opp].n} wins ${l}–${w}`:`Draw ${w}–${l}`}</b><span>Higher number wins each stat · fan ratings</span></div>`:'';
+  panel.innerHTML=`<h2 class="lh o oh">Opponent: ${nm(b.opp)}</h2><div class="rows o">${rows}</div>`;
+  if(busy)return;
+  const filled=b.slots.filter(x=>x!=null).length;
+  if(b.phase==='spin')bar(`Spin a character, then put them on a stat. ${filled} of 7 set.`,'Spin',true);
+  else if(b.phase==='place')bar(`Where does ${CH[b.cur].n} go? Tap an open stat.`,b.skips?'Skip (1 left)':'Tap a stat',b.skips>0);
+  else if(b.phase==='reveal')bar('Fighter built. Time to meet the opponent.','Reveal opponent',true);
+  else bar('','Play again',true,v)}
+
+function render(){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
+  S.mode==='draft'?rDraft():rBuild();
+  document.querySelectorAll('.seg').forEach(el=>{const k=el.dataset.k;el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',OPTS[k][b.dataset.j][0]===S[k]))})}
+
+function cpuMaybe(){const d=S.d;if(S.mode!=='draft'||d.phase!=='pick'||picker()!=='you'||!S.cpu)return;
+  setTimeout(()=>{if(S.d!==d||d.phase!=='pick')return;const p=d.pair,best=CH[p[0]].o>=CH[p[1]].o?0:1;pick(Math.random()<.75?best:1-best)},1000)}
+function pick(i){const d=S.d;if(d.phase!=='pick')return;const p=d.pair,mine=picker()==='me'?p[i]:p[1-i],yours=mine===p[0]?p[1]:p[0];
+  d.my.push(mine);d.your.push(yours);d.last={p,leftMine:mine===p[0]};d.pair=null;d.turn++;d.phase=d.my.length>=S.size?'done':'spin';land();render()}
+function spinDraft(){const d=S.d,used=[...d.my,...d.your];let a,b;
+  if(S.pool==='FC'){a=draw('F',used);b=draw('C',used)}else{a=draw(S.pool,used);b=draw(S.pool,[...used,a])}
+  const pools=S.pool==='FC'?['F','C']:[S.pool,S.pool];
+  shuffle([L,R],[a,b],pools,()=>{d.pair=[a,b];d.phase='pick';d.last=null;render();cpuMaybe()})}
+function spinBuild(){const b=S.b,x=draw(S.bMe,b.slots.filter(v=>v!=null));
+  shuffle([L],[x],[S.bMe],()=>{b.cur=x;b.phase='place';render()})}
+function reveal(){const b=S.b,x=draw(S.bOpp,[]);shuffle([R],[x],[S.bOpp],()=>{b.opp=x;b.phase='done';render()})}
+
+go.onclick=()=>{if(busy)return;au();
+  if(S.mode==='draft'){const d=S.d;if(d.phase==='spin')spinDraft();else if(d.phase==='done'){S.d=freshD();render()}}
+  else{const b=S.b;if(b.phase==='spin')spinBuild();else if(b.phase==='place'&&b.skips>0){b.skips--;b.cur=null;b.phase='spin';spinBuild()}
+    else if(b.phase==='reveal')reveal();else if(b.phase==='done'){S.b=freshB();render()}}};
+[L,R].forEach((el,i)=>el.onclick=()=>{if(busy||S.mode!=='draft')return;const d=S.d;if(d.phase==='pick'&&(picker()==='me'||!S.cpu)){au();pick(i)}});
+panel.onclick=e=>{const r=e.target.closest('.row');if(!r||busy||S.mode!=='build')return;const b=S.b,i=+r.dataset.i;
+  if(b.phase!=='place'||b.slots[i]!=null)return;b.slots[i]=b.cur;b.cur=null;b.phase=b.slots.every(x=>x!=null)?'reveal':'spin';land();render()};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{if(busy)return;S.mode=b.dataset.m;render();cpuMaybe()});
+
+const sheet=$('#sheet');
+$('#setBtn').onclick=()=>{if(!busy)sheet.hidden=false};
+$('#closeSet').onclick=()=>sheet.hidden=true;
+sheet.onclick=e=>{if(e.target===sheet)sheet.hidden=true};
+document.querySelectorAll('.seg').forEach(el=>{const k=el.dataset.k;
+  el.innerHTML=OPTS[k].map(([v,t],j)=>`<button data-j="${j}">${t}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=OPTS[k][b.dataset.j][0];if(v===S[k])return;S[k]=v;
+    if(['size','cpu','pool'].includes(k))S.d=freshD();if(['bMe','bOpp'].includes(k))S.b=freshB();render()}});
+
+const cam=$('#cam'),camBtn=$('#camBtn');let stream=null;
+const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+if(!inFrame&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)camBtn.hidden=false;
+camBtn.onclick=async()=>{
+  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;cam.hidden=true;document.body.classList.remove('camon');camBtn.setAttribute('aria-pressed','false');return}
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});cam.srcObject=stream;cam.hidden=false;await cam.play().catch(()=>{});document.body.classList.add('camon');camBtn.setAttribute('aria-pressed','true')}
+  catch(e){camBtn.hidden=true;prompt.textContent='Camera not available here. Allow camera access in Safari settings to use it.'}};
+
+const start=data=>{S=data&&data.d&&data.b?data:seed();render();cpuMaybe()};
+try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
