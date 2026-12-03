@@ -365,7 +365,7 @@ GE Doom|dfe5ea|C|99,95,92,97,100,100,100
 Infinity Ultron|ff6b6b|C|95,85,80,90,99,95,98
 Infinity Thanos|b38cff|C|96,88,85,92,98,97,98
 Knull|f0f0f0|C|80,85,88,90,99,95,99
-Living Tribunal|8f84ff|C|95,90,85,100,100,100,100
+Living Tribunal|8f84ff|C|92,88,80,100,100,100,100
 TOAA|ffd84a|C|100,100,100,100,100,100,100
 TOBA|ff9a52|C|100,97,95,99,100,100,100
 TOBA Hulk|7fe06a|C|50,60,80,85,92,100,100
@@ -373,6 +373,7 @@ Stan Lee|6fb8ff|C|95,90,20,20,100,15,100
 Marvel Studios|e23636|F|90,85,20,30,100,30,100
 Disney|3b6fd8|F|95,90,20,30,100,40,100
 Beyonder|4fd6d6|C|85,80,88,99,100,99,100
+The Beyonders|e8f4ff|C|95,90,85,100,100,100,100
 Franklin Richards|5aa2ff|C|70,55,40,90,100,70,92
 Galactus|a07cff|C|90,80,60,90,98,98,98
 Silver Surfer|d8e2ea|C|70,78,72,99,90,85,92
@@ -600,6 +601,7 @@ Stan Lee|The writer who co-created Spider-Man, the X-Men, the Fantastic Four and
 Marvel Studios|The film studio behind the MCU. A joke pick from the meme: it decides who lives, who dies and who gets a reboot.|Rewrites anyone's power level between movies;Retcons;Recasts;Can cancel a whole storyline|Box office flops;Fan backlash;Release-date delays;Answers to Disney
 Disney|The company that owns Marvel. The top joke pick: it owns the writers, the studio and every character on both teams.|Owns everyone on the board;Infinite merch money;Buys whole universes (Marvel, Star Wars, Fox)|Shareholders;Bad quarters;Lawyers cost a lot
 Beyonder|A being from beyond the multiverse who made the Secret Wars.|Near-omnipotent;Reality warping;Created Battleworld|Childlike;Doesn't understand humans;Was nerfed many times
+The Beyonders|A whole race of beings from outside the multiverse. Before Secret Wars (2015) they destroyed the multiverse and killed the Living Tribunal and the cosmic beings.|Beyond-omnipotent as a group;Killed the Living Tribunal;Wiped out every cosmic being;Destroyed whole realities|Doom and Molecule Man killed them all;Treated the multiverse as an experiment;Never really fight one on one
 Franklin Richards|The son of Mister Fantastic and Invisible Woman, an Omega mutant.|Reality warping;Makes pocket universes;Almost limitless power|A kid;Needs help to control it;Often holds back
 Galactus|The last survivor of the universe before the Big Bang, who eats planets to live.|Power Cosmic;Matter changing;Planet-level force;Heralds|Must eat or die;Lost to the Ultimate Nullifier
 Silver Surfer|Norrin Radd became Galactus's herald to save his planet Zenn-La.|Power Cosmic;Faster than light;Board;Energy blasts|Bound to Galactus for years;Feels too much
@@ -772,7 +774,7 @@ document.getElementById('count').textContent=`${CH.length} characters: ${CH.filt
 
 /* ---------- portraits: original drawings built from each character's look ---------- */
 const LOOK=[[/^(Venom|Venom \(film\)|Carnage|Knull)$/,'sym'],[/Ghost Rider|^Death$/,'skull'],[/^(Dormammu|Human Torch|Firelord|Surtur)$/,'flame'],
- [/^(TOAA|TOBA|Living Tribunal|Infinity|Lord Chaos|Master Order|Eternity|Oblivion|The Void|The Stranger|Captain Universe|Arishem|Silver Surfer|Molecule Man|Mikaboshi|Chthon|Nightmare)$/,'being'],
+ [/^(TOAA|TOBA|Living Tribunal|The Beyonders|Infinity|Lord Chaos|Master Order|Eternity|Oblivion|The Void|The Stranger|Captain Universe|Arishem|Silver Surfer|Molecule Man|Mikaboshi|Chthon|Nightmare)$/,'being'],
  [/^Shuma-Gorath$/,'eye'],[/^M\.O\.D\.O\.K\.$/,'modok'],[/^Howard the Duck$/,'duck'],[/^Squirrel Girl$/,'squirrel'],[/^Groot$/,'tree'],[/^Rocket$/,'raccoon'],
  [/Doom/,'doom'],[/^(Galactus|Kang the Conqueror|Immortus|Annihilus|Ronan|Ronan the Accuser|Terrax|Super-Skrull)$/,'prong'],[/Ultron|^Supreme Intelligence$/,'robot'],
  [/^(Iron Man|Iron Man \(comics\)|War Machine|Vulture|Magneto|Magneto \(film\)|Juggernaut|Gladiator|Ant-Man|Wasp|Taskmaster|Captain Carter|Mysterio|Nova Prime|Black Bolt)$/,'helm'],
@@ -782,7 +784,7 @@ const FL={long:/^(Black Widow|Yelena|Scarlet Witch|Scarlet Witch \(comics\)|Stor
  horns:/^(Loki|God Loki|Sylvie|Mephisto|Hela)$/,bald:/^(Professor X|Professor X \(film\)|Ancient One|Nebula|Kingpin|Thanos|Mister Sinister)$/,
  beard:/^(Odin|Zeus|King Thor|Rune King Thor|Thor|Doctor Strange|Sorcerer Supreme|Strange Supreme|Old Man Logan|Hercules|Ego|Wolverine|Star-Lord|Kraven|Red Guardian|Beta Ray Bill|Old Cap|Wong)$/,
  cloak:/^(Doctor Strange|Sorcerer Supreme|Strange Supreme|Kaecilius|Ancient One|Doctor Voodoo|Clea|Wong|Loki|God Loki|Magneto|Magneto \(film\)|Mephisto|He Who Remains|Kang the Conqueror|Immortus|Dormammu|Agatha|Hela|Odin|Adam Warlock|Magus|Mister Sinister|Ronan|Ronan the Accuser|Enchantress|Malekith|Thor|King Thor|Rune King Thor|Vision)$/,
- visor:/^(Cyclops|Falcon|Cable|Cable \(film\))$/,glasses:/^Stan Lee$/,gem:/^Vision$/,stars:/^(Eternity|Infinity|Oblivion|The Void|Lord Chaos)$/};
+ visor:/^(Cyclops|Falcon|Cable|Cable \(film\))$/,glasses:/^Stan Lee$/,gem:/^Vision$/,stars:/^(The Beyonders|Eternity|Infinity|Oblivion|The Void|Lord Chaos)$/};
 const HAIRC={'Black Widow':'#b8402c','Yelena':'#e0c890','Scarlet Witch':'#8e2a36','Scarlet Witch (comics)':'#8e2a36','Phoenix':'#e0532a','Dark Phoenix':'#e0532a','Storm':'#f2f2f2','Emma Frost':'#f0e2a0','Mystique':'#c8342a','Captain Marvel':'#e8c46a','Thor':'#e8c46a','Rune King Thor':'#f0f0f0','King Thor':'#f0f0f0','Odin':'#f0f0f0','Zeus':'#f0f0f0','Stan Lee':'#d8d8d8','Old Man Logan':'#cfcfcf','Old Cap':'#d8d8d8','Sylvie':'#e8d27a','Valkyrie':'#2b1d14','Hela':'#141414','Loki':'#141414','God Loki':'#141414','Sentry':'#f0d070','Sentry (comics)':'#f0d070','Jane Foster Thor':'#e8c46a','Invisible Woman':'#f0d27a','Captain Carter':'#7a3a1a','Iceman':'#dff6ff','Rogue':'#6b3f1f','Magik':'#f2e2a0','Adam Warlock':'#f0c040','Magus':'#141414','Gwenpool':'#ff9cc8','Ego':'#8a8a8a','Professor X':'#888','Silver Surfer':'#ddd'};
 const SKINC={'Gamora':'#5ccf88','Nebula':'#6a8fd0','Mystique':'#3b74d8','She-Hulk':'#6cc46a','Vision':'#c8433a','Hulkling':'#7fc86a','Iceman':'#bfe8ff','Gorr the God Butcher':'#cfcfcf','Apocalypse':'#7d88a8','Mister Sinister':'#eceaf0','Adam Warlock':'#f0b070','Magus':'#9b6bdf','Ronan':'#6a8fd0','Beta Ray Bill':'#d9a06a','Nightcrawler':'#4a5ad8','Super-Skrull':'#7fe08a','Dormammu':'#d27cff','Colossus':'#c0ccd8','Mantis':'#f3dcc4','Supreme Intelligence':'#7fe08a'};
 const SKIN=['#f3cfb3','#e8b48f','#c98a62','#9c6440','#6e4429'],HAIR=['#21160f','#3d2616','#6b3f1f','#b8863a','#2a2a2a'];
