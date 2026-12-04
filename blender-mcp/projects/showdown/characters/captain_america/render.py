@@ -12,7 +12,7 @@ if engine == "cycles":
     sc.cycles.use_denoising = True; sc.cycles.max_bounces = 6
 else:
     sc.render.engine = 'BLENDER_EEVEE'; sc.eevee.taa_render_samples = S
-    try: sc.eevee.use_raytracing = True
+    try: sc.eevee.use_raytracing = (__import__('os').environ.get('RT','1')=='1')
     except Exception: pass
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look='AgX - Medium High Contrast' if 'AgX - Medium High Contrast' in [l.identifier for l in sc.view_settings.bl_rna.properties['look'].enum_items] else 'None'
 sc.render.image_settings.file_format = 'PNG'
