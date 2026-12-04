@@ -1,6 +1,6 @@
 """Render helper. blender -b file.blend --gpu-backend opengl -t 3 --python render.py -- OUTDIR PREFIX ENGINE W H SAMPLES LIGHT SHOT[,SHOT...] [POSE_ACTION]
 ENGINE eevee|cycles ; LIGHT studio|dusk ; shots: front q3 side back face hands shieldF shieldB full_q3 hero"""
-import bpy, sys, math
+import bpy, sys, math, os
 from mathutils import Vector
 a = sys.argv[sys.argv.index("--")+1:]
 outdir, prefix, engine, W, H, S, light, shots = a[0], a[1], a[2], int(a[3]), int(a[4]), int(a[5]), a[6], a[7].split(",")
@@ -9,7 +9,9 @@ sc = bpy.context.scene
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = W, H, 100
 if engine == "cycles":
     sc.render.engine = 'CYCLES'; sc.cycles.samples = S; sc.cycles.device='CPU'
-    sc.cycles.use_denoising = True; sc.cycles.max_bounces = 6
+    sc.cycles.use_denoising = True; sc.cycles.max_bounces = 6; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.02
+    import os as _o
+    if _o.environ.get('CYC_TIME'): sc.cycles.time_limit = float(_o.environ['CYC_TIME'])
 else:
     sc.render.engine = 'BLENDER_EEVEE'; sc.eevee.taa_render_samples = S
     try: sc.eevee.use_raytracing = (__import__('os').environ.get('RT','1')=='1')
@@ -85,3 +87,4 @@ for s in shots:
     import time; t0=time.time()
     bpy.ops.render.render(write_still=True)
     print("RENDERED", s, round(time.time()-t0,1), "s")
+    import json as _j; _tf=outdir+"/"+prefix+"_timings.json"; _d=_j.load(open(_tf)) if os.path.exists(_tf) else {}; _d[s]=round(time.time()-t0,1); _j.dump(_d,open(_tf,"w"))
