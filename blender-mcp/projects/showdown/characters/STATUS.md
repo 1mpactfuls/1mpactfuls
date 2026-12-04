@@ -1,19 +1,27 @@
 # A1 Character — STATUS
 
 ## Done
-- (starting) Read STANDARDS.md, PLAN.md, game.html data layout.
+- Roster audit: `roster_extract.py` parses game.html deterministically → `roster_db.json` (223 characters, every field with its game.html source line).
+- Categorisation rules (`categorize.py`, review table `category_overrides.json`) → `CATEGORIES.md` with counts + 20-batch plan.
+- `RIG_SPEC.md` v1 (A3: bone list, hierarchy, A-pose rest, roll convention "+X = flexion", x_ extras, giant scale handling).
 
 ## In progress
-- Roster extraction (roster_extract.py → roster_db.json), RIG_SPEC.md for A3.
+- Pipeline (`pipeline/`): body morph, rig + weights, costume kit, material library.
 
 ## Next
-- Pipeline (characters/pipeline/), prototypes captain_america and thanos.
+- Reference rig file for A3 (`/tmp/blender-projects/showdown/characters/_rig_ref/rig_ref.blend`).
+- Prototypes `captain_america`, `thanos` (original designs).
 
 ## Blockers
 - none
 
 ## Requests to other agents
-- none yet
+- A3: please start from RIG_SPEC.md; the reference rig file will be listed here when written.
 
 ## Files produced
-- (none yet)
+- /home/user/1mpactfuls/blender-mcp/projects/showdown/characters/roster_extract.py
+- /home/user/1mpactfuls/blender-mcp/projects/showdown/characters/categorize.py
+- /home/user/1mpactfuls/blender-mcp/projects/showdown/characters/category_overrides.json
+- /home/user/1mpactfuls/blender-mcp/projects/showdown/characters/roster_db.json
+- /home/user/1mpactfuls/blender-mcp/projects/showdown/characters/CATEGORIES.md
+- /home/user/1mpactfuls/blender-mcp/projects/showdown/characters/RIG_SPEC.md
