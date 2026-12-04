@@ -57,7 +57,7 @@ me = bpy.data.meshes.new("floor"); fl = bpy.data.objects.new("STUDIO_floor", me)
 bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, radius=6, segments=64); bm.to_mesh(me); bm.free()
 fm = bpy.data.materials.new("floor"); fm.use_nodes=True
 fm.node_tree.nodes["Principled BSDF"].inputs['Base Color'].default_value=(.16,.16,.17,1); fm.node_tree.nodes["Principled BSDF"].inputs['Roughness'].default_value=.55
-me.materials.append(fm)
+me.materials.append(fm); fl.location.z = -0.037   # boot soles sit slightly below z=0
 # pose
 rig = bpy.data.objects.get("RIG_captain_america")
 if action and rig:

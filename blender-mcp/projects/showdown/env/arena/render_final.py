@@ -27,7 +27,7 @@ for o in bpy.data.objects:
         o.data.use_shadow = False; nshadow += 1
 print("lights: shadows off", nshadow, "hidden", nhid, flush=True)
 if "--char" in a:
-    CAPF = "/tmp/blender-projects/showdown/characters/captain_america/cap_v06.blend"
+    CAPF = "/tmp/blender-projects/showdown/characters/captain_america/cap_v08.blend"
     with bpy.data.libraries.load(CAPF) as (src, dst): dst.collections = ["CH_captain_america"]
     ch = dst.collections[0]; sc.collection.children.link(ch)
     px, py, th = float(arg("--cx", "2.0")), float(arg("--cy", "-4.6")), float(arg("--cyaw", "0.67"))
