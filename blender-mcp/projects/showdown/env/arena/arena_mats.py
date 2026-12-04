@@ -73,7 +73,7 @@ def road_mat(name="arena_road", coord="world", wetness=1.0):
     zy = nb.band(nb.fract(y / 1.1), .08, .62) * nb.lt(ay, 7.4)
     cw_av = zx * nb.band(ay, 8.7, 11.7)
     cw_cr = zy * nb.band(ax, 8.7, 11.7)
-    sb_av = nb.band(ay, 12.3, 12.8) * (nb.gt(y, 0.0) * nb.band(x, .3, 7.5) + nb.lt(y, 0.0) * nb.band(x, -7.5, -.3))
+    sb_av = nb.band(ay, 12.3, 12.8) * (nb.gt(y, 0.0) * nb.band(x, -7.5, -.3) + nb.lt(y, 0.0) * nb.band(x, .3, 7.5))
     sb_cr = nb.band(ax, 12.3, 12.8) * (nb.gt(x, 0.0) * nb.band(y, .3, 7.5) + nb.lt(x, 0.0) * nb.band(y, -7.5, -.3))
     # turn arrows (simple chevron bars) skipped; add a "bike/bus" hatched box on the avenue
     white = nb.clamp(wht_av + wht_cr + cw_av + cw_cr + sb_av + sb_cr)
@@ -90,8 +90,8 @@ def road_mat(name="arena_road", coord="world", wetness=1.0):
     pn2, _ = nb.noise(xy, scale=.5, detail=4.0, rough=.6)
     pn = pn1 * .78 + pn2 * .22 + gutter * .20 - tracks * .07 - paint * .02
     # rain on a crowned road runs to the gutters: bias puddles away from the crown
-    puddle = nb.sstep(.505 - .02 * wetness, .525 - .02 * wetness, pn) * wetness
-    puddle_soft = nb.sstep(.44, .55, pn)       # wet halo around puddles
+    puddle = nb.sstep(.545 - .02 * wetness, .56 - .02 * wetness, pn) * wetness
+    puddle_soft = nb.sstep(.47, .58, pn)       # wet halo around puddles
     dn, _ = nb.noise(xy, scale=1.3, detail=4.0)
     damp = nb.clamp(.55 + .45 * dn + gutter * .3 + puddle_soft * .4) * wetness
     col = nb.mixc(damp * .65, col, nb.cscale(col, .55))
@@ -106,7 +106,7 @@ def road_mat(name="arena_road", coord="world", wetness=1.0):
     return m
 
 
-def pave_mat(name="arena_pavement", prefix="concrete_pavement", size=1.8, tint=(.82, .82, .84), joint=1.5, coord="world", puddle_thr=.55):
+def pave_mat(name="arena_pavement", prefix="concrete_pavement", size=1.8, tint=(.82, .82, .84), joint=1.5, coord="world", puddle_thr=.62):
     """Sidewalk: concrete slabs with joints, dirt along building line, damp, small puddles near the kerb."""
     m, nb, out = new_mat(name)
     x, y, xy = _planar(nb, coord)

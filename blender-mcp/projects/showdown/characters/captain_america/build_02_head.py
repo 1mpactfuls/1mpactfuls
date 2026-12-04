@@ -97,7 +97,7 @@ for p in tm.polygons: p.use_smooth=True
 # ---- scalp / eyebrow / stubble hair curves (Blender Curves objects)
 bm_t = bmesh.new(); bm_t.from_mesh(me); bm_t.transform(body.matrix_world)
 bvh = BVHTree.FromBMesh(bm_t)
-def hair_obj(name, strands):
+def hair_obj(name, strands, base_rad=0.00022):
     cd = bpy.data.hair_curves.new(name)
     cd.add_curves([len(s) for s in strands])
     pos = cd.attributes["position"]
@@ -107,7 +107,8 @@ def hair_obj(name, strands):
     rad=[]
     for s in strands:
         n=len(s)
-        for i in range(n): rad.append(None)
+        for i in range(n): rad.append(base_rad*(1.0-0.75*i/max(1,n-1)))
+    r.data.foreach_set("value", rad)
     o = bpy.data.objects.new(name, cd); CH.objects.link(o)
     return o, cd
 def raycast_surf(origin, direction):
@@ -132,6 +133,7 @@ def sample_head(pred, n, tries=400000):
 # scalp: above hairline
 def scalp(c):
     if c.z < 1.74: return False
+    if abs(c.x) > 0.071 and c.z < 1.80: return False
     # hairline: front above brow z>1.83 at y<-0.1; sides/back lower
     if c.y < -0.07 and c.z < 1.835 - 0.0: return False
     if c.z < 1.74 + 0.07*max(0,(c.y+0.0)/0.1): return c.z>1.70 and c.y>0.0 and abs(c.x)<0.075 or (abs(c.x)<0.08 and c.y>-0.02 and c.z>1.74)
@@ -141,8 +143,8 @@ strands=[]; rads=[]
 for p,nrm in pts:
     nrm = Vector(nrm); 
     p = p - nrm*0.001
-    L = random.uniform(0.022,0.034)
-    if p.z > 1.86: L = random.uniform(0.034,0.05)
+    L = random.uniform(0.016,0.026)
+    if p.z > 1.86: L = random.uniform(0.026,0.038)
     if p.y > 0.03 and p.z < 1.78: L = random.uniform(0.008,0.015)   # tapered nape
     if abs(p.x) > 0.06 and p.z < 1.8: L = random.uniform(0.008,0.016) # fade over ears
     # sweep direction: front hair brushed up/back, sides down
@@ -150,7 +152,7 @@ for p,nrm in pts:
     d0 = (nrm*0.8 + sweep + Vector((random.gauss(0,.12),random.gauss(0,.12),random.gauss(0,.12)))).normalized()
     pts_=[p]; cur=p.copy(); d=d0
     for i in range(1,5):
-        d = (d + Vector((0,0.05,-0.18)) *i*0.2).normalized()   # gravity droop
+        d = (d + Vector((0,0.05,-0.35)) *i*0.25).normalized()   # gravity droop
         cur = cur + d*(L/4)
         pts_.append(cur.copy())
     strands.append(pts_)
@@ -176,7 +178,7 @@ for side in (1,-1):
         pp=[p+Vector((0,-0.0004,0))]
         for k in range(1,4): pp.append(pp[-1]+d*(L/3)+Vector((0,-0.0004,0)))
         bstr.append(pp)
-brows,_ = hair_obj("GEO_captain_america_brows", bstr)
+brows,_ = hair_obj("GEO_captain_america_brows", bstr, 0.00018)
 print("brow strands", len(bstr))
 # stubble: short curves on jaw/chin/upper lip/cheeks lower
 def stub(c):
@@ -193,7 +195,7 @@ for p,nrm in sp:
     nrm=Vector(nrm); p=p-nrm*0.0004
     L=random.uniform(0.0012,0.0024)
     sstr.append([p, p+nrm*L*0.5+Vector((0,0,-0.0002)), p+nrm*L+Vector((0,0,-0.0006))])
-stubble,_ = hair_obj("GEO_captain_america_stubble", sstr)
+stubble,_ = hair_obj("GEO_captain_america_stubble", sstr, 0.00011)
 print("stubble strands", len(sstr))
 bm_t.free()
 for o in eyes+[upper,lower,tongue]:
