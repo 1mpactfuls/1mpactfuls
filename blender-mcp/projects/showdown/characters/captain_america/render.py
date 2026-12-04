@@ -55,7 +55,7 @@ else:
     nt.links.new(tc.outputs['Generated'], mp.inputs[0]); nt.links.new(mp.outputs[0], env.inputs[0]); nt.links.new(env.outputs[0], bg.inputs[0])
     bg.inputs[1].default_value = 1.0
     L("STUDIO_rim",'AREA',(2.0,3.2,2.4),1400,1.5,(.75,.85,1))
-    L("STUDIO_key",'AREA',(-2.6,-2.6,2.2),350,2.0,(1,.85,.7))
+    L("STUDIO_key",'AREA',(-2.6,-2.6,2.2),520,2.0,(1,.85,.7))
 # floor
 import bmesh
 me = bpy.data.meshes.new("floor"); fl = bpy.data.objects.new("STUDIO_floor", me); col.objects.link(fl)

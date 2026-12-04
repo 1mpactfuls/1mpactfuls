@@ -1,10 +1,12 @@
-"""Make the REPO copy of an arena checkpoint self-contained: copy every used image into checkpoints/assets/<subfolders>, re-encode non-hero textures to
+"""(Run on the WORKING /tmp copy; writes the repo copy.) Make the REPO copy of an arena checkpoint self-contained: copy every used image into checkpoints/assets/<subfolders>, re-encode non-hero textures to
 <=1K JPG q90 when the set exceeds ~150 MB, point images at //assets/... and save.  Run on the repo copy:
-blender -b <repo>/checkpoints/arena_v08.blend --factory-startup --python portable_arena.py"""
+blender -b /tmp/blender-projects/showdown/env/arena/arena_v08.blend --factory-startup --python portable_arena.py -- arena_v08.blend"""
 import bpy, os, shutil, sys
 import numpy as np
+sys.path.append("/usr/local/lib/python3.13/site-packages")
 from PIL import Image
-CK = os.path.dirname(bpy.data.filepath); AR = CK + "/assets"
+NAME = sys.argv[sys.argv.index("--") + 1]
+CK = "/home/user/1mpactfuls/blender-mcp/projects/showdown/checkpoints"; AR = CK + "/assets"
 ROOT = "/tmp/blender-projects/showdown/assets"
 HERO = ("asphalt_02", "asphalt_04", "concrete_pavement", "brushed_concrete_03")
 KEEP_EXT = (".hdr",)
@@ -40,8 +42,7 @@ for i, p, rel in plan:
         if dst not in done: shutil.copy2(p, dst); done[dst] = 1
     i.filepath = "//assets/" + dst_rel
     if dst_rel.endswith(".jpg") and ext != ".jpg": i.file_format = 'JPEG'
-    i.reload()
 tot2 = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(AR) for f in fs)
 print("assets MB", round(tot2 / 1e6, 1), "max single MB", round(max(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(AR) for f in fs) / 1e6, 1))
-bpy.ops.wm.save_mainfile(relative_remap=False)
+bpy.ops.wm.save_as_mainfile(filepath=CK + "/" + NAME, relative_remap=False)
 print("SAVED portable")

@@ -13,6 +13,10 @@ RP.final(sc)
 w, h = map(int, arg("--res", "1280x720").split("x")); sc.render.resolution_x, sc.render.resolution_y = w, h
 sc.eevee.taa_render_samples = int(arg("--samples", "32"))
 sc.render.use_motion_blur = False
+if "--cheap" in a:
+    sc.eevee.shadow_ray_count = 1; sc.eevee.shadow_step_count = 2
+    try: sc.eevee.ray_tracing_options.resolution_scale = "4"
+    except Exception as ex: print("rt", ex)
 sc.eevee.volumetric_samples = int(arg("--volsamples", "48")); sc.eevee.volumetric_tile_size = arg("--tile", "4")
 if arg("--vol", "1") == "0":
     for o in bpy.data.objects:
