@@ -33,3 +33,9 @@ Branch claude/tiktok-filter-game-ios-v3t987. Renders: /tmp/blender-projects/show
 
 ## Completion
 - Character model/materials 70% | Rig 75% | Face keys 55% | Arena 75% | Destructibles 40% | Finals 90%
+
+## Lead review (Opus)
+- Verified headless: cap_v08 opens, 114 objects, 269,823 render tris, RIG_captain_america 66 bones, 0 meshes without material, 0 missing images.
+- arena_v07 opens, 717 objects, 461,832 tris. Repo copies of arena_v05/v07 had relative texture paths that broke outside /tmp; rewritten to absolute paths (0 missing while /tmp/blender-projects/showdown/assets exists; otherwise re-run fetch scripts per checkpoints/README.md).
+- Contact sheet committed as checkpoints/stage1_contact_sheet.jpg (390 KB).
+- Visual verdict from the contact sheet: shield and costume layout now read as one designed suit; NOT approvable as final yet because of bare clawed feet/hands, chest/arm plates reading near-white, an aerial shot still blocked by a foreground building, heavy purple haze and blocky cars.
