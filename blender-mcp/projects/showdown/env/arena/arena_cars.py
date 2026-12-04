@@ -41,9 +41,9 @@ def ring(sta, bus=False):
     return y, r
 
 
-def build_body(bm, kind, mats, dent=0.0, seed=1):
+def build_body(bm, kind, mats, dent=0.0, seed=1, sub=4):
     """mats: dict paint,glass,trim -> slot index. Returns dict with wheel positions and key y values."""
-    K = KINDS[kind]; sta = stations(kind, 4); bus = kind == "bus"
+    K = KINDS[kind]; sta = stations(kind, sub); bus = kind == "bus"
     rings = []; cab = []
     for s in sta:
         y, r = ring(s, bus); roof, top = s[2], s[1]

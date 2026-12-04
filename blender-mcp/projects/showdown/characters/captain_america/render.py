@@ -37,11 +37,16 @@ def L(name, kind, loc, energy, size, color=(1,1,1), target=(0,0,1.1)):
     return o
 empty_t = []
 if light == "studio":
-    bg.inputs[0].default_value = (0.20,0.20,0.21,1); bg.inputs[1].default_value = 0.6
-    L("STUDIO_key",'AREA',(-2.2,-2.8,2.8),900,2.0,(1,.95,.9))
-    L("STUDIO_fill",'AREA',(3.0,-2.2,1.4),260,3.0,(.85,.92,1))
-    L("STUDIO_rim",'AREA',(1.8,3.0,2.6),700,1.5,(1,1,1))
-    L("STUDIO_rim2",'AREA',(-2.5,2.5,2.2),400,1.5,(.8,.9,1))
+    tcg = nt.nodes.new("ShaderNodeTexCoord"); gr = nt.nodes.new("ShaderNodeTexGradient"); gr.gradient_type = 'SPHERICAL'
+    sepz = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tcg.outputs['Generated'], sepz.inputs[0])
+    rmp = nt.nodes.new("ShaderNodeValToRGB"); nt.links.new(sepz.outputs['Z'], rmp.inputs['Fac'])
+    rmp.color_ramp.elements[0].position = 0.15; rmp.color_ramp.elements[0].color = (0.02, 0.022, 0.03, 1); rmp.color_ramp.elements[1].position = 0.9; rmp.color_ramp.elements[1].color = (0.45, 0.5, 0.58, 1)
+    e_ = rmp.color_ramp.elements.new(0.5); e_.color = (0.1, 0.11, 0.13, 1)
+    nt.links.new(rmp.outputs['Color'], bg.inputs[0]); bg.inputs[1].default_value = 1.5
+    L("STUDIO_key",'AREA',(-2.2,-2.8,2.8),float(os.environ.get('KEYP','520')),2.0,(1,.95,.9))
+    L("STUDIO_fill",'AREA',(3.0,-2.2,1.4),150,3.0,(.85,.92,1))
+    L("STUDIO_rim",'AREA',(1.8,3.0,2.6),520,1.5,(1,1,1))
+    L("STUDIO_rim2",'AREA',(-2.5,2.5,2.2),300,1.5,(.8,.9,1))
 else:
     env = nt.nodes.new("ShaderNodeTexEnvironment")
     env.image = bpy.data.images.load("/tmp/blender-projects/showdown/assets/hdri/the_sky_is_on_fire_2k.hdr")
@@ -56,8 +61,8 @@ import bmesh
 me = bpy.data.meshes.new("floor"); fl = bpy.data.objects.new("STUDIO_floor", me); col.objects.link(fl)
 bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, radius=6, segments=64); bm.to_mesh(me); bm.free()
 fm = bpy.data.materials.new("floor"); fm.use_nodes=True
-fm.node_tree.nodes["Principled BSDF"].inputs['Base Color'].default_value=(.16,.16,.17,1); fm.node_tree.nodes["Principled BSDF"].inputs['Roughness'].default_value=.55
-me.materials.append(fm); fl.location.z = -0.037   # boot soles sit slightly below z=0
+fm.node_tree.nodes["Principled BSDF"].inputs['Base Color'].default_value=(.045,.047,.055,1); fm.node_tree.nodes["Principled BSDF"].inputs['Roughness'].default_value=.55
+me.materials.append(fm); fl.location.z = -0.031   # boot soles sit slightly below z=0
 # pose
 rig = bpy.data.objects.get("RIG_captain_america")
 if action and rig:
@@ -67,12 +72,22 @@ if action and rig:
         try: rig.animation_data.action_slot = ac.slots[0]
         except Exception: pass
         sc.frame_set(1)
+if os.environ.get("POSE") == "fist":
+    from mathutils import Matrix
+    def _upd(): bpy.context.view_layer.update()
+    def _rotw(name, axis, deg):
+        pb = rig.pose.bones[name]; _upd(); head = pb.head.copy()
+        R_ = Matrix.Translation(head) @ Matrix.Rotation(math.radians(deg), 4, axis) @ Matrix.Translation(-head); pb.matrix = R_ @ pb.matrix; _upd()
+    for sg, sf in ((1, ".L"), (-1, ".R")):
+        for f in ("index", "middle", "ring", "pinky"):
+            for k, a_ in ((1, 80), (2, 95), (3, 70)): _rotw("%s.%02d%s" % (f, k, sf), 'Y', sg*a_)
+        for k, a_ in ((1, 40), (2, 45), (3, 30)): _rotw("thumb.%02d%s" % (k, sf), 'Y', sg*a_)
 CAMS = {  # name: (cam loc, target, focal)
- "front": ((0,-5.6,1.0),(0,0,0.95),50), "q3": ((3.4,-4.4,1.25),(0,0,0.95),50),
- "side": ((5.6,0,1.0),(0,0,0.95),50), "back": ((0,5.6,1.0),(0,0,0.95),50),
+ "front": ((0,-6.6,1.0),(0,0,0.93),60), "q3": ((4.0,-5.2,1.25),(0,0,0.93),60),
+ "side": ((6.6,0,1.0),(0,0,0.93),60), "back": ((0,6.6,1.0),(0,0,0.93),60),
  "face": ((0.0,-1.2,1.68),(0,0,1.68),85), "hands": ((0.55,-1.0,0.95),(0.1,0,0.85),50),
  "shieldF": ((0,-3.2,1.1),(0,0,1.1),50), "shieldB": ((0,3.2,1.1),(0,0,1.1),50),
- "hero": ((2.6,-3.6,1.1),(0,0,1.0),55), "full_q3": ((3.4,-4.4,1.25),(0,0,0.95),50),
+ "hero": ((2.6,-3.6,1.1),(0,0,1.0),55), "boot": ((1.0,-0.85,0.35),(0.22,-0.02,0.12),60), "fist": ((-1.0,-0.75,0.95),(-0.47,-0.1,0.86),85), "face2": ((0.45,-1.15,1.7),(0,0,1.69),85), "full_q3": ((3.4,-4.4,1.25),(0,0,0.95),50),
 }
 import json, os
 camfile = os.environ.get("CAMJSON")

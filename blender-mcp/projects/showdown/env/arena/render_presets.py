@@ -14,7 +14,7 @@ def _common(sc):
     sc.eevee.shadow_pool_size = "1024" if False else sc.eevee.shadow_pool_size
 
 
-def _compositor(sc, glare=True, haze=True, strength=.35, haze_amount=.55):
+def _compositor(sc, glare=True, haze=True, strength=.35, haze_amount=.30):
     sc.view_layers[0].use_pass_mist = bool(haze)
     if sc.compositing_node_group is not None:
         bpy.data.node_groups.remove(sc.compositing_node_group)
@@ -30,7 +30,7 @@ def _compositor(sc, glare=True, haze=True, strength=.35, haze_amount=.55):
         mr = N("ShaderNodeMapRange"); L(rl.outputs["Mist"], mr.inputs[0])
         mr.inputs[1].default_value = .0; mr.inputs[2].default_value = 1.0; mr.clamp = True
         mix = N("ShaderNodeMix"); mix.data_type = "RGBA"
-        L(mr.outputs[0], mix.inputs[0]); L(cur, mix.inputs[6]); mix.inputs[7].default_value = (.62, .46, .46, 1)
+        L(mr.outputs[0], mix.inputs[0]); L(cur, mix.inputs[6]); mix.inputs[7].default_value = (.40, .47, .56, 1)
         mr.inputs[4].default_value = haze_amount
         cur = mix.outputs[2]
     if glare:
