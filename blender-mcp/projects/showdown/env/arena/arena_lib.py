@@ -75,3 +75,26 @@ def poly_prism(name, pts, z0, z1, mat_top=0, mat_side=0, uv_scale=1.0):
     me = bm_to_mesh(bm, name)
     planar_uv(me, uv_scale, "BOX")
     return me
+
+
+CAMS = {  # name: (location, look-at, focal mm)
+    "avenue": ((3.0, -30.0, 1.7), (-1.0, 40.0, 6.0), 28),
+    "hero_low": ((5.5, -9.0, 0.55), (0.0, 3.0, 2.6), 22),
+    "aerial": ((46.0, -56.0, 44.0), (0.0, 6.0, 2.0), 30),
+    "puddle": ((-3.2, -5.0, 0.16), (1.5, 16.0, 1.2), 32),
+}
+
+
+def ensure_cams(C=None):
+    C = C or tree()
+    sc = bpy.context.scene
+    for k, (loc, tgt, f) in CAMS.items():
+        o = bpy.data.objects.get("CAM_" + k)
+        if o is None:
+            cd = bpy.data.cameras.new("CAM_" + k); cd.lens = f; cd.clip_start = .1; cd.clip_end = 2500
+            cd.dof.use_dof = False
+            o = bpy.data.objects.new("CAM_" + k, cd); C["cams"].objects.link(o)
+            o.location = loc
+            o.rotation_euler = (Vector(tgt) - o.location).to_track_quat("-Z", "Y").to_euler()
+    if sc.camera is None:
+        sc.camera = bpy.data.objects["CAM_avenue"]
