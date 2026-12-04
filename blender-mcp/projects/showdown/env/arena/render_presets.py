@@ -14,7 +14,7 @@ def _common(sc):
     sc.eevee.shadow_pool_size = "1024" if False else sc.eevee.shadow_pool_size
 
 
-def _compositor(sc, glare=True, haze=True, strength=.35, haze_amount=.30):
+def _compositor(sc, glare=True, haze=True, strength=.35, haze_amount=.2):
     sc.view_layers[0].use_pass_mist = bool(haze)
     if sc.compositing_node_group is not None:
         bpy.data.node_groups.remove(sc.compositing_node_group)

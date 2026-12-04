@@ -17,6 +17,9 @@ sc.eevee.volumetric_samples = int(arg("--volsamples", "48")); sc.eevee.volumetri
 if arg("--vol", "1") == "0":
     for o in bpy.data.objects:
         if o.name.startswith("VOL_"): o.hide_render = True
+for hn in filter(None, arg("--hide", "").split(",")):
+    for o in bpy.data.objects:
+        if o.name.startswith(hn): o.hide_render = True
 # light culling for the CPU budget: far lights lose shadows / render contribution
 cp = cam.matrix_world.translation; nshadow = 0; nhid = 0
 for o in bpy.data.objects:
@@ -27,12 +30,12 @@ for o in bpy.data.objects:
         o.data.use_shadow = False; nshadow += 1
 print("lights: shadows off", nshadow, "hidden", nhid, flush=True)
 if "--char" in a:
-    CAPF = "/tmp/blender-projects/showdown/characters/captain_america/cap_v08.blend"
+    CAPF = arg("--capfile", "/tmp/blender-projects/showdown/characters/captain_america/cap_v09.blend")
     with bpy.data.libraries.load(CAPF) as (src, dst): dst.collections = ["CH_captain_america"]
     ch = dst.collections[0]; sc.collection.children.link(ch)
     px, py, th = float(arg("--cx", "2.0")), float(arg("--cy", "-4.6")), float(arg("--cyaw", "0.67"))
     rig = [o for o in ch.all_objects if o.type == 'ARMATURE'][0]
-    rig.location = (px, py, 0.036); rig.rotation_euler = (0, 0, th)
+    rig.location = (px, py, 0.031); rig.rotation_euler = (0, 0, th)
     # character-only fill so it reads against the dusk street
     ld = bpy.data.lights.new("CH_rim", 'AREA'); ld.energy = 900; ld.size = 3; ld.color = (.75, .85, 1.0); ld.use_shadow = False; ld.volume_factor = 0.0
     lo = bpy.data.objects.new("CH_rim", ld); sc.collection.objects.link(lo); lo.location = (px - 3.0, py + 4.0, 3.2)
