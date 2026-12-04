@@ -1,0 +1,23 @@
+{
+ "_about": "A1 production review decisions. NOT game data: the game has no sex/gender or body-plan field. These override rule guesses in categorize.py and are labelled 'A1 review' in roster_db.json. Edit here, then re-run roster_extract.py.",
+ "sex_female": ["black_widow", "scarlet_witch", "captain_marvel", "sylvie", "mystique", "hela", "nebula", "gamora", "valkyrie", "agatha",
+   "phoenix", "squirrel_girl", "wasp", "yelena", "kate_bishop", "shuri", "mantis", "domino", "captain_carter", "dark_phoenix", "storm",
+   "rogue", "emma_frost", "x_23", "magik", "elektra", "jessica_jones", "spider_gwen", "jane_foster_thor", "scarlet_witch_comics",
+   "enchantress", "clea", "ms_marvel", "she_hulk", "invisible_woman", "valeria_richards", "moon_girl", "sersi", "gwenpool"],
+ "sex_abstract": ["living_tribunal", "toaa", "toba", "marvel_studios", "disney", "the_beyonders", "eternity", "infinity", "lord_chaos",
+   "master_order", "death", "oblivion", "the_void", "shuma_gorath", "chthon", "nightmare", "arishem", "ego", "captain_universe"],
+ "sex_needs_review": {"ancient_one": "movie and comic versions differ; roster row has no pronouns"},
+ "anatomy_class": {
+   "stan_lee": ["human_male", "a writer cameo: game scales sc>=7 entries up (f3look size 1.45) but the person is human-sized"],
+   "mystique": ["human_female", "blue skin is a material override (SKINC), body is human"],
+   "iceman": ["human_male", "ice body is a material/VFX layer over a human body"],
+   "vulture": ["human_male", "'alien tech' keyword is about the wing suit, not the body"],
+   "star_lord": ["human_male", "'half-Celestial' keyword; body is human"],
+   "moon_knight": ["human_male", "ceremonial armour is costume; human body"],
+   "cable_film": ["human_male", "cybernetic arm is costume; human body"],
+   "mister_sinister": ["human_male", "pale skin is a material override"],
+   "quicksilver": ["human_male", "pronoun noise in bio"],
+   "colossus": ["robotic_armored", "steel skin: hard-surface body shading on a human base"],
+   "nightcrawler": ["animal_hybrid", "tail and three-fingered hands; human base + x_tail"]
+ }
+}

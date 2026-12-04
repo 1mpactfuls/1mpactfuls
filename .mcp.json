@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "blender": {
+      "type": "stdio",
+      "command": "/opt/blmcp/venv/bin/blender-mcp",
+      "args": [],
+      "env": { "BLENDER_MCP_HOST": "127.0.0.1", "BLENDER_MCP_PORT": "9876" }
+    }
+  }
+}

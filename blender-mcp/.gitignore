@@ -1,0 +1,12 @@
+# Binary Blender outputs never go to GitHub: keep scripts here, deliver files to the device.
+*.blend
+*.blend1
+*.glb
+*.gltf
+*.fbx
+*.obj
+*.png
+*.jpg
+*.exr
+*.mp4
+projects-out/
