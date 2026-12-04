@@ -6,8 +6,14 @@ Inputs are ONLY the game fields extracted into record["game"]. Every derived fie
 'medium' = keyword match on the game's own text (origin / bio / powers).
 'low'    = default fallback; always needs_review.
 """
+import json
+import os
 import re
 from collections import Counter, OrderedDict
+
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "category_overrides.json"), encoding="utf-8") as _f:
+    OVR = json.load(_f)
+REVIEW = "A1 review (category_overrides.json, not game data)"
 
 REF_HEIGHT = 1.80          # metres: reference human for scale_factor
 BASE_H = {"male": 1.690, "female": 1.639}   # Human Base Meshes realistic bodies (measured)
@@ -98,23 +104,40 @@ def _powers_text(g):
     return " ".join((g["powers"]["value"] or []) + [g["short_bio"]["value"] or ""])
 
 
-def sex_of(g):
+def sex_text(g):
+    """Cross-check only: pronoun count in the game's own text."""
     t = _text(g)
     f = len(re.findall(FEM, t, re.I))
     m = len(re.findall(MAL, t, re.I))
-    if f > m:
-        return "female", F("female", "bio pronouns f=%d m=%d" % (f, m), "medium" if f - m >= 1 else "low")
-    if m > f:
-        return "male", F("male", "bio pronouns f=%d m=%d" % (f, m), "medium")
-    return None, F(None, "no pronouns in origin/bio", "low")
+    return ("female" if f > m else "male" if m > f else None), f, m
+
+
+def sex_of(r):
+    g = r["game"]
+    guess, f, m = sex_text(g)
+    slug = r["slug"]
+    if slug in OVR["sex_needs_review"]:
+        return guess, F(guess, "unresolved: " + OVR["sex_needs_review"][slug], "low")
+    if slug in OVR["sex_female"]:
+        v = "female"
+    elif slug in OVR["sex_abstract"]:
+        v = None
+    else:
+        v = "male"
+    agree = (guess is None) or (guess == v) or v is None
+    return v, F(v, "%s; text pronouns f=%d m=%d%s" % (REVIEW, f, m, "" if agree else " (DISAGREES)"), "medium", not agree)
 
 
 def anatomy(r):
     g = r["game"]
     n, a = r["name"], g["look_type"]["value"]
     f3 = g["look_3d"]["value"]
-    t = _text(g) + " " + " ".join(g["powers"]["value"] or [])
-    sex, sexf = sex_of(g)
+    # anatomy keywords: only the character's own origin + short bio (+ powers), never feats/weaknesses about others
+    t = " ".join([g["origin"]["value"] or "", g["short_bio"]["value"] or ""] + (g["powers"]["value"] or []))
+    sex, sexf = sex_of(r)
+    if r["slug"] in OVR["anatomy_class"]:
+        v, why = OVR["anatomy_class"][r["slug"]]
+        return F(v, REVIEW + ": " + why, "medium", False), sexf
     if n in ("Marvel Studios", "Disney"):
         return F("other", "corporate joke entry (no body)", "high", True), sexf
     if a in ("being", "flame"):
@@ -141,17 +164,17 @@ def anatomy(r):
         return F("robotic_armored", "look_type=%s" % a, "high"), sexf
     if re.search(r"\b(android|robot|AI\b|armou?r|power suit|suits? of armou?r|metal skin|turns to steel)", t, re.I):
         return F("robotic_armored", "text keyword (android/robot/armor)", "medium", True), sexf
-    if re.search(r"made of sand|living planet|made of|being of|cosmic being|cosmic entity|abstract", t, re.I):
+    if re.search(r"made of sand|living planet|\bis made of|the cosmic being of|cosmic entity|\bwhole universe as a being", t, re.I):
         return F("energy_elemental", "text keyword (made of / cosmic being)", "medium", True), sexf
-    if re.search(r"\b(Kree|Skrull|Shi'ar|alien|Celestial|Elder of the Universe|Flora colossus|Inhuman)\b", t) or n in g.get("_skinc", ()):
+    if re.search(r"\b(Kree|Skrull|Shi'ar|alien|Celestial|Elder of the Universe|Flora colossus|Inhuman)\b", t):
         return F("alien_nonhuman", "text keyword (alien race)", "medium", True), sexf
     if g["skin_color_2d"]["rule"] == "SKINC":
         return F("alien_nonhuman", "non-human 2D skin colour (SKINC)", "medium", True), sexf
     if sex == "female":
-        return F("human_female", sexf["rule"], sexf["confidence"]), sexf
+        return F("human_female", "human default; sex from " + REVIEW, "medium", sexf["needs_review"]), sexf
     if sex == "male":
-        return F("human_male", sexf["rule"], sexf["confidence"]), sexf
-    return F("human_male", "fallback: no pronouns in game text", "low"), sexf
+        return F("human_male", "human default; sex from " + REVIEW, "medium", sexf["needs_review"]), sexf
+    return F("human_male", "fallback: sex unresolved", "low"), sexf
 
 
 def body_and_scale(r, anat, sex):
@@ -260,7 +283,7 @@ def hooks(r, anat, body):
     if f3["aura"]:
         seeds.append("aura")
     seeds.append("body: " + body["value"])
-    return F({"seeds_from_game": seeds, "design": None}, "look_type, FL features, f3look, power kind", "high", True)
+    return F({"seeds_from_game": seeds, "design": None}, "look_type, FL features, f3look, power kind; 'design' is filled per character spec", "high", False)
 
 
 def palette(r):
@@ -292,7 +315,7 @@ def rig(r, anat):
         tmpl = "humanoid_colossal"
     addons = [txt for key, txt in RIG_ADDON_RULES if f3.get(key)]
     addons += KIND_PROP.get(pk, [])
-    if look in ("raccoon", "squirrel") or re.search(r"\btail\b", " ".join(g["powers"]["value"] or []), re.I):
+    if look in ("raccoon", "squirrel") or a == "animal_hybrid" or re.search(r"\btail\b", " ".join(g["powers"]["value"] or []), re.I):
         addons.append("x_tail (5-bone chain)")
     if re.search(r"\bwing", " ".join(g["powers"]["value"] or []) + (g["origin"]["value"] or ""), re.I):
         addons.append("x_wing.L/R chains")
@@ -403,7 +426,19 @@ def batch_plan(recs, lo=8, hi=12):
                 b = {"template": tmpl, "anatomy": sorted(set(r["derived"]["anatomy_class"]["value"] for r in chunk)), "members": chunk}
                 batches.append(b)
                 same.append(b)
-    return batches
+    # final pass: batches smaller than lo are merged (in template order) into mixed batches of <= hi
+    big = [b for b in batches if len(b["members"]) >= lo]
+    small = [b for b in batches if len(b["members"]) < lo]
+    cur = None
+    for b in small:
+        if cur is None or len(cur["members"]) + len(b["members"]) > hi:
+            cur = {"template": b["template"], "anatomy": [], "members": [], "parts": []}
+            big.append(cur)
+        cur["members"].extend(b["members"])
+        cur["parts"].append(b["template"])
+        cur["anatomy"] = sorted(set(cur["anatomy"]) | set(b["anatomy"]))
+        cur["template"] = " + ".join(dict.fromkeys(cur["parts"]))
+    return big
 
 
 def write_categories_md(db, path):
@@ -420,7 +455,7 @@ def write_categories_md(db, path):
              "(overall, scale level, short bio, feats).")
     L.append("- Game fields that are empty for some characters: " + (", ".join("`%s` (%d)" % kv for kv in allmiss.most_common()) or "none") + ".")
     L.append("- Never in the game for anyone (null in the DB): sex/gender, height, hero/villain side (only a `TAG.evil` set exists), era, costume description. "
-             "Sex is derived from bio pronouns and flagged; height is derived by rule.\n")
+             "Sex comes from an explicit A1 review table (`category_overrides.json`, labelled as not game data) cross-checked against bio pronouns; height is derived by rule.\n")
     for key, title in (("anatomy_class", "Anatomy class"), ("body_type", "Body type"), ("rig_template", "Rig template"),
                        ("fighting_style_primary", "Primary fighting style"), ("power_system_primary", "Primary power system")):
         L.append("## %s\n" % title)

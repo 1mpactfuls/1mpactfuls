@@ -8,35 +8,35 @@ Roster: **223** characters (F (Movie): 69, C (Comic): 154).
 
 - Every character has a RAW row (colour, tag, 7 stats), an INFO row (origin, powers, weaknesses) and a PROFILE row (overall, scale level, short bio, feats).
 - Game fields that are empty for some characters: `fan_debate` (190), `groups` (148), `tags` (147), `trait_flags` (107).
-- Never in the game for anyone (null in the DB): sex/gender, height, hero/villain side (only a `TAG.evil` set exists), era, costume description. Sex is derived from bio pronouns and flagged; height is derived by rule.
+- Never in the game for anyone (null in the DB): sex/gender, height, hero/villain side (only a `TAG.evil` set exists), era, costume description. Sex comes from an explicit A1 review table (`category_overrides.json`, labelled as not game data) cross-checked against bio pronouns; height is derived by rule.
 
 ## Anatomy class
 
 | value | count |
 |---|---|
-| human_male | 118 |
-| energy_elemental | 25 |
-| alien_nonhuman | 23 |
+| human_male | 108 |
+| human_female | 33 |
+| energy_elemental | 24 |
+| alien_nonhuman | 17 |
 | monstrous_brute | 16 |
-| robotic_armored | 14 |
-| human_female | 14 |
-| giant_titan | 7 |
+| robotic_armored | 12 |
+| giant_titan | 6 |
 | other | 3 |
 | small_creature | 2 |
-| animal_hybrid | 1 |
+| animal_hybrid | 2 |
 
 ## Body type
 
 | value | count |
 |---|---|
 | athletic | 94 |
-| heavy | 38 |
-| slight | 28 |
-| amorphous_humanoid | 25 |
+| heavy | 39 |
+| slight | 29 |
+| amorphous_humanoid | 24 |
 | hulking | 16 |
 | average | 12 |
 | titanic | 4 |
-| colossal | 3 |
+| colossal | 2 |
 | compact | 2 |
 | oversized_head | 1 |
 
@@ -44,11 +44,11 @@ Roster: **223** characters (F (Movie): 69, C (Comic): 154).
 
 | value | count |
 |---|---|
-| humanoid_std | 168 |
-| humanoid_float | 25 |
+| humanoid_std | 170 |
+| humanoid_float | 24 |
 | humanoid_brute | 17 |
 | humanoid_giant | 4 |
-| humanoid_colossal | 3 |
+| humanoid_colossal | 2 |
 | creature_small | 2 |
 | special | 2 |
 | tentacle_mass | 1 |
@@ -101,17 +101,17 @@ Roster: **223** characters (F (Movie): 69, C (Comic): 154).
 | speed | 1 |
 | force_field | 1 |
 
-Characters with at least one `needs_review` derived field: **223**; anatomy needs review: **108**.
+Characters with at least one `needs_review` derived field: **30**; anatomy needs review: **29**.
 
 ## Rig templates needed
 
 All templates keep the STANDARDS core skeleton (same bone names); differences are proportions and `x_` extras. See `RIG_SPEC.md`.
 
-- `humanoid_std` (168): core skeleton on the realistic male/female base mesh; proportion morphs only.
-- `humanoid_float` (25): core skeleton, legs mostly unused (floating), x_aura bones for energy bodies.
+- `humanoid_std` (170): core skeleton on the realistic male/female base mesh; proportion morphs only.
+- `humanoid_float` (24): core skeleton, legs mostly unused (floating), x_aura bones for energy bodies.
 - `humanoid_brute` (17): core skeleton, brute morphs (2.1-2.35 m), x_pauldron.L/R for shoulder mass; wider hip/shoulder joint spacing.
 - `humanoid_giant` (4): core skeleton built at real size (2.6-2.9 m), x_pauldron.L/R, rig props `sd_height_m`/`sd_scale` for root-motion scaling.
-- `humanoid_colossal` (3): giant template at 4.5 m cap; slow-motion timing; mostly VFX-driven.
+- `humanoid_colossal` (2): giant template at 4.5 m cap; slow-motion timing; mostly VFX-driven.
 - `creature_small` (2): core skeleton at ~1.05 m with digitigrade-capable foot/toe, x_tail chain, x_ear.L/R.
 - `special` (2): no body (corporate joke entries): needs a concept decision from the lead.
 - `tentacle_mass` (1): core root/hips/chest/head only + x_tentacle_<n>_1..6 chains (non-humanoid).
@@ -123,109 +123,81 @@ Prototypes done in Phase 1: `captain_america` (humanoid_std), `thanos` (humanoid
 
 ### Batch 1 - `humanoid_std` / human_male (12)
 
-Thor (`thor`), Black Widow (`black_widow`), Hawkeye (`hawkeye`), Doctor Strange (`doctor_strange`), Captain Marvel (`captain_marvel`), Spider-Man (`spider_man`), Black Panther (`black_panther`), Ant-Man (`ant_man`), Loki (`loki`), God Loki (`god_loki`), Sylvie (`sylvie`), Killmonger (`killmonger`)
+Thor (`thor`), Hawkeye (`hawkeye`), Doctor Strange (`doctor_strange`), Spider-Man (`spider_man`), Black Panther (`black_panther`), Ant-Man (`ant_man`), Loki (`loki`), God Loki (`god_loki`), Killmonger (`killmonger`), Vulture (`vulture`), Wolverine (`wolverine`), Deadpool (`deadpool`)
 
 ### Batch 2 - `humanoid_std` / human_male (12)
 
-Wolverine (`wolverine`), Deadpool (`deadpool`), He Who Remains (`he_who_remains`), Sentry (`sentry`), Shang-Chi (`shang_chi`), Wong (`wong`), Falcon (`falcon`), Winter Soldier (`winter_soldier`), Valkyrie (`valkyrie`), Old Cap (`old_cap`), Red Guardian (`red_guardian`), Kate Bishop (`kate_bishop`)
+He Who Remains (`he_who_remains`), Sentry (`sentry`), Shang-Chi (`shang_chi`), Moon Knight (`moon_knight`), Wong (`wong`), Star-Lord (`star_lord`), Falcon (`falcon`), Winter Soldier (`winter_soldier`), Old Cap (`old_cap`), Red Guardian (`red_guardian`), Yondu (`yondu`), Kaecilius (`kaecilius`)
 
 ### Batch 3 - `humanoid_std` / human_male (12)
 
-Yondu (`yondu`), Kaecilius (`kaecilius`), Zemo (`zemo`), Professor X (film) (`professor_x_film`), Magneto (film) (`magneto_film`), Electro (`electro`), Green Goblin (film) (`green_goblin_film`), Doc Ock (film) (`doc_ock_film`), Captain Carter (`captain_carter`), Strange Supreme (`strange_supreme`), Beyonder (`beyonder`), Franklin Richards (`franklin_richards`)
+Zemo (`zemo`), Professor X (film) (`professor_x_film`), Magneto (film) (`magneto_film`), Cable (film) (`cable_film`), Electro (`electro`), Green Goblin (film) (`green_goblin_film`), Doc Ock (film) (`doc_ock_film`), Strange Supreme (`strange_supreme`), Stan Lee (`stan_lee`), Beyonder (`beyonder`), Franklin Richards (`franklin_richards`), Sentry (comics) (`sentry_comics`)
 
 ### Batch 4 - `humanoid_std` / human_male (12)
 
-Sentry (comics) (`sentry_comics`), Rune King Thor (`rune_king_thor`), Phoenix (`phoenix`), Old Man Logan (`old_man_logan`), Superior Spider-Man (`superior_spider_man`), Magneto (`magneto`), Mephisto (`mephisto`), Odin (`odin`), Kang the Conqueror (`kang_the_conqueror`), Sorcerer Supreme (`sorcerer_supreme`), Mister Fantastic (`mister_fantastic`), Namor (`namor`)
+Rune King Thor (`rune_king_thor`), Old Man Logan (`old_man_logan`), Superior Spider-Man (`superior_spider_man`), Magneto (`magneto`), Mephisto (`mephisto`), Odin (`odin`), Kang the Conqueror (`kang_the_conqueror`), Sorcerer Supreme (`sorcerer_supreme`), Mister Fantastic (`mister_fantastic`), Namor (`namor`), Hercules (`hercules`), The Watcher (`the_watcher`)
 
 ### Batch 5 - `humanoid_std` / human_male (12)
 
-Hercules (`hercules`), The Watcher (`the_watcher`), Quasar (`quasar`), Nova Prime (`nova_prime`), Cosmic Ghost Rider (`cosmic_ghost_rider`), Ghost Rider (`ghost_rider`), Dark Phoenix (`dark_phoenix`), Professor X (`professor_x`), Onslaught (`onslaught`), Storm (`storm`), Cyclops (`cyclops`), Gambit (`gambit`)
+Quasar (`quasar`), Nova Prime (`nova_prime`), Cosmic Ghost Rider (`cosmic_ghost_rider`), Ghost Rider (`ghost_rider`), Professor X (`professor_x`), Onslaught (`onslaught`), Cyclops (`cyclops`), Gambit (`gambit`), Iceman (`iceman`), Cable (`cable`), Bishop (`bishop`), Sabretooth (`sabretooth`)
 
 ### Batch 6 - `humanoid_std` / human_male (12)
 
-Emma Frost (`emma_frost`), Cable (`cable`), Bishop (`bishop`), Sabretooth (`sabretooth`), Juggernaut (`juggernaut`), Exodus (`exodus`), Legion (`legion`), X-Man (`x_man`), Daredevil (`daredevil`), Punisher (`punisher`), Elektra (`elektra`), Kingpin (`kingpin`)
+Juggernaut (`juggernaut`), Mister Sinister (`mister_sinister`), Exodus (`exodus`), Legion (`legion`), X-Man (`x_man`), Quicksilver (`quicksilver`), Daredevil (`daredevil`), Punisher (`punisher`), Kingpin (`kingpin`), Bullseye (`bullseye`), Blade (`blade`), Luke Cage (`luke_cage`)
 
 ### Batch 7 - `humanoid_std` / human_male (12)
 
-Bullseye (`bullseye`), Blade (`blade`), Luke Cage (`luke_cage`), Iron Fist (`iron_fist`), Jessica Jones (`jessica_jones`), Kraven (`kraven`), Green Goblin (`green_goblin`), Doctor Octopus (`doctor_octopus`), Mysterio (`mysterio`), Spider-Man (comics) (`spider_man_comics`), Miles Morales (`miles_morales`), Spider-Man 2099 (`spider_man_2099`)
+Iron Fist (`iron_fist`), Kraven (`kraven`), Green Goblin (`green_goblin`), Doctor Octopus (`doctor_octopus`), Mysterio (`mysterio`), Spider-Man (comics) (`spider_man_comics`), Miles Morales (`miles_morales`), Spider-Man 2099 (`spider_man_2099`), Cosmic Spider-Man (`cosmic_spider_man`), Captain America (comics) (`captain_america_comics`), King Thor (`king_thor`), Black Panther (comics) (`black_panther_comics`)
 
 ### Batch 8 - `humanoid_std` / human_male (12)
 
-Cosmic Spider-Man (`cosmic_spider_man`), Captain America (comics) (`captain_america_comics`), King Thor (`king_thor`), Jane Foster Thor (`jane_foster_thor`), Black Panther (comics) (`black_panther_comics`), Wolverine (comics) (`wolverine_comics`), Deadpool (comics) (`deadpool_comics`), Scarlet Witch (comics) (`scarlet_witch_comics`), Captain Britain (`captain_britain`), Hyperion (`hyperion`), Blue Marvel (`blue_marvel`), Ares (`ares`)
+Wolverine (comics) (`wolverine_comics`), Deadpool (comics) (`deadpool_comics`), Captain Britain (`captain_britain`), Hyperion (`hyperion`), Blue Marvel (`blue_marvel`), Wonder Man (`wonder_man`), Ares (`ares`), Zeus (`zeus`), Malekith (`malekith`), Annihilus (`annihilus`), Terrax (`terrax`), Korvac (`korvac`)
 
-### Batch 9 - `humanoid_std` / human_male (12)
+### Batch 9 - `humanoid_std` / human_male (11)
 
-Zeus (`zeus`), Malekith (`malekith`), Enchantress (`enchantress`), Annihilus (`annihilus`), Terrax (`terrax`), Korvac (`korvac`), The Maker (`the_maker`), Immortus (`immortus`), Doctor Voodoo (`doctor_voodoo`), Clea (`clea`), Ancient One (`ancient_one`), Genis-Vell (`genis_vell`)
+The Maker (`the_maker`), Immortus (`immortus`), Doctor Voodoo (`doctor_voodoo`), Ancient One (`ancient_one`), Genis-Vell (`genis_vell`), Wiccan (`wiccan`), Ikaris (`ikaris`), Red Skull (`red_skull`), Baron Zemo (`baron_zemo`), Taskmaster (`taskmaster`), Mister Immortal (`mister_immortal`)
 
-### Batch 10 - `humanoid_std` / animal_hybrid, human_male (10)
+### Batch 10 - `humanoid_std` / human_female (11)
 
-Wiccan (`wiccan`), Invisible Woman (`invisible_woman`), Moon Girl (`moon_girl`), Ikaris (`ikaris`), Sersi (`sersi`), Red Skull (`red_skull`), Baron Zemo (`baron_zemo`), Taskmaster (`taskmaster`), Mister Immortal (`mister_immortal`), Squirrel Girl (`squirrel_girl`)
+Black Widow (`black_widow`), Scarlet Witch (`scarlet_witch`), Captain Marvel (`captain_marvel`), Sylvie (`sylvie`), Mystique (`mystique`), Hela (`hela`), Valkyrie (`valkyrie`), Agatha (`agatha`), Wasp (`wasp`), Yelena (`yelena`), Kate Bishop (`kate_bishop`)
 
-### Batch 11 - `humanoid_std` / human_female (7)
+### Batch 11 - `humanoid_std` / human_female (11)
 
-Scarlet Witch (`scarlet_witch`), Hela (`hela`), Agatha (`agatha`), Wasp (`wasp`), Yelena (`yelena`), Shuri (`shuri`), Domino (`domino`)
+Shuri (`shuri`), Domino (`domino`), Captain Carter (`captain_carter`), Phoenix (`phoenix`), Dark Phoenix (`dark_phoenix`), Storm (`storm`), Rogue (`rogue`), Emma Frost (`emma_frost`), X-23 (`x_23`), Magik (`magik`), Elektra (`elektra`)
 
-### Batch 12 - `humanoid_std` / human_female (7)
+### Batch 12 - `humanoid_std` / human_female (11)
 
-Rogue (`rogue`), X-23 (`x_23`), Magik (`magik`), Quicksilver (`quicksilver`), Spider-Gwen (`spider_gwen`), Valeria Richards (`valeria_richards`), Gwenpool (`gwenpool`)
+Jessica Jones (`jessica_jones`), Spider-Gwen (`spider_gwen`), Jane Foster Thor (`jane_foster_thor`), Scarlet Witch (comics) (`scarlet_witch_comics`), Enchantress (`enchantress`), Clea (`clea`), Invisible Woman (`invisible_woman`), Valeria Richards (`valeria_richards`), Moon Girl (`moon_girl`), Sersi (`sersi`), Gwenpool (`gwenpool`)
 
-### Batch 13 - `humanoid_std` / robotic_armored (7)
+### Batch 13 - `humanoid_std` / robotic_armored (12)
 
-Iron Man (`iron_man`), Vision (`vision`), Ultron (`ultron`), Moon Knight (`moon_knight`), War Machine (`war_machine`), Cable (film) (`cable_film`), Dr. Doom (`dr_doom`)
+Iron Man (`iron_man`), Vision (`vision`), Ultron (`ultron`), War Machine (`war_machine`), Dr. Doom (`dr_doom`), GE Doom (`ge_doom`), Infinity Ultron (`infinity_ultron`), Colossus (`colossus`), Iron Man (comics) (`iron_man_comics`), Ultron (comics) (`ultron_comics`), Doom 2099 (`doom_2099`), Supreme Intelligence (`supreme_intelligence`)
 
-### Batch 14 - `humanoid_std` / robotic_armored (7)
+### Batch 14 - `humanoid_std` / alien_nonhuman (8)
 
-GE Doom (`ge_doom`), Infinity Ultron (`infinity_ultron`), Colossus (`colossus`), Iron Man (comics) (`iron_man_comics`), Ultron (comics) (`ultron_comics`), Doom 2099 (`doom_2099`), Supreme Intelligence (`supreme_intelligence`)
+Nebula (`nebula`), Gamora (`gamora`), Mantis (`mantis`), Ronan (`ronan`), Gladiator (`gladiator`), Black Bolt (`black_bolt`), The Collector (`the_collector`), The Grandmaster (`the_grandmaster`)
 
-### Batch 15 - `humanoid_std` / alien_nonhuman (11)
-
-Vulture (`vulture`), Mystique (`mystique`), Nebula (`nebula`), Gamora (`gamora`), Star-Lord (`star_lord`), Mantis (`mantis`), Ronan (`ronan`), Gladiator (`gladiator`), Black Bolt (`black_bolt`), The Collector (`the_collector`), The Grandmaster (`the_grandmaster`)
-
-### Batch 16 - `humanoid_std` / alien_nonhuman (10)
-
-Adam Warlock (`adam_warlock`), Magus (`magus`), Nightcrawler (`nightcrawler`), Iceman (`iceman`), Mister Sinister (`mister_sinister`), Beta Ray Bill (`beta_ray_bill`), Ronan the Accuser (`ronan_the_accuser`), Super-Skrull (`super_skrull`), Mar-Vell (`mar_vell`), Ms. Marvel (`ms_marvel`)
-
-### Batch 17 - `humanoid_brute` / alien_nonhuman, monstrous_brute (9)
+### Batch 15 - `humanoid_brute` / alien_nonhuman, monstrous_brute (9)
 
 Hulk (`hulk`), Drax (`drax`), Korg (`korg`), Abomination (`abomination`), Venom (film) (`venom_film`), Knull (`knull`), TOBA Hulk (`toba_hulk`), World Breaker Hulk (`world_breaker_hulk`), Groot (`groot`)
 
-### Batch 18 - `humanoid_brute` / monstrous_brute (8)
+### Batch 16 - `humanoid_brute` / monstrous_brute (8)
 
 Venom (`venom`), Carnage (`carnage`), Red Hulk (`red_hulk`), Maestro (`maestro`), Immortal Hulk (`immortal_hulk`), She-Hulk (`she_hulk`), Hulkling (`hulkling`), The Thing (`the_thing`)
 
-### Batch 19 - `humanoid_float` / energy_elemental (9)
+### Batch 17 - `humanoid_float` / energy_elemental (12)
 
-The Void (`the_void`), Dormammu (`dormammu`), Sandman (`sandman`), Living Tribunal (`living_tribunal`), TOAA (`toaa`), TOBA (`toba`), The Beyonders (`the_beyonders`), Silver Surfer (`silver_surfer`), Molecule Man (`molecule_man`)
+The Void (`the_void`), Dormammu (`dormammu`), Sandman (`sandman`), Living Tribunal (`living_tribunal`), TOAA (`toaa`), TOBA (`toba`), The Beyonders (`the_beyonders`), Silver Surfer (`silver_surfer`), Molecule Man (`molecule_man`), Eternity (`eternity`), Infinity (`infinity`), Lord Chaos (`lord_chaos`)
 
-### Batch 20 - `humanoid_float` / energy_elemental (9)
+### Batch 18 - `humanoid_float` / energy_elemental (12)
 
-Eternity (`eternity`), Infinity (`infinity`), Lord Chaos (`lord_chaos`), Master Order (`master_order`), Death (`death`), Oblivion (`oblivion`), Arishem (`arishem`), The Stranger (`the_stranger`), Captain Universe (`captain_universe`)
+Master Order (`master_order`), Death (`death`), Oblivion (`oblivion`), Arishem (`arishem`), The Stranger (`the_stranger`), Captain Universe (`captain_universe`), Mikaboshi (`mikaboshi`), Surtur (`surtur`), Firelord (`firelord`), Chthon (`chthon`), Nightmare (`nightmare`), Human Torch (`human_torch`)
 
-### Batch 21 - `humanoid_float` / energy_elemental (7)
+### Batch 19 - `humanoid_std + humanoid_giant` / alien_nonhuman, animal_hybrid, giant_titan (12)
 
-Wonder Man (`wonder_man`), Mikaboshi (`mikaboshi`), Surtur (`surtur`), Firelord (`firelord`), Chthon (`chthon`), Nightmare (`nightmare`), Human Torch (`human_torch`)
+Adam Warlock (`adam_warlock`), Magus (`magus`), Beta Ray Bill (`beta_ray_bill`), Ronan the Accuser (`ronan_the_accuser`), Super-Skrull (`super_skrull`), Mar-Vell (`mar_vell`), Ms. Marvel (`ms_marvel`), Squirrel Girl (`squirrel_girl`), Nightcrawler (`nightcrawler`), Infinity Thanos (`infinity_thanos`), Apocalypse (`apocalypse`), Gorr the God Butcher (`gorr_the_god_butcher`)
 
-### Batch 22 - `humanoid_giant` / giant_titan (3)
+### Batch 20 - `humanoid_colossal + creature_small + tentacle_mass + hover_chair + special` / alien_nonhuman, giant_titan, other, small_creature (8)
 
-Infinity Thanos (`infinity_thanos`), Apocalypse (`apocalypse`), Gorr the God Butcher (`gorr_the_god_butcher`)
-
-### Batch 23 - `humanoid_colossal` / giant_titan (3)
-
-Ego (`ego`), Stan Lee (`stan_lee`), Galactus (`galactus`)
-
-### Batch 24 - `creature_small` / small_creature (2)
-
-Rocket (`rocket`), Howard the Duck (`howard_the_duck`)
-
-### Batch 25 - `tentacle_mass` / alien_nonhuman (1)
-
-Shuma-Gorath (`shuma_gorath`)
-
-### Batch 26 - `hover_chair` / other (1)
-
-M.O.D.O.K. (`m_o_d_o_k`)
-
-### Batch 27 - `special` / other (2)
-
-Marvel Studios (`marvel_studios`), Disney (`disney`)
+Ego (`ego`), Galactus (`galactus`), Rocket (`rocket`), Howard the Duck (`howard_the_duck`), Shuma-Gorath (`shuma_gorath`), M.O.D.O.K. (`m_o_d_o_k`), Marvel Studios (`marvel_studios`), Disney (`disney`)
 

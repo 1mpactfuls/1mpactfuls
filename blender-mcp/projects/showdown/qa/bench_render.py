@@ -114,6 +114,12 @@ TESTS = {
     "e16_novol_rtoff_mb1": ("E", (1280, 720), E(samples=16, rt=False, motion_blur=True, mb_steps=1), False, False),
     "e16_novol_rtoff_mb2": ("E", (1280, 720), E(samples=16, rt=False, motion_blur=True, mb_steps=2), False, False),
     "e16_novol_rt4_mb1": ("E", (1280, 720), E(samples=16, rt_scale="4", motion_blur=True, mb_steps=1), False, False),
+    # shadow pool (city_v0 overflows the 512 MB default: "Shadow buffer full")
+    "e16_base_pool": ("E", (1280, 720), E(samples=16, shadow_pool=1024), True, False),
+    "e16_novol_pool": ("E", (1280, 720), E(samples=16, shadow_pool=1024), False, False),
+    "e16_novol_rtoff_pool": ("E", (1280, 720), E(samples=16, rt=False, shadow_pool=1024), False, False),
+    "e16_novol_rtoff_pool_540": ("E", (960, 540), E(samples=16, rt=False, shadow_pool=1024), False, False),
+    "e8_novol_rtoff_pool": ("E", (1280, 720), E(samples=8, rt=False, shadow_pool=1024), False, False),
     # candidate final presets
     "cand_anim_a": ("E", (1280, 720), E(samples=16, rt=False, shadow_steps=4, motion_blur=True), False, True),
     "cand_anim_b": ("E", (1280, 720), E(samples=16, rt=True, rt_scale="4", shadow_steps=4, motion_blur=True), False, True),

@@ -173,6 +173,8 @@ class NB:
         return s.vm("SCALE", col, scale=k)
 
     def noise(s, vec, scale=1.0, detail=2.0, rough=.5, dim="3D", w=None, distortion=0.0):
+        if w is not None and dim == "3D":
+            dim = "4D"
         nd = s.n("ShaderNodeTexNoise", noise_dimensions=dim)
         s.put(nd.inputs["Vector"], vec); s.put(nd.inputs["Scale"], scale); s.put(nd.inputs["Detail"], detail)
         s.put(nd.inputs["Roughness"], rough); s.put(nd.inputs["Distortion"], distortion)
@@ -259,7 +261,7 @@ def pbr_maps(nb, prefix, vec, size=None, anti_tile=True, seed=0.0, rough_mul=1.0
     if anti_tile:
         v2 = nb.vm("ADD", nb.vm("SCALE", vec, scale=0.73 / size), (0.37 + seed, 0.61 + seed * .3, 0))
         lookups.append(v2)
-        m, _ = nb.noise(vec, scale=.09 / max(size, .5) * 3, detail=1.5, rough=.4, w=seed)
+        m, _ = nb.noise(nb.vm("ADD", vec, (seed * 17.3, seed * 5.1, 0)), scale=.09 / max(size, .5) * 3, detail=1.5, rough=.4)
         mask = nb.sstep(.44, .56, m)
     out = {}
     for key, sfx, cs in (("col", "Diffuse", "sRGB"), ("rough", "Rough", "Non-Color"), ("ao", "AO", "Non-Color"),

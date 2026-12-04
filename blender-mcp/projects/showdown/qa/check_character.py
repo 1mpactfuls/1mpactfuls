@@ -80,6 +80,12 @@ for m in char_mats:
     if not (mat_re_own.match(m.name) or mat_re_shared.match(m.name)):
         D("S3", "MAT_NAME", f"material '{m.name}' should be M_{SLUG}_<name> or shared M_<name>", m.name)
 stats["materials"] = len(char_mats)
+# PBR/texture checks also cover stray meshes outside the collection (they still render)
+pbr_mats = list(char_mats)
+for o in meshes:
+    for s_ in o.material_slots:
+        if s_.material and s_.material not in pbr_mats:
+            pbr_mats.append(s_.material)
 if len(char_mats) > 12:
     D("S2", "MAT_COUNT", f"{len(char_mats)} materials (cap 12, target <= 8)")
 elif len(char_mats) > 8:
@@ -264,7 +270,7 @@ def downstream(node, nt, depth=0, seen=None):
 
 
 img_checked = {}
-for m in char_mats:
+for m in pbr_mats:
     if not m.use_nodes or not m.node_tree:
         D("S3", "MAT_NO_NODES", "material without node tree", m.name)
         continue
@@ -380,6 +386,9 @@ for o in char_meshes:
     bad = sum(1 for r in ratios if med > 0 and (r / med < 0.25 or r / med > 4)) / len(ratios)
     td = math.sqrt(uv_tot * res * res / w_tot) if res else None
     stats.setdefault("texel", {})[o.name] = dict(px_per_m=round(td, 1) if td else None, image_res=res, uv_stretch_frac=round(bad, 4))
+    stats["texel"][o.name]["uv_area_0_1"] = round(uv_tot, 3)
+    if uv_tot > 1.05:
+        D("S4", "UV_OVERLAP_OR_UDIM", f"UV area {uv_tot:.2f} > 1: overlapping/mirrored UVs or UDIM tiles (texel density is then over-estimated; bakes need unique UVs)", o.name)
     if res and bad > 0.05:
         D("S2", "UV_STRETCH", f"{bad:.1%} of faces have UV/world area ratio outside 0.25-4x of the median (stretched UVs)", o.name)
 tds = [v["px_per_m"] for k, v in stats.get("texel", {}).items() if v["px_per_m"] and not re.search(r"(face|head|hand|eye)", k, re.I)]

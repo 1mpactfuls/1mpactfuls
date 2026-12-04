@@ -278,6 +278,8 @@ def parse(src):
         pats.append(("eq", m.group(1)))
     pats.append(("tag", "ff"))
     out["EMBLEM"] = pats
+    out["whoHTML_line"] = line_of(src, src.index("function whoHTML("))
+    out["portrait_line"] = line_of(src, src.index("function portrait("))
     return out
 
 
@@ -414,7 +416,7 @@ def build(src):
                 "stats": {"value": dict(zip(STAT_KEYS, st)), "src": S("RAW", c["line"], "order = STATS line %d" % D["STATS_line"])},
                 "ui_grades": {"value": {"Strength": st[5], "Toughness": st[6], "Speed": st[3], "Powers": st[4],
                                         "Fighting": st[2], "Smarts": int((st[0] + st[1]) / 2 + 0.5)},
-                              "src": S("whoHTML grade table", None, "Strength=st[5], Toughness=st[6], Speed=st[3], Powers=st[4], Fighting=st[2], Smarts=round((st[0]+st[1])/2)")},
+                              "src": S("whoHTML grade table", D["whoHTML_line"], "Strength=st[5], Toughness=st[6], Speed=st[3], Powers=st[4], Fighting=st[2], Smarts=round((st[0]+st[1])/2)")},
                 "overall": {"value": c["o"], "computed_ovrOf": o_calc,
                             "src": S("PROFILE" if prof else "ovrOf(st) WT line %d" % D["WT_line"], prof["line"] if prof else None,
                                      None if prof else "no PROFILE row: overall = weighted stats")},
@@ -434,7 +436,7 @@ def build(src):
                 "skin_color_2d": {"value": skin, "rule": skin_src, "src": S(skin_src.split("[")[0], D["SKINC_line"] if n in D["SKINC"] else D["SKIN_line"])},
                 "hair_color_2d": {"value": hair, "rule": hair_src, "src": S(hair_src.split("[")[0], D["HAIRC_line"] if n in D["HAIRC"] else D["SKIN_line"])},
                 "palette_2d": {"value": {"base": c["c"], "dark": js_mix(c["c"], -.45), "light": js_mix(c["c"], .4)},
-                               "src": S("portrait()", None, "dk=mix(col,-.45), lt=mix(col,.4)")},
+                               "src": S("portrait()", D["portrait_line"], "dk=mix(col,-.45), lt=mix(col,.4)")},
                 "look_3d": {"value": f3, "src": S("f3look()", D["f3look_line"])},
                 "power_3d": {"value": dict(pw, melee=pw["kind"] in D["MELEE"], erase=pw["kind"] in D["ERASE"]),
                              "src": S("PW / f3pow()", D["PW_line"])},
