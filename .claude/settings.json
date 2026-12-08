@@ -2,7 +2,22 @@
   "enabledPlugins": {
     "ponytail@ponytail": true,
     "graphify@graphify": true,
-    "claude-mem@thedotmack": true
+    "claude-mem@thedotmack": true,
+    "small-business@synced": false,
+    "education-agent-skills@synced": false,
+    "sales@synced": false,
+    "ghost-writer@synced": false,
+    "seo-aeo-geo-ultimate@synced": false,
+    "adobe-for-creativity@synced": false,
+    "zocks-advisor@synced": false,
+    "beckett@synced": false,
+    "brand-voice@synced": false,
+    "finance@synced": false,
+    "finance-tutor@synced": false,
+    "superme@synced": false,
+    "ampup-mcp-plugin@synced": false,
+    "cv-builder@synced": false,
+    "presenton@synced": false
   },
   "extraKnownMarketplaces": {
     "ponytail": {
