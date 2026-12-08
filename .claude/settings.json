@@ -53,6 +53,8 @@
     "CLAUDE_MEM_FILE_READ_GATE_ENABLED": "false",
     "CLAUDE_MEM_CHROMA_ENABLED": "false",
     "GRAPHIFY_HOOK_NUDGE_CAP": "2",
-    "PONYTAIL_SUBAGENT_MATCHER": "general-purpose|^claude$|fork|build|refactor|simplif|tdd"
+    "PONYTAIL_SUBAGENT_MATCHER": "general-purpose|^claude$|fork|build|refactor|simplif|tdd",
+    "GATEGUARD_BASH_ROUTINE_DISABLED": "1",
+    "GATEGUARD_EXEMPT_GLOBS": "/tmp/claude-0/s/*/scratchpad/**"
   }
 }

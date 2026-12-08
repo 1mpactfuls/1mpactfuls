@@ -16,8 +16,9 @@ rate, and nothing here was measured in dollars, except the two probe runs that r
 | 5 | Graphify: reminder cap 5 → 2 per agent (`GRAPHIFY_HOOK_NUDGE_CAP=2`); empty `graphify-out/` deleted so no reminders fire until a real graph exists | `env`; `graphify-out/` stays gitignored | Yes |
 | 6 | Ponytail ruleset injected only into code-writing subagents (`PONYTAIL_SUBAGENT_MATCHER`) | `env` | Yes |
 | 7 | New `.claude/hooks/claude-mem-sync.js`, run by the existing project startup hook before the package repair | Git | Yes |
+| 8 | ECC GateGuard: once-per-session routine Bash check off (`GATEGUARD_BASH_ROUTINE_DISABLED=1`); new files in the session scratchpad exempt from the first-touch check (`GATEGUARD_EXEMPT_GLOBS=/tmp/claude-0/s/*/scratchpad/**`). Approved by you on 8 Dec. | `env` | Yes |
 
-Unchanged on purpose: GateGuard and every other ECC hook, all synced plugins and connectors, `OTHERS`, and the cloud
+Unchanged on purpose: GateGuard's destructive-command and repository file checks, every other ECC hook, all synced plugins and connectors, `OTHERS`, and the cloud
 setup script (it still installs Graphify).
 
 **Why a sync script instead of only `env`.** Claude-Mem's worker is a daemon that does not inherit Claude Code's
@@ -31,7 +32,7 @@ the running worker picks the changes up live (M).
 | Metric | Before | After | Source |
 |---|---|---|---|
 | **Background model (Claude-Mem observer)** | 48 haiku turns in ~21 min: 763,898 input (178 uncached · 161,532 cache write · 602,188 cache read), 34,724 output | **0 turns** over 43+ min of continued work; no haiku or Chroma process running | M, `~/.claude-mem/logs` |
-| Startup context, cloud session (first call) | 111,894 (2 uncached · 54,711 cache write · 57,181 cache read), 362 output | Not re-measurable inside this session (see §6) | M, transcript |
+| Startup context, cloud session (first call) | 111,894 (2 uncached · 54,711 cache write · 57,181 cache read), 362 output | Not re-measurable inside this session (see §7) | M, transcript |
 | Startup context, headless probe (haiku, prompt "OK") | 51,369 (2 / 37,409 write / 13,958 read), 4 output, $0.0076 | 52,950 (2 / 36,673 write / 16,275 read), 4 output, $0.0075 | M, `claude -p --output-format json` |
 | `/context` total, headless, no model call | 24.3k | 24.3k (no plugin changes approved) | M |
 | Claude-Mem startup injection | 100 chars (no memories) | 1,918 chars ≈ 524 tokens with 15 observations; identical at 50 because fewer than 15 exist yet | M |
@@ -60,30 +61,116 @@ otherwise had identical skill (1,018), agent and MCP listings.
 - **Sync script self-test:** run against a fresh empty folder, it writes 10 keys plus `telemetry.json` `{"enabled":false}`.
 - **Claude-Mem:** worker running with the new settings; memory search (SQLite, without Chroma) returns results; the startup memory injection works; `smart_outline` and the other MCP tools are still offered; only `work_state_*` is gone, as intended.
 - **Graphify:** CLI 0.9.128 and MCP server running; its hook outputs nothing when there's no graph.
-- **ECC:** hooks active (GateGuard kept firing throughout).
+- **ECC:** hooks active (GateGuard kept firing throughout). GateGuard after change 8: see §5.
 - **Ponytail:** startup ruleset injected on resume; subagent filter verified per agent type.
 - **MCP tools:** none disappeared apart from Claude-Mem's `work_state_*`.
 
-## 5. Needs your approval (not applied — the approval dialog was declined)
+## 5. GateGuard change (applied)
+
+**What the routine check did.** Once per session, GateGuard blocked the first ordinary Bash command (for example
+`mkdir`, `npm install`) until the model restated facts about it, then let the identical command through. It never looks
+at what the command does, so it doesn't stop anything dangerous. Each block forced a retry that re-read the whole
+context (~112k–310k tokens each this session, M).
+
+**Verified with GateGuard's own script** (`gateguard-fact-force.js`, fed the same hook input Claude Code sends; harness
+in the scratchpad, `ggtest.js`), with a fresh state per case:
+
+| Case | Before | After |
+|---|---|---|
+| Read-only Bash (`ls`) | allowed | allowed |
+| Routine Bash: `npm install`, `mkdir`/`touch`, `python3 build.py` | **blocked** (once per session) | allowed |
+| `rm -rf build` | **blocked** | **blocked** |
+| `git reset --hard` | **blocked** | **blocked** |
+| New file inside the repository | **blocked** | **blocked** |
+| New file in the session scratchpad | **blocked** | allowed |
+| New file elsewhere in `/tmp` | **blocked** | **blocked** |
+
+Both variables are read only by `gateguard-fact-force.js` (searched across the ECC plugin), so `block-no-verify`,
+config protection and the other ECC hooks behave exactly as before.
+
+**Security implications.** You lose one pause before the first harmless Bash command of a session. Destructive
+commands still get the full fact-forcing check, and so does the first edit of every repository file. The exemption
+covers only `/tmp/claude-0/s/<session>/scratchpad/`: a per-session temporary folder outside the repository that is
+deleted with the container. It's narrower than the `/tmp/**` I first proposed. If a future session used a different
+scratchpad path, the glob would simply stop matching and those files would be gated again (fails safe). Rollback:
+delete the two `env` lines.
+
+## 6. Needs your approval (not applied)
 
 | Option | Effect | Security / capability trade-off |
 |---|---|---|
-| **GateGuard narrowing**: `GATEGUARD_BASH_ROUTINE_DISABLED=1` and `GATEGUARD_EXEMPT_GLOBS=/tmp/**` | Removes the once-per-session routine retry (~112k–310k re-read tokens each, M) and retries on new scratch files | The routine check never inspects danger. Destructive-command and in-repo new-file checks stay on. |
-| GateGuard fully off (`ECC_GATEGUARD=off`) | Removes all of the retries above | Loses the fact-forcing check before destructive commands. Not recommended. |
-| **Turn off 15 non-dev synced plugins for this repo only** (`enabledPlugins` … `false` in project settings; verified to work for `@synced` plugins) | `/context` 24.3k → 22.2k (Skills −2.4k, Agents −1.9k, MCP instructions −165), M | Those skills and agents are unavailable in this repo only; other projects are untouched. |
-| Turn off 41 plugins (all but dev) | 24.3k → 22.0k, M; barely more because the skill listing is capped | As above, broader. |
-| Account-wide connectors (Supermetrics 4,921 · Artifacts 9,006 · PosterMyWall 1,217 · Canva 349 tokens of tool schemas, from the earlier report) | Up to ~6,500 per turn without Artifacts, E | Only you can change these, in claude.ai → Settings → Connectors. Affects every project. |
+| GateGuard fully off (`ECC_GATEGUARD=off`) | Removes the remaining retries | Loses the fact-forcing check before destructive commands. Not recommended. |
+| **Turn off 15 non-dev synced plugins for this repo only** (`enabledPlugins` … `false` in project settings; verified to work for `@synced` plugins) | `/context` 24.3k → 22.2k (Skills −2.4k, Agents −1.9k, MCP instructions −165, deferred MCP tool schemas 71.9k → 19.2k), M | Those skills, agents and their MCP servers are unavailable in this repo only. Nothing is uninstalled; other projects and the account are untouched. |
+| Turn off 41 plugins (all but dev) | 24.3k → 22.0k, M; barely more because the skill listing is capped | As above, broader. Not recommended. |
+| Account-wide connectors (Supermetrics 4,921 · Artifacts 9,006 · PosterMyWall 1,217 · Canva 349 tokens of tool schemas, from the earlier report) | Up to ~6,500 per turn without Artifacts, E | Left alone, as you asked. Only you can change these, in claude.ai → Settings → Connectors. |
 
-The 15: small-business, education-agent-skills, sales, ghost-writer, seo-aeo-geo-ultimate, adobe-for-creativity,
-zocks-advisor, beckett, brand-voice, finance, finance-tutor, superme, ampup-mcp-plugin, cv-builder, presenton.
+### The 15 plugins recommended for turning off in this repository
 
-## 6. Biggest remaining opportunities, ranked by impact
+This repository holds one Roblox Lua UI script (`OTHERS`) plus Claude Code configuration. None of these plugins work on
+code, and none is used by ECC, Graphify, Claude-Mem or Ponytail. Descriptions come from each plugin's own
+`plugin.json`; skill and agent counts are from its folder. "MCP" means it also starts remote servers. In this
+container those either need a sign-in that hasn't been done or are blocked by the network policy, so they're
+unusable here anyway (M: the session's connection report).
+
+| Plugin | What it does | Contents | Why it's unnecessary here |
+|---|---|---|---|
+| small-business | Small-business workflows: invoices, payroll, CRM, inbox, ads, tax prep | 44 skills, MCP (Gmail, Calendar, Drive, QuickBooks, Shopify) | Business operations; and its Gmail/Drive tools would act on your real accounts |
+| education-agent-skills | 165 teaching skills: curriculum, assessment, learning science | 20 skill groups (~165 skills) | Teacher tooling; it's the largest single skill listing |
+| sales | CRM, call prep, pipeline and forecasting | 36 skills, MCP (Salesforce, Gong, Outreach, …) | Sales work, no code |
+| ghost-writer | Book and long-form ghost-writing | 30 skills | Prose writing |
+| seo-aeo-geo-ultimate | SEO / AI-search audits and routing | 27 skills | Web SEO; this repo has no website. ECC's `seo` skill stays available if needed |
+| adobe-for-creativity | Adobe Creative Cloud image, video and design edits | 27 skills, MCP (Adobe) | Creative asset work, unsigned-in here |
+| zocks-advisor | Tools for financial advisors built on Zocks meeting data | 7 skills, MCP (Zocks) | Financial-advisor CRM; MCP blocked here |
+| beckett | Personal notes, reminders, groceries, recipes, habits | 16 skills, MCP (Beckett) | Personal organiser |
+| brand-voice | Builds and enforces brand-voice guidelines | 3 skills, 5 agents, MCP (Box, Figma, Granola, …) | Marketing copy; its 5 agents add to every agent listing |
+| finance | Accounting: journal entries, reconciliation, SOX | 8 skills, MCP (BigQuery) | Accounting |
+| finance-tutor | Finance Q&A, educational | 1 skill | Finance learning |
+| superme | Advice from product/growth operator profiles | 9 skills, MCP | Startup strategy, not code |
+| ampup-mcp-plugin | Authors AmpUp role-play scripts and courses | 5 skills, MCP (AmpUp) | Course authoring |
+| cv-builder | Drafts and tailors CVs | 4 skills, MCP (blocked here) | CV writing |
+| presenton | Generates PowerPoint/PDF slides via Presenton | 1 skill, MCP (blocked here) | Slide generation; `anthropic-skills:pptx` covers decks if ever needed |
+
+Kept on: ECC, Ponytail, Graphify, Claude-Mem, engineering, design, data, figma, zizi-skills (dev skills), productivity,
+operations, and the study/learning/PDF plugins (small, and you may use them from any project).
+
+**Exact configuration diff (not applied):**
+
+```diff
+--- .claude/settings.json
++++ .claude/settings.json (proposed)
+@@ -2,7 +2,22 @@
+   "enabledPlugins": {
+     "ponytail@ponytail": true,
+     "graphify@graphify": true,
+-    "claude-mem@thedotmack": true
++    "claude-mem@thedotmack": true,
++    "small-business@synced": false,
++    "education-agent-skills@synced": false,
++    "sales@synced": false,
++    "ghost-writer@synced": false,
++    "seo-aeo-geo-ultimate@synced": false,
++    "adobe-for-creativity@synced": false,
++    "zocks-advisor@synced": false,
++    "beckett@synced": false,
++    "brand-voice@synced": false,
++    "finance@synced": false,
++    "finance-tutor@synced": false,
++    "superme@synced": false,
++    "ampup-mcp-plugin@synced": false,
++    "cv-builder@synced": false,
++    "presenton@synced": false
+   },
+```
+
+Nothing else in the file changes. To undo, delete those 15 lines.
+
+## 7. Biggest remaining opportunities, ranked by impact
 
 1. **Long sessions.** This session grew from 111,894 to 341,160 context tokens per call (M). Every turn re-reads that. Starting fresh sessions per task, or `/compact`, outweighs every plugin setting combined. (It's also why the startup "after" figure can only be taken in a new session.)
-2. **GateGuard retries.** 8 retries re-read ~2M tokens this session (M + E). Narrowing it (§5) removes the routine and scratch-file ones; avoiding `rm -rf` in commands removes most of the rest.
+2. **GateGuard retries.** 8 retries re-read ~2M tokens this session (M + E). Change 8 (§5) removes the routine and scratch-file ones; avoiding `rm -rf` in commands removes most of the rest.
 3. **Cloud-harness tools** (`claude-code-remote`, ~39k per turn, earlier report). Not configurable.
 4. **Account connectors** (~16.8k per turn, earlier report). Your claude.ai settings.
-5. **Unused synced plugins** for this repo (~2.1k per turn, M via `/context`). Needs approval (§5).
+5. **Unused synced plugins** for this repo (~2.1k per turn, M via `/context`). Diff ready for approval (§6).
 6. **ECC's agent listing** (~5.4k per turn). It can only shrink by turning ECC off for the repo, and ECC is worth keeping.
 7. **Claude-Mem startup cost.** Still ~960 tokens of MCP instructions plus 30 skill descriptions (E); there's no setting to trim the skill descriptions.
 
@@ -91,18 +178,18 @@ Memory between cloud sessions: `~/.claude-mem` is deleted with the container, an
 cmem.ai Pro, which I didn't enable. A free workaround would be committing a memory export, but there's no
 documented export/import flow in 17.3.0 I could verify, so nothing is set up.
 
-## 7. Persistence
+## 8. Persistence
 
 | Setting | Persists via |
 |---|---|
 | All `env` values, the startup hook, the sync script, `.gitignore` | Git, on this branch. Merge to `main` for sessions that start from `main`. |
 | Graphify CLI install | Cloud environment "1mpactfuls" setup script (unchanged) |
 | `~/.claude-mem/settings.json`, `telemetry.json`, Claude-Mem packages | Rebuilt at every session start by the project hook |
-| Claude-Mem memories | Not persisted in the cloud (see §6) |
+| Claude-Mem memories | Not persisted in the cloud (see §7) |
 
 Nothing secret is committed: the `env` values are all non-secret switches.
 
-## 8. Rollback
+## 9. Rollback
 
 ```bash
 git revert <this commit>   # restores settings.json, removes the sync script and this report
