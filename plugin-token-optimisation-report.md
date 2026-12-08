@@ -17,6 +17,7 @@ rate, and nothing here was measured in dollars, except the two probe runs that r
 | 6 | Ponytail ruleset injected only into code-writing subagents (`PONYTAIL_SUBAGENT_MATCHER`) | `env` | Yes |
 | 7 | New `.claude/hooks/claude-mem-sync.js`, run by the existing project startup hook before the package repair | Git | Yes |
 | 8 | ECC GateGuard: once-per-session routine Bash check off (`GATEGUARD_BASH_ROUTINE_DISABLED=1`); new files in the session scratchpad exempt from the first-touch check (`GATEGUARD_EXEMPT_GLOBS=/tmp/claude-0/s/*/scratchpad/**`). Approved by you on 8 Dec. | `env` | Yes |
+| 9 | 15 non-development synced plugins turned off for this repository only (`"<name>@synced": false` in `enabledPlugins`; list and reasons in §6). Approved by you on 8 Dec. | `.claude/settings.json` | Yes (synced plugins are present in every container) |
 
 Unchanged on purpose: GateGuard's destructive-command and repository file checks, every other ECC hook, all synced plugins and connectors, `OTHERS`, and the cloud
 setup script (it still installs Graphify).
@@ -100,7 +101,7 @@ delete the two `env` lines.
 | Option | Effect | Security / capability trade-off |
 |---|---|---|
 | GateGuard fully off (`ECC_GATEGUARD=off`) | Removes the remaining retries | Loses the fact-forcing check before destructive commands. Not recommended. |
-| **Turn off 15 non-dev synced plugins for this repo only** (`enabledPlugins` … `false` in project settings; verified to work for `@synced` plugins) | `/context` 24.3k → 22.2k (Skills −2.4k, Agents −1.9k, MCP instructions −165, deferred MCP tool schemas 71.9k → 19.2k), M | Those skills, agents and their MCP servers are unavailable in this repo only. Nothing is uninstalled; other projects and the account are untouched. |
+| ~~Turn off 15 non-dev synced plugins for this repo only~~ **Applied (change 9, commit `9a9a4df`)** | `/context` 24.3k → 22.2k (Skills −2.4k, Agents −1.9k, MCP instructions −165, deferred MCP tool schemas 71.9k → 19.2k), M | Those skills, agents and their MCP servers are unavailable in this repo only. Nothing is uninstalled; other projects and the account are untouched. |
 | Turn off 41 plugins (all but dev) | 24.3k → 22.0k, M; barely more because the skill listing is capped | As above, broader. Not recommended. |
 | Account-wide connectors (Supermetrics 4,921 · Artifacts 9,006 · PosterMyWall 1,217 · Canva 349 tokens of tool schemas, from the earlier report) | Up to ~6,500 per turn without Artifacts, E | Left alone, as you asked. Only you can change these, in claude.ai → Settings → Connectors. |
 
@@ -133,7 +134,7 @@ unusable here anyway (M: the session's connection report).
 Kept on: ECC, Ponytail, Graphify, Claude-Mem, engineering, design, data, figma, zizi-skills (dev skills), productivity,
 operations, and the study/learning/PDF plugins (small, and you may use them from any project).
 
-**Exact configuration diff (not applied):**
+**Exact configuration diff (applied unchanged in commit `9a9a4df`):**
 
 ```diff
 --- .claude/settings.json
@@ -164,13 +165,84 @@ operations, and the study/learning/PDF plugins (small, and you may use them from
 
 Nothing else in the file changes. To undo, delete those 15 lines.
 
+## 6a. After applying change 9: verification
+
+- **Scope (M, `claude plugin list`):** inside the repository all 15 show `× disabled`; run from a folder outside it,
+  all 15 show `√ loaded`. No other plugin changed status. There is no user-level `~/.claude/settings.json`, and no
+  account connector or global file was touched.
+- **Context (M, `claude -p "/context"`, no model call):** every category matches the earlier projection: Skills 9.8k,
+  Custom agents 6.8k, MCP instructions 666, deferred MCP tools 19.2k. Total 25.3k, because this run also counts 3.1k of
+  real start-up messages (Ponytail rules, Claude-Mem context) that the earlier scratch-copy probe didn't have.
+- **Core plugins in this container (M):**
+  - ECC: 412 skills, 30 browser-tools MCP tools, hooks registered.
+  - Claude-Mem: 30 skills, 19 MCP tools, `work_state` absent as intended. The worker is running with observer, Chroma
+    and to-do tools off and telemetry off. **Memory search works:** a `search` for "GateGuard" returned 9 results from
+    SQLite.
+  - Graphify: skill, 13 MCP tools, hooks registered.
+  - Ponytail: 6 skills, hooks registered; the startup ruleset was injected.
+
+## 6b. Fresh cloud session: why the Claude-Mem worker didn't start
+
+A brand-new session on this branch (commit `9be2a03`, Haiku, read-only checks, ~$0.09 in total) found:
+
+| Check | Result |
+|---|---|
+| `~/.claude-mem/settings.json` written by the project hook: observer, Chroma, to-do tools off | yes |
+| `telemetry.json` `enabled: false` | yes |
+| GateGuard routine check gone (first `mkdir` not blocked) | yes |
+| Observer / Chroma processes, observer log lines | none |
+| Claude-Mem worker answering on port 37700 | **no**, for 25+ minutes |
+| Claude-Mem plugin files (`~/.claude/plugins/cache/thedotmack/claude-mem`), `claude-mem` command | **absent** |
+| Ponytail startup rules, Graphify and Claude-Mem MCP tools in that session | **absent** |
+| Bun (`/root/.bun/bin/bun`) | present (part of the container image) |
+
+**Cause.** The three project-scoped plugins (Ponytail, Graphify, Claude-Mem) were never installed in the new
+container. Git carries only the settings that *name* them (`enabledPlugins`, `extraKnownMarketplaces`). The plugin
+files and the install record (`~/.claude/plugins/installed_plugins.json`) live in the home folder, which every new
+container starts without. In this cloud session Claude Code did not install them on its own. Claude-Mem's worker is
+started by its own hooks through a `claude-mem` command that its start-up script compiles with Bun. With no plugin,
+there were no hooks, no command and no worker. The observer settings had nothing to do with it, and they were
+correct. Synced plugins such as ECC are unaffected because claude.ai provides them in every container.
+
+**Correction to §1 and §8.** The settings for Ponytail, Graphify and Claude-Mem persist, but in a fresh container the
+plugins themselves don't load until they are installed again. My earlier "Yes" in the persistence column was true only
+for the settings.
+
+**Tested fix (not applied: it changes your cloud environment's setup script, which needs your approval).** Run in an
+isolated fake home folder and a copy of the repository (M):
+1. `claude plugin marketplace add <repo> --scope project` for the 3 marketplaces, then `claude plugin install <plugin>
+   --scope project` for the 3 plugins. All succeeded, picking up the marketplaces already declared in project settings.
+   The CLI rewrote `.claude/settings.json` with keys reordered. The content was identical (checked by parsing both),
+   so the script restores the file afterwards to keep the working tree clean.
+2. Claude-Mem's packages weren't installed by step 1. The project hook's existing
+   `bun install --frozen-lockfile --production` installs them (exit 0).
+3. Claude-Mem's own start-up script `scripts/ensure-launcher.cjs` then built the `claude-mem` command (protocol 7).
+
+Proposed lines to append to the environment setup script (each step guarded so that a failure can't stop sessions
+starting):
+
+```bash
+# Project plugins for 1mpactfuls: their files live in ~/.claude, which a new container lacks
+if [ -d 1mpactfuls ] && command -v claude >/dev/null 2>&1; then (cd 1mpactfuls && \
+  for m in DietrichGebert/ponytail Graphify-Labs/graphify thedotmack/claude-mem; do claude plugin marketplace add "$m" --scope project || true; done; \
+  for p in ponytail@ponytail graphify@graphify claude-mem@thedotmack; do claude plugin install "$p" --scope project || true; done; \
+  git checkout -- .claude/settings.json); fi
+for P in "$HOME"/.claude/plugins/cache/thedotmack/claude-mem/*/; do [ -f "$P/bun.lock" ] || continue; \
+  (cd "$P" && PATH="$HOME/.bun/bin:$PATH" bun install --frozen-lockfile --production && \
+   CLAUDE_PLUGIN_ROOT="${P%/}" PATH="$HOME/.bun/bin:$PATH" node scripts/ensure-launcher.cjs) || true; done
+```
+
+Not yet verified: that the `claude` command is on the PATH while the setup script runs, and that the worker then
+starts at the first session start. Both need one more fresh session after the change. None of this enables the
+observer, Chroma, telemetry or the to-do tools: the project hook still writes those settings as off.
+
 ## 7. Biggest remaining opportunities, ranked by impact
 
 1. **Long sessions.** This session grew from 111,894 to 341,160 context tokens per call (M). Every turn re-reads that. Starting fresh sessions per task, or `/compact`, outweighs every plugin setting combined. (It's also why the startup "after" figure can only be taken in a new session.)
 2. **GateGuard retries.** 8 retries re-read ~2M tokens this session (M + E). Change 8 (§5) removes the routine and scratch-file ones; avoiding `rm -rf` in commands removes most of the rest.
 3. **Cloud-harness tools** (`claude-code-remote`, ~39k per turn, earlier report). Not configurable.
 4. **Account connectors** (~16.8k per turn, earlier report). Your claude.ai settings.
-5. **Unused synced plugins** for this repo (~2.1k per turn, M via `/context`). Diff ready for approval (§6).
+5. **Unused synced plugins** for this repo (~2.1k per turn, M via `/context`). Done (change 9).
 6. **ECC's agent listing** (~5.4k per turn). It can only shrink by turning ECC off for the repo, and ECC is worth keeping.
 7. **Claude-Mem startup cost.** Still ~960 tokens of MCP instructions plus 30 skill descriptions (E); there's no setting to trim the skill descriptions.
 
@@ -184,7 +256,8 @@ documented export/import flow in 17.3.0 I could verify, so nothing is set up.
 |---|---|
 | All `env` values, the startup hook, the sync script, `.gitignore` | Git, on this branch. Merge to `main` for sessions that start from `main`. |
 | Graphify CLI install | Cloud environment "1mpactfuls" setup script (unchanged) |
-| `~/.claude-mem/settings.json`, `telemetry.json`, Claude-Mem packages | Rebuilt at every session start by the project hook |
+| Ponytail, Graphify, Claude-Mem plugin files (`~/.claude/plugins`) | **Nothing yet**: a fresh container doesn't have them, so the plugins don't load there (§6b). Fix proposed, awaiting approval |
+| `~/.claude-mem/settings.json`, `telemetry.json`, Claude-Mem packages (packages only when the plugin is installed) | Rebuilt at every session start by the project hook |
 | Claude-Mem memories | Not persisted in the cloud (see §7) |
 
 Nothing secret is committed: the `env` values are all non-secret switches.
