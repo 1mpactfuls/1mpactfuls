@@ -23,5 +23,20 @@
         "repo": "thedotmack/claude-mem"
       }
     }
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PATH=\"$HOME/.bun/bin:$PATH\"; for P in \"$HOME\"/.claude/plugins/cache/thedotmack/claude-mem/*/; do [ -f \"$P/bun.lock\" ] && [ ! -d \"$P/node_modules\" ] && (cd \"$P\" && bun install --frozen-lockfile --production >/dev/null 2>&1); done; exit 0",
+            "timeout": 120,
+            "statusMessage": "Installing claude-mem dependencies..."
+          }
+        ]
+      }
+    ]
   }
 }
