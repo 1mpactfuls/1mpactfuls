@@ -31,12 +31,28 @@
         "hooks": [
           {
             "type": "command",
-            "command": "PATH=\"$HOME/.bun/bin:$PATH\"; for P in \"$HOME\"/.claude/plugins/cache/thedotmack/claude-mem/*/; do [ -f \"$P/bun.lock\" ] && [ ! -d \"$P/node_modules\" ] && (cd \"$P\" && bun install --frozen-lockfile --production >/dev/null 2>&1); done; exit 0",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/claude-mem-sync.js\"; PATH=\"$HOME/.bun/bin:$PATH\"; for P in \"$HOME\"/.claude/plugins/cache/thedotmack/claude-mem/*/; do [ -f \"$P/bun.lock\" ] && [ ! -d \"$P/node_modules\" ] && (cd \"$P\" && bun install --frozen-lockfile --production >/dev/null 2>&1); done; exit 0",
             "timeout": 120,
-            "statusMessage": "Installing claude-mem dependencies..."
+            "statusMessage": "Applying claude-mem settings..."
           }
         ]
       }
     ]
+  },
+  "env": {
+    "CLAUDE_MEM_OBSERVER_ENABLED": "false",
+    "CLAUDE_MEM_CONTEXT_OBSERVATIONS": "15",
+    "CLAUDE_MEM_CONTEXT_SESSION_COUNT": "3",
+    "CLAUDE_MEM_SKIP_SUBAGENT_OBSERVATIONS": "true",
+    "CLAUDE_MEM_OBSERVER_MAX_CONVERSATION_CHARS": "40000",
+    "CLAUDE_MEM_TELEMETRY": "0",
+    "DO_NOT_TRACK": "1",
+    "CLAUDE_MEM_WELCOME_HINT_ENABLED": "false",
+    "CLAUDE_MEM_WORK_STATE_ENABLED": "false",
+    "CLAUDE_MEM_WORK_VIEW_AUTO_REFRESH": "false",
+    "CLAUDE_MEM_FILE_READ_GATE_ENABLED": "false",
+    "CLAUDE_MEM_CHROMA_ENABLED": "false",
+    "GRAPHIFY_HOOK_NUDGE_CAP": "2",
+    "PONYTAIL_SUBAGENT_MATCHER": "general-purpose|^claude$|fork|build|refactor|simplif|tdd"
   }
 }
